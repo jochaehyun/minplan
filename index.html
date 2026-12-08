@@ -120,39 +120,29 @@
       border: 3px solid transparent;
       background-clip: content-box;
     }
-    .editorial-scroll::-webkit-scrollbar-thumb:hover {
-      background-color: #70584B;
-    }
 
-    /* 셀 내부 스크롤바: 평소 숨김, 호버 시 노출 + 상하단 그라데이션 페이드 */
-    .cell-scroll {
-      overflow-y: auto;
-      mask-image: linear-gradient(to bottom, transparent 0%, black 8%, black 92%, transparent 100%);
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 8%, black 92%, transparent 100%);
-    }
-    .cell-scroll::-webkit-scrollbar {
-      width: 5px;
-    }
-    .cell-scroll::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    .cell-scroll::-webkit-scrollbar-thumb {
-      background-color: transparent;
-      border-radius: 9999px;
-    }
-    .calendar-cell:hover .cell-scroll::-webkit-scrollbar-thumb {
-      background-color: rgba(184, 131, 90, 0.55);
-    }
-
-    /* 캘린더 그리드 동적 열 비율 확장 (호버 시 해당 열이 넓어지고 주변 열이 비율에 맞춰 밀림) */
-    #calendar-grid {
+    /* 캘린더 그리드 동적 열 비율 확장 (호버 시 해당 열이 천천히 넓어지고 주변 열이 비율에 맞춰 밀림) */
+    #calendar-grid,
+    #calendar-weekday-header {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
-      transition: grid-template-columns 0.28s var(--ease-spring);
+      transition: grid-template-columns 0.85s var(--ease-spring);
+    }
+
+    /* 오늘 할 일 드래그 순서 변경 시각 표시 */
+    .todo-item-row.todo-dragging {
+      opacity: 0.45;
+      transform: scale(0.98);
+    }
+    .todo-item-row.todo-drop-before {
+      box-shadow: 0 -2px 0 0 #B8835A;
+    }
+    .todo-item-row.todo-drop-after {
+      box-shadow: 0 2px 0 0 #B8835A;
     }
 
     .calendar-cell {
-      transition: box-shadow 0.26s var(--ease-spring), background-color 0.22s ease;
+      transition: box-shadow 0.45s var(--ease-spring), background-color 0.35s ease;
       position: relative;
       z-index: 1;
       min-width: 0;
@@ -179,10 +169,17 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      min-width: 0;
+      flex: 1;
     }
     .calendar-cell:hover .event-text {
       white-space: normal;
-      word-break: keep-all;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .cal-draggable {
+      min-width: 0;
+      overflow: hidden;
     }
 
     /* 슬림 드래그 스플리터 (캘린더 / 우측 패널 비율 조절 핸들 - 평소 은은하게 최소화) */
@@ -279,8 +276,26 @@
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-4px); }
     }
+    @keyframes berryHappyJump {
+      0%, 100% { transform: translateY(0) scale(1); }
+      25% { transform: translateY(-10px) rotate(-3deg) scale(1.04); }
+      50% { transform: translateY(-3px) rotate(2deg) scale(1.01); }
+      75% { transform: translateY(-9px) rotate(-2deg) scale(1.04); }
+    }
+    @keyframes berryNightPetWiggle {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-3.5deg) scale(1.03); }
+      50% { transform: rotate(3deg) scale(1.04); }
+      75% { transform: rotate(-2deg) scale(1.02); }
+    }
     .berry-float {
       animation: floatSlow 4.2s ease-in-out infinite;
+    }
+    .berry-pet-jump {
+      animation: berryHappyJump 0.65s ease-in-out infinite;
+    }
+    .berry-night-pet-wiggle {
+      animation: berryNightPetWiggle 0.5s ease-in-out infinite;
     }
   </style>
 </head>
@@ -537,7 +552,7 @@
         </div>
 
         <div class="relative flex flex-col items-center justify-center shrink-0">
-          <div id="berry-illustration-container" class="w-44 h-44 sm:w-52 sm:h-52 flex items-center justify-center berry-float select-none"></div>
+          <div id="berry-illustration-container" class="w-44 h-44 sm:w-52 sm:h-52 flex items-center justify-center berry-float select-none cursor-grab active:cursor-grabbing" title="드래그하여 초코를 쓰다듬어 주세요"></div>
           <span id="berry-state-caption" class="mt-1 px-3 py-0.5 rounded-full text-[11px] bg-cream-200/70 dark:bg-night-elevated text-cocoa-600 dark:text-night-muted">
             낮 모드 · 기본 대기 중
           </span>
@@ -653,7 +668,7 @@
         </div>
 
         <!-- 요일 헤더 (호버된 열에 맞춰 동일한 비율로 연동) -->
-        <div id="calendar-weekday-header" class="grid grid-cols-7 gap-1.5 mb-2 text-center text-[10px] font-medium text-cocoa-400 dark:text-night-muted transition-[grid-template-columns] duration-300">
+        <div id="calendar-weekday-header" class="grid grid-cols-7 gap-1.5 mb-2 text-center text-[10px] font-medium text-cocoa-400 dark:text-night-muted">
           <div class="text-rose-400">SUN</div>
           <div>MON</div>
           <div>TUE</div>
@@ -742,11 +757,13 @@
             </div>
           </div>
 
-          <!-- 프로젝트 상태 필터 탭 -->
-          <div class="flex gap-1 mb-3.5">
+          <!-- 프로젝트 상태 & 카테고리 통합 필터 탭 -->
+          <div id="project-filter-bar" class="flex flex-wrap items-center gap-1 mb-3.5">
             <button data-filter="all" class="proj-filter-btn active px-2.5 py-1 rounded-full text-[11px] font-medium bg-cocoa-800 text-cream-50 dark:bg-doodle-caramel dark:text-cocoa-900 spring-transition cursor-pointer">전체</button>
             <button data-filter="active" class="proj-filter-btn px-2.5 py-1 rounded-full text-[11px] font-medium bg-cream-200/70 dark:bg-night-elevated text-cocoa-600 dark:text-night-muted spring-transition cursor-pointer">진행 중</button>
             <button data-filter="done" class="proj-filter-btn px-2.5 py-1 rounded-full text-[11px] font-medium bg-cream-200/70 dark:bg-night-elevated text-cocoa-600 dark:text-night-muted spring-transition cursor-pointer">완료됨</button>
+            <span class="mx-0.5 text-cocoa-400/40 text-[10px]">|</span>
+            <div id="proj-category-filter-pills" class="flex flex-wrap items-center gap-1"></div>
           </div>
 
           <div id="project-list" class="space-y-3 max-h-[340px] overflow-y-auto editorial-scroll pr-1"></div>
@@ -1060,6 +1077,38 @@
             </g>
           </svg>
         `,
+        dayPetting: `
+          <svg viewBox="0 0 240 220" class="w-full h-full drop-shadow-sm" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g filter="url(#gouache-texture)">
+              <ellipse cx="120" cy="192" rx="42" ry="7" fill="#E3D1BA" opacity="0.5"/>
+              <path d="M52 118L55 127L64 130L55 133L52 142L49 133L40 130L49 127L52 118Z" stroke="#5A4235" stroke-width="2.3" fill="#F6DF9C"/>
+              <path d="M68 148L70 153L75 155L70 157L68 162L66 157L61 155L66 153L68 148Z" stroke="#5A4235" stroke-width="2" fill="#F6DF9C"/>
+              <path d="M188 102L190 108L196 110L190 112L188 118L186 112L180 110L186 108L188 102Z" stroke="#5A4235" stroke-width="2.2" fill="#F6DF9C"/>
+              <path d="M158 148C170 144 178 130 172 122C166 116 158 126 154 138" fill="#FFFDF7" stroke="#5A4235" stroke-width="4" stroke-linecap="round"/>
+              <path d="M181 132C184 137 184 143 181 148" stroke="#8C7365" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M88 122C74 112 60 114 58 124C56 134 72 142 86 140V166C86 177 104 177 108 166L114 158H126L134 168C140 176 156 172 154 160V138C168 140 182 132 180 122C178 112 164 110 150 120" fill="#FFFDF7" stroke="#5A4235" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M138 132C146 130 154 136 154 146C146 148 138 144 138 132Z" fill="#B58059"/>
+              <ellipse cx="70" cy="126" rx="3.5" ry="2.8" fill="#F2B5B0"/>
+              <circle cx="65" cy="121" r="1.6" fill="#F2B5B0"/>
+              <circle cx="70" cy="119" r="1.6" fill="#F2B5B0"/>
+              <circle cx="75" cy="121" r="1.6" fill="#F2B5B0"/>
+              <ellipse cx="168" cy="124" rx="3.5" ry="2.8" fill="#F2B5B0"/>
+              <circle cx="163" cy="119" r="1.6" fill="#F2B5B0"/>
+              <circle cx="168" cy="117" r="1.6" fill="#F2B5B0"/>
+              <circle cx="173" cy="119" r="1.6" fill="#F2B5B0"/>
+              <path d="M76 72C56 72 48 92 54 108C58 116 70 114 78 106" fill="#B58059" stroke="#5A4235" stroke-width="4.2" stroke-linecap="round"/>
+              <path d="M162 72C182 72 190 92 184 108C180 116 168 114 160 106" fill="#B58059" stroke="#5A4235" stroke-width="4.2" stroke-linecap="round"/>
+              <path d="M74 92C74 64 94 52 119 52C144 52 164 64 164 92C164 116 146 128 119 128C92 128 74 116 74 92Z" fill="#FFFDF7"/>
+              <path d="M109 53C88 56 74 70 74 92C74 108 84 118 98 122C105 112 107 93 109 53Z" fill="#B58059"/>
+              <path d="M129 53C150 56 164 70 164 92C164 108 154 118 140 122C133 112 131 93 129 53Z" fill="#B58059"/>
+              <path d="M78 76C84 60 98 52 119 52C140 52 154 60 160 76M76 100C80 118 96 128 119 128C142 128 158 118 162 100" stroke="#5A4235" stroke-width="4.2" stroke-linecap="round"/>
+              <path d="M96 95C99 90 105 90 108 95" stroke="#4A352A" stroke-width="3.6" stroke-linecap="round"/>
+              <path d="M130 95C133 90 139 90 142 95" stroke="#4A352A" stroke-width="3.6" stroke-linecap="round"/>
+              <ellipse cx="119" cy="102" rx="4.2" ry="3" fill="#4A352A"/>
+              <path d="M112 108C113 118 125 118 126 108Z" fill="#E88B84" stroke="#4A352A" stroke-width="2.6" stroke-linejoin="round"/>
+            </g>
+          </svg>
+        `,
         nightDefault: `
           <svg viewBox="0 0 240 200" class="w-full h-full drop-shadow-sm" fill="none" xmlns="http://www.w3.org/2000/svg">
             <g filter="url(#gouache-texture)">
@@ -1120,6 +1169,47 @@
               <path d="M154 88C157 92 163 92 166 88" stroke="#4A352A" stroke-width="3.5" stroke-linecap="round"/>
               <ellipse cx="144" cy="95" rx="4" ry="2.8" fill="#4A352A"/>
               <path d="M144 98V101M140 102C142 103 146 103 148 102" stroke="#4A352A" stroke-width="2.6" stroke-linecap="round"/>
+            </g>
+          </svg>
+        `,
+        nightPetting: `
+          <svg viewBox="0 0 240 220" class="w-full h-full drop-shadow-sm" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g filter="url(#gouache-texture)">
+              <ellipse cx="122" cy="178" rx="66" ry="10" fill="#423630" opacity="0.45"/>
+              <path d="M74 52H85L74 63H85" stroke="#B5A396" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M90 70H99L90 79H99" stroke="#B5A396" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M68 156C54 156 48 168 58 174C66 178 78 172 82 166" fill="#B58059" stroke="#5A4235" stroke-width="4" stroke-linecap="round"/>
+              <path d="M114 96C82 100 64 126 74 156C84 178 126 180 148 160C166 144 166 116 150 98Z" fill="#FFFDF7"/>
+              <path d="M108 98C80 104 65 130 76 158C88 178 126 180 148 160C162 146 164 124 154 108" stroke="#5A4235" stroke-width="4.2" stroke-linecap="round"/>
+              <path d="M94 136C92 140 93 144 96 146M104 142C103 146 104 149 107 151" stroke="#E3D1BA" stroke-width="2.8" stroke-linecap="round"/>
+              <g transform="rotate(-18 68 134)">
+                <ellipse cx="68" cy="134" rx="11" ry="16" fill="#FFFDF7" stroke="#5A4235" stroke-width="4"/>
+                <circle cx="68" cy="136" r="4" fill="#5A4235"/>
+                <circle cx="63" cy="128" r="2" fill="#5A4235"/>
+                <circle cx="68" cy="126" r="2" fill="#5A4235"/>
+                <circle cx="73" cy="128" r="2" fill="#5A4235"/>
+              </g>
+              <g transform="rotate(14 114 156)">
+                <ellipse cx="114" cy="156" rx="11" ry="16" fill="#FFFDF7" stroke="#5A4235" stroke-width="4"/>
+                <circle cx="114" cy="158" r="4" fill="#5A4235"/>
+                <circle cx="109" cy="150" r="2" fill="#5A4235"/>
+                <circle cx="114" cy="148" r="2" fill="#5A4235"/>
+                <circle cx="119" cy="150" r="2" fill="#5A4235"/>
+              </g>
+              <path d="M104 86C104 62 122 50 144 50C166 50 182 62 182 86C182 108 166 118 144 118C122 118 104 108 104 86Z" fill="#FFFDF7"/>
+              <path d="M135 51C116 54 104 66 104 86C104 100 112 110 124 114C130 104 132 86 135 51Z" fill="#B58059"/>
+              <path d="M153 51C172 54 182 66 182 86C182 100 174 110 162 114C156 104 155 86 153 51Z" fill="#B58059"/>
+              <path d="M106 72C92 78 88 98 96 108C102 114 110 110 114 100" fill="#B58059" stroke="#5A4235" stroke-width="4.2" stroke-linecap="round"/>
+              <path d="M180 72C194 78 198 102 190 114C184 120 174 116 170 106" fill="#B58059" stroke="#5A4235" stroke-width="4.2" stroke-linecap="round"/>
+              <path d="M112 64C120 53 130 50 144 50C158 50 168 53 176 64M116 111C124 116 134 118 144 118C154 118 163 116 170 111" stroke="#5A4235" stroke-width="4.2" stroke-linecap="round"/>
+              <ellipse cx="104" cy="114" rx="11" ry="8.5" fill="#FFFDF7" stroke="#5A4235" stroke-width="3.8"/>
+              <ellipse cx="136" cy="123" rx="11" ry="8.5" fill="#FFFDF7" stroke="#5A4235" stroke-width="3.8"/>
+              <ellipse cx="122" cy="94" rx="6.5" ry="4" fill="#F2B5B0" opacity="0.85"/>
+              <ellipse cx="165" cy="96" rx="6.5" ry="4" fill="#F2B5B0" opacity="0.85"/>
+              <path d="M122 86C125 81 131 81 134 86" stroke="#4A352A" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M154 88C157 83 163 83 166 88" stroke="#4A352A" stroke-width="3.5" stroke-linecap="round"/>
+              <ellipse cx="144" cy="94" rx="4" ry="2.8" fill="#4A352A"/>
+              <path d="M144 97V100M138 100C140 104 143 103 144 100C145 103 148 104 150 100" stroke="#4A352A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
             </g>
           </svg>
         `
@@ -1225,10 +1315,13 @@
 
       let sessionPassword = null;
       let currentFilter = 'all';
+      let currentCategoryFilter = 'all';
       let currentTodoFilter = 'all';
       let viewDate = new Date();
       let selectedDateISO = getTodayISO();
       let isNightMode = false;
+      let isPettingBerry = false;
+      let berryPetTimer = null;
 
       let appData = {
         categories: ['Design', 'Dev', 'Editorial', 'Personal'],
@@ -1521,49 +1614,68 @@
         const caption = document.getElementById('berry-state-caption');
         const pill = document.getElementById('berry-status-pill');
 
-        if (!isNightMode && !isAllCompleted) {
-          container.innerHTML = BERRY_SVGS.dayDefault;
-          caption.textContent = '낮 모드 · 기본 대기 중';
-          pill.textContent = '초코가 곁에서 기다리고 있어요';
-        } else if (!isNightMode && isAllCompleted) {
-          container.innerHTML = BERRY_SVGS.dayCompleted;
-          caption.textContent = '낮 모드 · 오늘 할 일 전부 달성! ✨';
-          pill.textContent = '목표 달성! 초코가 신나서 뛰어다녀요';
-        } else if (isNightMode && !isAllCompleted) {
-          container.innerHTML = BERRY_SVGS.nightDefault;
-          caption.textContent = '야간 모드 (22:00~08:00) · zzz';
-          pill.textContent = '고요한 밤, 초코가 꾸벅꾸벅 졸고 있어요';
+        container.classList.remove('berry-pet-jump', 'berry-night-pet-wiggle', 'berry-float');
+
+        if (!isNightMode && isPettingBerry) {
+          container.innerHTML = BERRY_SVGS.dayPetting;
+          container.classList.add('berry-pet-jump');
+          caption.textContent = '낮 모드 · 쓰다듬기 좋아! 🐾';
+          pill.textContent = '초코가 기뻐서 펄쩍 뛰고 있어요!';
+        } else if (isNightMode && isPettingBerry) {
+          container.innerHTML = BERRY_SVGS.nightPetting;
+          container.classList.add('berry-night-pet-wiggle');
+          caption.textContent = '야간 모드 · 발라당 배 쓰다듬기 🐾';
+          pill.textContent = '초코가 잠결에도 기분 좋아서 배시시 웃어요';
+        } else if (isNightMode) {
+          container.classList.add('berry-float');
+          if (isAllCompleted) {
+            container.innerHTML = BERRY_SVGS.nightCompleted;
+            caption.textContent = '야간 모드 · 오늘 할 일 전부 완료! 🐾';
+            pill.textContent = '초코가 배를 보이고 꿀잠 자고 있어요';
+          } else {
+            container.innerHTML = BERRY_SVGS.nightDefault;
+            caption.textContent = '야간 모드 · 휴식 시간 zzz';
+            pill.textContent = '밤 10시~오전 8시 야간 휴식 모드';
+          }
         } else {
-          container.innerHTML = BERRY_SVGS.nightCompleted;
-          caption.textContent = '야간 모드 · 할 일 전부 완료 후 꿀잠 🐾';
-          pill.textContent = '오늘 할 일을 다 끝낸 초코가 배를 보이고 꿀잠 자요!';
+          container.classList.add('berry-float');
+          if (isAllCompleted) {
+            container.innerHTML = BERRY_SVGS.dayCompleted;
+            caption.textContent = '낮 모드 · 오늘 할 일 전부 완료! ✨';
+            pill.textContent = '초코가 신나서 꼬리를 흔들며 뛰어다녀요!';
+          } else {
+            container.innerHTML = BERRY_SVGS.dayDefault;
+            caption.textContent = '낮 모드 · 기본 대기 중';
+            pill.textContent = '초코가 응원하고 있어요';
+          }
         }
       }
 
       /* ---------------------------------------------------------
-         8) 날짜별 / 오늘 할 일 렌더링 (캘린더 선택일 연동 + 완료됨 필터 + 수정/삭제)
+         8) 날짜별 / 오늘 할 일 렌더링 (필터 + 드래그 순서 변경 지원)
       --------------------------------------------------------- */
       function renderTodos() {
-        const list = document.getElementById('todo-list');
         const todayISO = getTodayISO();
-        const isTodaySelected = selectedDateISO === todayISO;
+        const isToday = selectedDateISO === todayISO;
 
         const badge = document.getElementById('todo-date-badge');
-        const titleEl = document.getElementById('todo-panel-title');
         const resetBtn = document.getElementById('reset-todo-today-btn');
+        const titleEl = document.getElementById('todo-panel-title');
 
-        if (isTodaySelected) {
+        if (isToday) {
           badge.textContent = 'TODAY';
-          titleEl.textContent = '오늘 할 일';
           resetBtn.classList.add('hidden');
+          titleEl.textContent = '오늘 할 일';
         } else {
           badge.textContent = selectedDateISO;
-          const [, mm, dd] = selectedDateISO.split('-');
-          titleEl.textContent = `${Number(mm)}월 ${Number(dd)}일 할 일`;
           resetBtn.classList.remove('hidden');
+          const [, m, d] = selectedDateISO.split('-');
+          titleEl.textContent = `${Number(m)}월 ${Number(d)}일 할 일`;
         }
 
+        const list = document.getElementById('todo-list');
         list.innerHTML = '';
+
         const dateTodos = appData.todos.filter(t => (t.date || todayISO) === selectedDateISO);
         const filtered = dateTodos.filter(t => {
           if (currentTodoFilter === 'active') return !t.done;
@@ -1572,24 +1684,54 @@
         });
 
         if (filtered.length === 0) {
-          const emptyMsg = currentTodoFilter === 'done'
+          const emptyText = currentTodoFilter === 'done'
             ? '완료된 할 일이 아직 없습니다.'
-            : '등록된 할 일이 없습니다. 위에서 추가해 보세요!';
-          list.innerHTML = `<li class="text-xs text-cocoa-400 text-center py-6">${emptyMsg}</li>`;
+            : '등록된 할 일이 없습니다.';
+          list.innerHTML = `<li class="text-xs text-cocoa-400 text-center py-6">${emptyText}</li>`;
           updateBerryAndHero();
           return;
         }
 
+        let draggedTodoId = null;
+
+        const clearTodoDropIndicators = () => {
+          list.querySelectorAll('.todo-item-row').forEach(row => {
+            row.classList.remove('todo-drop-before', 'todo-drop-after', 'todo-dragging');
+          });
+        };
+
+        const reorderTodosByDrop = async (sourceId, targetId, insertAfter) => {
+          if (!sourceId || !targetId || sourceId === targetId) return;
+          const fromIdx = appData.todos.findIndex(t => t.id === sourceId);
+          if (fromIdx === -1) return;
+
+          const [movedItem] = appData.todos.splice(fromIdx, 1);
+          let toIdx = appData.todos.findIndex(t => t.id === targetId);
+          if (toIdx === -1) {
+            appData.todos.push(movedItem);
+          } else {
+            if (insertAfter) toIdx += 1;
+            appData.todos.splice(toIdx, 0, movedItem);
+          }
+
+          renderTodos();
+          renderCalendar();
+          await saveAllData();
+        };
+
         filtered.forEach(todo => {
           const li = document.createElement('li');
-          li.className = `group flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-full spring-transition ${
+          li.draggable = true;
+          li.dataset.todoId = todo.id;
+          li.className = `todo-item-row group flex items-center justify-between gap-2 px-3 py-2.5 rounded-full spring-transition cursor-grab active:cursor-grabbing ${
             todo.done
               ? 'bg-doodle-sage/15 text-cocoa-400 dark:text-night-muted'
               : 'bg-cream-100/85 dark:bg-night-elevated/85'
           }`;
 
           li.innerHTML = `
-            <button type="button" class="flex items-center gap-2.5 flex-1 min-w-0 text-left cursor-pointer toggle-todo-btn" data-id="${todo.id}">
+            <span class="todo-drag-grip text-[11px] text-cocoa-400/60 group-hover:text-cocoa-600 dark:group-hover:text-night-text select-none pl-0.5 shrink-0" title="드래그하여 순서 변경">⋮⋮</span>
+            <button type="button" class="flex items-center gap-2 flex-1 min-w-0 text-left cursor-pointer toggle-todo-btn" data-id="${todo.id}">
               <span class="w-4 h-4 rounded-full flex items-center justify-center text-[10px] border border-cocoa-400/40 shrink-0 transition ${
                 todo.done
                   ? 'bg-doodle-sage border-doodle-sage text-white'
@@ -1608,6 +1750,46 @@
               </button>
             </div>
           `;
+
+          li.addEventListener('dragstart', (e) => {
+            draggedTodoId = todo.id;
+            li.classList.add('todo-dragging');
+            if (e.dataTransfer) {
+              e.dataTransfer.effectAllowed = 'move';
+              e.dataTransfer.setData('text/plain', todo.id);
+            }
+          });
+
+          li.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            if (!draggedTodoId || draggedTodoId === todo.id) return;
+            const rect = li.getBoundingClientRect();
+            const isAfter = (e.clientY - rect.top) > rect.height / 2;
+            list.querySelectorAll('.todo-item-row').forEach(row => {
+              row.classList.remove('todo-drop-before', 'todo-drop-after');
+            });
+            li.classList.add(isAfter ? 'todo-drop-after' : 'todo-drop-before');
+          });
+
+          li.addEventListener('dragleave', () => {
+            li.classList.remove('todo-drop-before', 'todo-drop-after');
+          });
+
+          li.addEventListener('drop', async (e) => {
+            e.preventDefault();
+            const rect = li.getBoundingClientRect();
+            const isAfter = (e.clientY - rect.top) > rect.height / 2;
+            const sourceId = draggedTodoId || (e.dataTransfer && e.dataTransfer.getData('text/plain'));
+            draggedTodoId = null;
+            clearTodoDropIndicators();
+            await reorderTodosByDrop(sourceId, todo.id, isAfter);
+          });
+
+          li.addEventListener('dragend', () => {
+            draggedTodoId = null;
+            clearTodoDropIndicators();
+          });
+
           list.appendChild(li);
         });
 
@@ -1628,11 +1810,19 @@
         const container = document.getElementById('project-list');
         container.innerHTML = '';
 
-        const filtered = appData.projects.filter(p => {
-          if (currentFilter === 'active') return !p.completed;
-          if (currentFilter === 'done') return p.completed;
-          return true;
-        });
+        const filtered = appData.projects
+          .filter(p => {
+            if (currentFilter === 'active' && p.completed) return false;
+            if (currentFilter === 'done' && !p.completed) return false;
+            if (currentCategoryFilter !== 'all' && p.tag !== currentCategoryFilter) return false;
+            return true;
+          })
+          .sort((a, b) => {
+            if (a.completed !== b.completed) return a.completed ? 1 : -1;
+            const dA = (a.deadline || '9999-12-31').localeCompare(b.deadline || '9999-12-31');
+            if (dA !== 0) return dA;
+            return (a.startDate || '').localeCompare(b.startDate || '');
+          });
 
         if (filtered.length === 0) {
           container.innerHTML = `<p class="text-xs text-cocoa-400 text-center py-6">해당 조건의 프로젝트가 없습니다.</p>`;
@@ -1747,6 +1937,28 @@
           if (appData.categories.includes(prevVal)) select.value = prevVal;
         }
 
+        // 프로젝트 상단 필터 바의 카테고리 버튼 렌더링
+        const filterPills = document.getElementById('proj-category-filter-pills');
+        if (filterPills) {
+          if (currentCategoryFilter !== 'all' && !appData.categories.includes(currentCategoryFilter)) {
+            currentCategoryFilter = 'all';
+          }
+          filterPills.innerHTML = '';
+          appData.categories.forEach(cat => {
+            const isSelected = currentCategoryFilter === cat;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.dataset.catFilter = cat;
+            btn.className = `proj-cat-filter-btn px-2.5 py-1 rounded-full text-[11px] font-medium spring-transition cursor-pointer ${
+              isSelected
+                ? 'bg-doodle-sage text-white dark:bg-doodle-sage dark:text-cocoa-900'
+                : 'bg-cream-200/70 dark:bg-night-elevated text-cocoa-600 dark:text-night-muted hover:bg-doodle-sage/25'
+            }`;
+            btn.textContent = `#${cat}`;
+            filterPills.appendChild(btn);
+          });
+        }
+
         const list = document.getElementById('category-manage-list');
         if (!list) return;
         list.innerHTML = '';
@@ -1795,6 +2007,44 @@
         const lastDate = new Date(year, month + 1, 0).getDate();
         const todayISO = getTodayISO();
 
+        // 주간(7일) 단위로 프로젝트 가로 트랙(행 번호) 배정 -> 다른 주에 여백이 번지지 않고, 같은 주 내에서는 일직선 유지
+        const totalCells = firstDay + lastDate;
+        const totalWeeks = Math.ceil(totalCells / 7);
+        const weekTrackMaps = [];
+
+        const indexedProjects = appData.projects.map((p, idx) => ({
+          p,
+          idx,
+          start: p.startDate || p.deadline,
+          end: p.deadline
+        }));
+
+        for (let w = 0; w < totalWeeks; w++) {
+          const wStartDay = Math.max(1, w * 7 - firstDay + 1);
+          const wEndDay = Math.min(lastDate, (w + 1) * 7 - firstDay);
+          const wStartISO = `${year}-${String(month + 1).padStart(2, '0')}-${String(wStartDay).padStart(2, '0')}`;
+          const wEndISO = `${year}-${String(month + 1).padStart(2, '0')}-${String(wEndDay).padStart(2, '0')}`;
+
+          const weekProjects = indexedProjects
+            .filter(item => item.end >= wStartISO && item.start <= wEndISO)
+            .sort((a, b) => a.start.localeCompare(b.start) || b.end.localeCompare(a.end));
+
+          const trackEndDates = [];
+          const trackMap = new Map();
+          weekProjects.forEach(item => {
+            let assignedTrack = trackEndDates.findIndex(endDate => endDate < item.start);
+            if (assignedTrack === -1) {
+              assignedTrack = trackEndDates.length;
+              trackEndDates.push(item.end);
+            } else {
+              trackEndDates[assignedTrack] = item.end;
+            }
+            trackMap.set(item.p.id, { track: assignedTrack, colorIdx: item.idx });
+          });
+
+          weekTrackMaps.push({ weekProjects, trackMap });
+        }
+
         const resetGridColumns = () => {
           const defaultCols = 'repeat(7, minmax(0, 1fr))';
           grid.style.gridTemplateColumns = defaultCols;
@@ -1823,18 +2073,15 @@
           const dateISO = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
           const isToday = dateISO === todayISO;
           const isSelected = dateISO === selectedDateISO;
-          const colIndex = (firstDay + day - 1) % 7;
+          const cellIndex = firstDay + day - 1;
+          const colIndex = cellIndex % 7;
+          const weekIndex = Math.floor(cellIndex / 7);
 
           const daySchedules = appData.schedules.filter(s => s.date === dateISO);
           const dayTodos = appData.todos.filter(t => (t.date || todayISO) === dateISO);
-          const daySpanProjects = appData.projects.map((p, idx) => ({ p, idx })).filter(({ p }) => {
-            const start = p.startDate || p.deadline;
-            const end = p.deadline;
-            return dateISO >= start && dateISO <= end;
-          });
 
           const cell = document.createElement('div');
-          cell.className = `calendar-cell min-h-[86px] sm:min-h-[98px] max-h-[128px] rounded-[18px] p-1.5 flex flex-col cursor-pointer ${
+          cell.className = `calendar-cell min-h-[92px] sm:min-h-[104px] rounded-[18px] p-1.5 flex flex-col cursor-pointer ${
             isSelected
               ? 'bg-cream-50 dark:bg-night-elevated ring-2 ring-doodle-caramel/50'
               : 'bg-cream-100/75 dark:bg-night-elevated/65 hover:bg-cream-50 dark:hover:bg-night-elevated'
@@ -1842,7 +2089,7 @@
           cell.dataset.date = dateISO;
           cell.addEventListener('mouseenter', () => expandGridColumn(colIndex));
 
-          // 캘린더 셀 드롭 이벤트 (드래그로 일정/할일/프로젝트 날짜 이동)
+          // 캘린더 셀 드롭 이벤트 (드래그로 일정/할일/프로젝트 날짜 이동 및 시작일 단독 조정)
           cell.addEventListener('dragover', (e) => {
             e.preventDefault();
             cell.classList.add('drag-over-target');
@@ -1878,6 +2125,20 @@
                 await saveAllData();
                 showToast(`할 일이 ${dateISO}로 이동되었습니다.`);
               }
+            } else if (kind === 'project-start') {
+              const p = appData.projects.find(item => item.id === id);
+              if (p) {
+                if (dateISO > p.deadline) {
+                  showToast('시작일은 마감일보다 뒤로 설정할 수 없습니다.');
+                  return;
+                }
+                p.startDate = dateISO;
+                selectedDateISO = dateISO;
+                renderCalendar();
+                renderProjects();
+                await saveAllData();
+                showToast(`프로젝트 시작일이 ${p.startDate}로 변경되었습니다. (마감일 ${p.deadline} 유지)`);
+              }
             } else if (kind === 'project') {
               const p = appData.projects.find(item => item.id === id);
               if (p) {
@@ -1889,17 +2150,59 @@
                 renderCalendar();
                 renderProjects();
                 await saveAllData();
-                showToast(`프로젝트 일정이 ${p.startDate} ~ ${p.deadline}로 변경되었습니다.`);
+                showToast(`프로젝트 기간이 ${p.startDate} ~ ${p.deadline}로 이동되었습니다.`);
+              }
+            }
+          });
+
+          // 단일 날짜 항목(일정 + 할 일) HTML 생성
+          const singleDayItems = [
+            ...daySchedules.map(s => `
+              <div draggable="true" data-drag-kind="schedule" data-drag-id="${s.id}" data-id="${s.id}" data-kind="schedule" class="cal-draggable group/item edit-entry-trigger min-h-[20px] px-1.5 py-0.5 rounded-md text-[10px] ${COLOR_STYLES[s.color] || COLOR_STYLES.peach} flex items-center justify-between gap-1 cursor-grab active:cursor-grabbing" title="클릭: 수정 / 드래그: 날짜 변경">
+                <span class="event-text">${escapeHTML(s.title)}</span>
+                <button type="button" class="remove-sched-btn opacity-0 group-hover/item:opacity-100 text-[9px] hover:text-rose-600 font-bold shrink-0 cursor-pointer" data-id="${s.id}" title="삭제">✕</button>
+              </div>
+            `),
+            ...dayTodos.map(t => `
+              <div draggable="true" data-drag-kind="todo" data-drag-id="${t.id}" data-id="${t.id}" data-kind="todo" class="cal-draggable group/item edit-entry-trigger min-h-[20px] px-1.5 py-0.5 rounded-md text-[10px] bg-cream-50/90 dark:bg-night-card/90 border border-cocoa-400/20 flex items-center justify-between gap-1 cursor-grab active:cursor-grabbing ${t.done ? 'line-through opacity-60' : ''}" title="클릭: 할 일 수정 / 드래그: 날짜 이동">
+                <span class="event-text">${t.done ? '✓' : '•'} ${escapeHTML(t.text)}</span>
+                <button type="button" class="remove-todo-cal-btn opacity-0 group-hover/item:opacity-100 text-[9px] hover:text-rose-600 font-bold shrink-0 cursor-pointer" data-id="${t.id}" title="삭제">✕</button>
+              </div>
+            `)
+          ];
+
+          // 해당 날짜에 활성화된 프로젝트 트랙 맵핑 (빈 트랙 슬롯에는 일정·할 일을 끼워 넣어 여백 제거)
+          const { weekProjects, trackMap } = weekTrackMaps[weekIndex];
+          const activeByTrack = new Map();
+          let maxTrackToday = -1;
+
+          weekProjects.forEach(item => {
+            if (dateISO >= item.start && dateISO <= item.end) {
+              const meta = trackMap.get(item.p.id);
+              if (meta) {
+                activeByTrack.set(meta.track, { ...item, colorIdx: meta.colorIdx });
+                if (meta.track > maxTrackToday) maxTrackToday = meta.track;
               }
             }
           });
 
           let eventsHTML = '';
+          let singleIdx = 0;
 
-          // 1) 프로젝트 시작일~마감일 연속 연결 막대 (드래그 & 클릭 수정 가능)
-          daySpanProjects.forEach(({ p, idx }) => {
-            const start = p.startDate || p.deadline;
-            const end = p.deadline;
+          for (let trackIdx = 0; trackIdx <= maxTrackToday; trackIdx++) {
+            const activeItem = activeByTrack.get(trackIdx);
+
+            if (!activeItem) {
+              // 겹친 프로젝트 사이의 빈 슬롯에 오늘 일정/할 일을 우선 배치해 여백 제거
+              if (singleIdx < singleDayItems.length) {
+                eventsHTML += singleDayItems[singleIdx++];
+              } else {
+                eventsHTML += `<div class="h-[20px] pointer-events-none select-none" aria-hidden="true"></div>`;
+              }
+              continue;
+            }
+
+            const { p, start, end, colorIdx } = activeItem;
             const isStart = dateISO === start;
             const isEnd = dateISO === end;
             const isRowStart = colIndex === 0;
@@ -1907,35 +2210,26 @@
 
             const leftEdgeClass = (isStart || isRowStart) ? 'rounded-l-md pl-1' : '-ml-2 pl-2 rounded-l-none';
             const rightEdgeClass = (isEnd || isRowEnd) ? 'rounded-r-md pr-1' : '-mr-2 pr-2 rounded-r-none';
-            const spanColor = PROJECT_SPAN_STYLES[idx % PROJECT_SPAN_STYLES.length];
-            const labelPrefix = isStart ? '📌 ' : (isEnd ? '🚩 ' : '· ');
+            const spanColor = PROJECT_SPAN_STYLES[colorIdx % PROJECT_SPAN_STYLES.length];
+            const showTitle = isStart || isRowStart;
+            const labelPrefix = isStart ? '📌 ' : '';
+
+            const startResizeHandle = isStart
+              ? `<span draggable="true" data-drag-kind="project-start" data-drag-id="${p.id}" class="cal-draggable inline-flex items-center justify-center px-1 mr-0.5 rounded bg-cocoa-900/15 dark:bg-cream-50/20 hover:bg-doodle-caramel hover:text-white cursor-ew-resize font-bold text-[9px] shrink-0" title="드래그하여 시작일만 변경 (마감일 고정)">⋮</span>`
+              : '';
 
             eventsHTML += `
-              <div draggable="true" data-drag-kind="project" data-drag-id="${p.id}" data-proj-id="${p.id}" class="cal-draggable edit-proj-from-cal py-0.5 text-[10px] font-medium ${spanColor} ${leftEdgeClass} ${rightEdgeClass} flex items-center justify-between gap-1 cursor-grab active:cursor-grabbing" title="클릭: 프로젝트 수정 / 드래그: 기간 이동">
-                <span class="event-text">${(isStart || isEnd || isRowStart) ? labelPrefix + escapeHTML(p.title) : '&nbsp;'}</span>
+              <div draggable="true" data-drag-kind="project" data-drag-id="${p.id}" data-proj-id="${p.id}" class="cal-draggable edit-proj-from-cal min-h-[20px] py-0.5 text-[10px] font-medium ${spanColor} ${leftEdgeClass} ${rightEdgeClass} flex items-center gap-0.5 cursor-grab active:cursor-grabbing" title="클릭: 프로젝트 수정 / ⋮ 드래그: 시작일만 변경">
+                ${startResizeHandle}
+                <span class="event-text">${showTitle ? labelPrefix + escapeHTML(p.title) : '&nbsp;'}</span>
               </div>
             `;
-          });
+          }
 
-          // 2) 일반 캘린더 일정 (드래그 & 클릭 수정/삭제 가능)
-          daySchedules.forEach(s => {
-            eventsHTML += `
-              <div draggable="true" data-drag-kind="schedule" data-drag-id="${s.id}" data-id="${s.id}" data-kind="schedule" class="cal-draggable group/item edit-entry-trigger px-1.5 py-0.5 rounded-md text-[10px] ${COLOR_STYLES[s.color] || COLOR_STYLES.peach} flex items-center justify-between gap-1 cursor-grab active:cursor-grabbing" title="클릭: 수정 / 드래그: 날짜 변경">
-                <span class="event-text">${escapeHTML(s.title)}</span>
-                <button type="button" class="remove-sched-btn opacity-0 group-hover/item:opacity-100 text-[9px] hover:text-rose-600 font-bold shrink-0 cursor-pointer" data-id="${s.id}" title="삭제">✕</button>
-              </div>
-            `;
-          });
-
-          // 3) 해당 날짜의 할 일 연동 표시 (드래그 & 클릭 수정/삭제 가능)
-          dayTodos.forEach(t => {
-            eventsHTML += `
-              <div draggable="true" data-drag-kind="todo" data-drag-id="${t.id}" data-id="${t.id}" data-kind="todo" class="cal-draggable group/item edit-entry-trigger px-1.5 py-0.5 rounded-md text-[10px] bg-cream-50/90 dark:bg-night-card/90 border border-cocoa-400/20 flex items-center justify-between gap-1 cursor-grab active:cursor-grabbing ${t.done ? 'line-through opacity-60' : ''}" title="클릭: 할 일 수정 / 드래그: 날짜 이동">
-                <span class="event-text">${t.done ? '✓' : '•'} ${escapeHTML(t.text)}</span>
-                <button type="button" class="remove-todo-cal-btn opacity-0 group-hover/item:opacity-100 text-[9px] hover:text-rose-600 font-bold shrink-0 cursor-pointer" data-id="${t.id}" title="삭제">✕</button>
-              </div>
-            `;
-          });
+          // 남은 일정과 할 일 이어서 배치
+          while (singleIdx < singleDayItems.length) {
+            eventsHTML += singleDayItems[singleIdx++];
+          }
 
           cell.innerHTML = `
             <div class="flex items-center justify-between mb-1 shrink-0">
@@ -1948,16 +2242,16 @@
                 +
               </button>
             </div>
-            <div class="cell-scroll flex-1 space-y-1 pr-0.5">
+            <div class="cell-events-wrap min-w-0 flex-1 space-y-1">
               ${eventsHTML}
             </div>
           `;
           grid.appendChild(cell);
         }
-
-        // 드래그 시작 핸들러 연결
+        // 드래그 시작 핸들러 연결 (자식 핸들 드래그 시 부모 바 이벤트와 충돌 방지)
         grid.querySelectorAll('.cal-draggable').forEach(el => {
           el.addEventListener('dragstart', (e) => {
+            e.stopPropagation();
             draggedCalendarItem = {
               kind: el.dataset.dragKind,
               id: el.dataset.dragId
@@ -2432,6 +2726,67 @@
           applyTheme(!isNightMode);
         });
 
+        // 강아지(초코) 드래그 쓰다듬기 인터랙션 (낮 모드: 2초 점프 / 밤 모드: 1초 발라당 미소)
+        const berryContainer = document.getElementById('berry-illustration-container');
+        let isRubbingBerry = false;
+        let rubDistance = 0;
+        let lastRubX = 0;
+        let lastRubY = 0;
+
+        const triggerBerryPetting = () => {
+          const duration = isNightMode ? 1000 : 2000;
+          isPettingBerry = true;
+          updateBerryAndHero();
+          clearTimeout(berryPetTimer);
+          berryPetTimer = setTimeout(() => {
+            isPettingBerry = false;
+            updateBerryAndHero();
+          }, duration);
+        };
+
+        berryContainer.addEventListener('mousedown', (e) => {
+          isRubbingBerry = true;
+          rubDistance = 0;
+          lastRubX = e.clientX;
+          lastRubY = e.clientY;
+        });
+
+        window.addEventListener('mousemove', (e) => {
+          if (!isRubbingBerry) return;
+          rubDistance += Math.hypot(e.clientX - lastRubX, e.clientY - lastRubY);
+          lastRubX = e.clientX;
+          lastRubY = e.clientY;
+          if (rubDistance > 18 && !isPettingBerry) {
+            triggerBerryPetting();
+          }
+        });
+
+        window.addEventListener('mouseup', () => {
+          isRubbingBerry = false;
+        });
+
+        berryContainer.addEventListener('touchstart', (e) => {
+          if (!e.touches[0]) return;
+          isRubbingBerry = true;
+          rubDistance = 0;
+          lastRubX = e.touches[0].clientX;
+          lastRubY = e.touches[0].clientY;
+        }, { passive: true });
+
+        berryContainer.addEventListener('touchmove', (e) => {
+          if (!isRubbingBerry || !e.touches[0]) return;
+          rubDistance += Math.hypot(e.touches[0].clientX - lastRubX, e.touches[0].clientY - lastRubY);
+          lastRubX = e.touches[0].clientX;
+          lastRubY = e.touches[0].clientY;
+          if (rubDistance > 14 && !isPettingBerry) {
+            triggerBerryPetting();
+          }
+        }, { passive: true });
+
+        berryContainer.addEventListener('touchend', () => {
+          isRubbingBerry = false;
+        });
+
         document.getElementById('share-link-btn').addEventListener('click', () => {
           const shareUrl = window.location.href;
           const tempInput = document.createElement('input');
@@ -2590,10 +2945,11 @@
             renderTodos();
             renderCalendar();
             await saveAllData();
+            showToast('할 일이 삭제되었습니다.');
           }
         });
 
-        // 프로젝트 필터 / 추가 / 수정 / 세부 체크리스트 / 삭제
+        // 프로젝트 상태 & 카테고리 필터
         document.querySelectorAll('.proj-filter-btn').forEach(btn => {
           btn.addEventListener('click', () => {
             document.querySelectorAll('.proj-filter-btn').forEach(b => {
@@ -2605,6 +2961,15 @@
             currentFilter = btn.dataset.filter;
             renderProjects();
           });
+        });
+
+        document.getElementById('proj-category-filter-pills').addEventListener('click', (e) => {
+          const btn = e.target.closest('.proj-cat-filter-btn');
+          if (!btn) return;
+          const clickedCat = btn.dataset.catFilter;
+          currentCategoryFilter = (currentCategoryFilter === clickedCat) ? 'all' : clickedCat;
+          renderCategoryUI();
+          renderProjects();
         });
 
         document.getElementById('open-project-modal-btn').addEventListener('click', openProjectModalForCreate);
