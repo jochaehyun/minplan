@@ -524,16 +524,16 @@
           </h2>
 
           <p id="daily-subtext" class="text-sm sm:text-base text-cocoa-600 dark:text-night-muted max-w-2xl leading-relaxed">
-            거창한 완벽함보다 오늘 책상 앞에 앉은 작은 몰입이 모여 단단한 아카이브가 됩니다. 차분한 마음으로 오늘의 할 일들을 함께 매듭지어 볼까요?
-          </p>
-
-          <!-- Recommend / Timeline / Flow 버튼 -->
+          <!-- Recommend / Timeline / Guide / Flow 버튼 -->
           <div class="pt-1 pb-1 flex flex-wrap items-center justify-center md:justify-start gap-2.5">
             <button type="button" id="btn-open-recommend" class="feature-pill-btn px-4 py-1.5 rounded-full text-xs font-medium bg-doodle-butter/45 hover:bg-doodle-butter/75 dark:bg-night-elevated dark:hover:bg-doodle-butter/25 text-cocoa-900 dark:text-doodle-butter spring-transition flex items-center gap-1.5 cursor-pointer">
               <span>✨</span><span>Recommend</span>
             </button>
             <button type="button" id="btn-open-timeline" class="feature-pill-btn px-4 py-1.5 rounded-full text-xs font-medium bg-doodle-sage/30 hover:bg-doodle-sage/55 dark:bg-night-elevated dark:hover:bg-doodle-sage/25 text-cocoa-900 dark:text-doodle-sage spring-transition flex items-center gap-1.5 cursor-pointer">
               <span>🌿</span><span>Timeline</span>
+            </button>
+            <button type="button" id="btn-open-guide" class="feature-pill-btn px-4 py-1.5 rounded-full text-xs font-medium bg-doodle-peach/45 hover:bg-doodle-peach/75 dark:bg-night-elevated dark:hover:bg-doodle-peach/25 text-cocoa-900 dark:text-doodle-peach spring-transition flex items-center gap-1.5 cursor-pointer">
+              <span>📖</span><span>Guide</span>
             </button>
             <button type="button" id="btn-open-flow" class="feature-pill-btn px-4 py-1.5 rounded-full text-xs font-medium bg-doodle-pink/35 hover:bg-doodle-pink/65 dark:bg-night-elevated dark:hover:bg-doodle-pink/25 text-cocoa-900 dark:text-doodle-pink spring-transition flex items-center gap-1.5 cursor-pointer">
               <span>☁️</span><span>Flow</span>
@@ -562,18 +562,14 @@
       <!-- 슬라이드 창 1: Recommend -->
       <div id="recommend-drawer" class="editorial-drawer-panel">
         <div class="editorial-drawer-inner">
-          <div id="recommend-surface" class="mt-6 pt-5 border-t border-cocoa-400/20 dark:border-night-border transition-opacity duration-200">
+          <div id="recommend-surface" class="mt-6 pt-5 border-t border-cocoa-400/20 dark:border-night-border">
             <div class="rounded-[24px] bg-cream-100/85 dark:bg-night-elevated/85 p-5">
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div>
                   <span class="text-[11px] font-semibold uppercase tracking-wider text-doodle-caramel">Small Daily Rituals</span>
                   <h4 class="font-serif text-xl font-semibold">오늘 하루를 채우는 작은 추천 일과</h4>
                 </div>
-                <div class="flex items-center gap-3">
-                  <label class="flex items-center gap-1.5 text-[11px] text-cocoa-600 dark:text-night-muted">
-                    <span>투명도</span>
-                    <input type="range" id="recommend-opacity-slider" min="45" max="100" value="95" class="w-16 accent-[#B8835A] cursor-pointer" />
-                  </label>
+                <div class="flex items-center gap-2">
                   <button type="button" id="refresh-recommend-btn" class="px-3 py-1 rounded-full text-[11px] bg-cream-50 dark:bg-night-card hover:bg-doodle-butter/40 spring-transition cursor-pointer">
                     ↻ 다른 추천
                   </button>
@@ -594,18 +590,14 @@
       <!-- 슬라이드 창 2: Flow -->
       <div id="flow-drawer" class="editorial-drawer-panel">
         <div class="editorial-drawer-inner">
-          <div id="flow-surface" class="mt-6 pt-5 border-t border-cocoa-400/20 dark:border-night-border transition-opacity duration-200">
+          <div id="flow-surface" class="mt-6 pt-5 border-t border-cocoa-400/20 dark:border-night-border">
             <div class="rounded-[24px] bg-cream-100/85 dark:bg-night-elevated/85 p-5">
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div>
                   <span class="text-[11px] font-semibold uppercase tracking-wider text-doodle-pink">Emotional Flow & Comfort</span>
                   <h4 class="font-serif text-xl font-semibold">지금 민지님의 마음 온도는 어떤가요?</h4>
                 </div>
-                <div class="flex items-center gap-3">
-                  <label class="flex items-center gap-1.5 text-[11px] text-cocoa-600 dark:text-night-muted">
-                    <span>투명도</span>
-                    <input type="range" id="flow-opacity-slider" min="45" max="100" value="95" class="w-16 accent-[#B8835A] cursor-pointer" />
-                  </label>
+                <div class="flex items-center gap-2">
                   <button type="button" class="close-drawer-panel px-2.5 py-1 rounded-full text-[11px] text-cocoa-400 hover:text-cocoa-800 cursor-pointer" data-target="flow-drawer">
                     닫기
                   </button>
@@ -634,6 +626,63 @@
                 <p id="flow-comfort-text" class="text-xs text-cocoa-600 dark:text-night-muted leading-relaxed">
                   위 버튼 중 지금 기분과 가장 닮은 항목을 누르면, 오늘 날짜에 맞춘 다정한 위로의 편지가 도착합니다.
                 </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 슬라이드 창 3: Guide (기본 사용 방법 안내) -->
+      <div id="guide-drawer" class="editorial-drawer-panel">
+        <div class="editorial-drawer-inner">
+          <div id="guide-surface" class="mt-6 pt-5 border-t border-cocoa-400/20 dark:border-night-border">
+            <div class="rounded-[24px] bg-cream-100/85 dark:bg-night-elevated/85 p-5">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div>
+                  <span class="text-[11px] font-semibold uppercase tracking-wider text-doodle-caramel">Quick Manual</span>
+                  <h4 class="font-serif text-xl font-semibold">다이어리 & 캘린더 기본 사용법</h4>
+                </div>
+                <button type="button" class="close-drawer-panel px-2.5 py-1 rounded-full text-[11px] text-cocoa-400 hover:text-cocoa-800 cursor-pointer" data-target="guide-drawer">
+                  닫기
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                <div class="rounded-[20px] bg-cream-50/90 dark:bg-night-card/90 p-3.5 space-y-1.5">
+                  <div class="flex items-center gap-1.5 text-xs font-semibold text-cocoa-900 dark:text-night-text">
+                    <span>🗓️</span><span>일정 추가 & 수정하기</span>
+                  </div>
+                  <p class="text-[11px] text-cocoa-600 dark:text-night-muted leading-relaxed">
+                    캘린더 날짜 칸에 마우스를 올리면 나타나는 <strong>+ 버튼</strong>이나 상단 <strong>+ 일정 추가</strong>로 새 일정을 적어요. 이미 등록된 일정이나 프로젝트 막대를 <strong>클릭</strong>하면 바로 수정·삭제할 수 있습니다.
+                  </p>
+                </div>
+
+                <div class="rounded-[20px] bg-cream-50/90 dark:bg-night-card/90 p-3.5 space-y-1.5">
+                  <div class="flex items-center gap-1.5 text-xs font-semibold text-cocoa-900 dark:text-night-text">
+                    <span>🖐️</span><span>드래그로 날짜·순서 변경</span>
+                  </div>
+                  <p class="text-[11px] text-cocoa-600 dark:text-night-muted leading-relaxed">
+                    캘린더 안의 일정을 끌어 다른 날짜에 놓으면 날짜가 바뀌어요. 프로젝트 막대 맨 앞 <strong>⋮ 기호</strong>만 드래그하면 마감일은 고정된 채 <strong>시작일만</strong> 바뀝니다. 오른쪽 할 일은 위아래로 끌어 순서를 바꾸거나 왼쪽 캘린더로 옮길 수 있어요.
+                  </p>
+                </div>
+
+                <div class="rounded-[20px] bg-cream-50/90 dark:bg-night-card/90 p-3.5 space-y-1.5">
+                  <div class="flex items-center gap-1.5 text-xs font-semibold text-cocoa-900 dark:text-night-text">
+                    <span>✅</span><span>할 일 완료 & 되돌리기</span>
+                  </div>
+                  <p class="text-[11px] text-cocoa-600 dark:text-night-muted leading-relaxed">
+                    할 일을 <strong>한 번 누르면</strong> 완료 표시가 됩니다. 이미 완료된 항목은 실수 방지를 위해 <strong>두 번 연속(더블클릭)</strong> 누르면 다시 미완료로 돌아가요. 남은 일은 <strong>미완료 내일로 ➔</strong> 버튼으로 한 번에 넘길 수 있습니다.
+                  </p>
+                </div>
+
+                <div class="rounded-[20px] bg-cream-50/90 dark:bg-night-card/90 p-3.5 space-y-1.5">
+                  <div class="flex items-center gap-1.5 text-xs font-semibold text-cocoa-900 dark:text-night-text">
+                    <span>🐶</span><span>초코 & 숨은 디테일</span>
+                  </div>
+                  <p class="text-[11px] text-cocoa-600 dark:text-night-muted leading-relaxed">
+                    오늘 할 일을 전부 끝내면 초코가 신나게 변신해요! 평소에도 초코를 마우스로 <strong>드래그해 쓰다듬으면</strong> 반갑게 반응합니다. 캘린더와 오른쪽 창 사이 세로 선을 드래그해 화면 너비도 조절해 보세요.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -784,11 +833,7 @@
           <span class="text-[11px] font-semibold uppercase tracking-wider text-doodle-sage">Chronological Storyline</span>
           <h3 class="font-serif text-2xl sm:text-3xl font-semibold">나의 발자취 타임라인</h3>
         </div>
-        <div class="flex flex-wrap items-center gap-3">
-          <label class="flex items-center gap-1.5 text-[11px] text-cocoa-600 dark:text-night-muted">
-            <span>투명도</span>
-            <input type="range" id="timeline-opacity-slider" min="50" max="100" value="98" class="w-20 accent-[#B8835A] cursor-pointer" />
-          </label>
+        <div class="flex flex-wrap items-center gap-2.5">
           <button type="button" id="toggle-add-timeline-form" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-doodle-sage/30 hover:bg-doodle-sage/50 text-cocoa-900 dark:text-doodle-sage spring-transition cursor-pointer">
             + 기록 추가
           </button>
@@ -1654,6 +1699,17 @@
       /* ---------------------------------------------------------
          8) 날짜별 / 오늘 할 일 렌더링 (필터 + 드래그 순서 변경 지원)
       --------------------------------------------------------- */
+      let draggedCalendarItem = null;
+
+      function escapeHTML(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
       function renderTodos() {
         const todayISO = getTodayISO();
         const isToday = selectedDateISO === todayISO;
@@ -1730,8 +1786,8 @@
           }`;
 
           li.innerHTML = `
-            <span class="todo-drag-grip text-[11px] text-cocoa-400/60 group-hover:text-cocoa-600 dark:group-hover:text-night-text select-none pl-0.5 shrink-0" title="드래그하여 순서 변경">⋮⋮</span>
-            <button type="button" class="flex items-center gap-2 flex-1 min-w-0 text-left cursor-pointer toggle-todo-btn" data-id="${todo.id}">
+            <span class="todo-drag-grip text-[11px] text-cocoa-400/60 group-hover:text-cocoa-600 dark:group-hover:text-night-text select-none pl-0.5 shrink-0" title="드래그하여 순서 또는 날짜 변경">⋮⋮</span>
+            <button type="button" class="flex items-center gap-2 flex-1 min-w-0 text-left cursor-pointer toggle-todo-btn" data-id="${todo.id}" title="${todo.done ? '두 번 눌러 미완료로 되돌리기' : '클릭하여 완료'}">
               <span class="w-4 h-4 rounded-full flex items-center justify-center text-[10px] border border-cocoa-400/40 shrink-0 transition ${
                 todo.done
                   ? 'bg-doodle-sage border-doodle-sage text-white'
@@ -1753,6 +1809,7 @@
 
           li.addEventListener('dragstart', (e) => {
             draggedTodoId = todo.id;
+            draggedCalendarItem = { kind: 'todo', id: todo.id };
             li.classList.add('todo-dragging');
             if (e.dataTransfer) {
               e.dataTransfer.effectAllowed = 'move';
@@ -1763,31 +1820,35 @@
           li.addEventListener('dragover', (e) => {
             e.preventDefault();
             if (!draggedTodoId || draggedTodoId === todo.id) return;
+            clearTodoDropIndicators();
             const rect = li.getBoundingClientRect();
-            const isAfter = (e.clientY - rect.top) > rect.height / 2;
-            list.querySelectorAll('.todo-item-row').forEach(row => {
-              row.classList.remove('todo-drop-before', 'todo-drop-after');
-            });
+            const isAfter = (e.clientY - rect.top) > (rect.height / 2);
             li.classList.add(isAfter ? 'todo-drop-after' : 'todo-drop-before');
-          });
-
-          li.addEventListener('dragleave', () => {
-            li.classList.remove('todo-drop-before', 'todo-drop-after');
           });
 
           li.addEventListener('drop', async (e) => {
             e.preventDefault();
+            e.stopPropagation();
+            if (!draggedTodoId || draggedTodoId === todo.id) {
+              clearTodoDropIndicators();
+              return;
+            }
             const rect = li.getBoundingClientRect();
-            const isAfter = (e.clientY - rect.top) > rect.height / 2;
-            const sourceId = draggedTodoId || (e.dataTransfer && e.dataTransfer.getData('text/plain'));
+            const isAfter = (e.clientY - rect.top) > (rect.height / 2);
+            const srcId = draggedTodoId;
             draggedTodoId = null;
+            draggedCalendarItem = null;
             clearTodoDropIndicators();
-            await reorderTodosByDrop(sourceId, todo.id, isAfter);
+            await reorderTodosByDrop(srcId, todo.id, isAfter);
           });
 
           li.addEventListener('dragend', () => {
             draggedTodoId = null;
+            draggedCalendarItem = null;
             clearTodoDropIndicators();
+            document.querySelectorAll('.calendar-cell.drag-over-target').forEach(el => {
+              el.classList.remove('drag-over-target');
+            });
           });
 
           list.appendChild(li);
@@ -1797,203 +1858,218 @@
       }
 
       /* ---------------------------------------------------------
-         9) 프로젝트 아카이브 렌더링 (수정 / 삭제 / 체크리스트 진행률 / 캘린더 연동)
+         9) 프로젝트 카테고리 UI & 프로젝트 목록 렌더링
       --------------------------------------------------------- */
-      function calcDDay(deadlineISO) {
-        const diff = diffDaysISO(getTodayISO(), deadlineISO);
-        if (diff === 0) return { label: 'D-Day', urgent: true };
-        if (diff > 0) return { label: `D-${diff}`, urgent: diff <= 3 };
-        return { label: `D+${Math.abs(diff)}`, urgent: false };
-      }
-
-      function renderProjects() {
-        const container = document.getElementById('project-list');
-        container.innerHTML = '';
-
-        const filtered = appData.projects
-          .filter(p => {
-            if (currentFilter === 'active' && p.completed) return false;
-            if (currentFilter === 'done' && !p.completed) return false;
-            if (currentCategoryFilter !== 'all' && p.tag !== currentCategoryFilter) return false;
-            return true;
-          })
-          .sort((a, b) => {
-            if (a.completed !== b.completed) return a.completed ? 1 : -1;
-            const dA = (a.deadline || '9999-12-31').localeCompare(b.deadline || '9999-12-31');
-            if (dA !== 0) return dA;
-            return (a.startDate || '').localeCompare(b.startDate || '');
-          });
-
-        if (filtered.length === 0) {
-          container.innerHTML = `<p class="text-xs text-cocoa-400 text-center py-6">해당 조건의 프로젝트가 없습니다.</p>`;
-          return;
-        }
-
-        filtered.forEach((proj, idx) => {
-          const dday = calcDDay(proj.deadline);
-          const subtasks = Array.isArray(proj.subtasks) ? proj.subtasks : [];
-          const doneSub = subtasks.filter(s => s.done).length;
-          const subPercent = subtasks.length > 0 ? Math.round((doneSub / subtasks.length) * 100) : (proj.completed ? 100 : 0);
-
-          const card = document.createElement('div');
-          card.className = `accordion-item rounded-[22px] p-3.5 spring-transition ${
-            proj.completed
-              ? 'bg-cream-100/50 dark:bg-night-elevated/40 opacity-80'
-              : 'bg-cream-100/90 dark:bg-night-elevated/85'
-          } ${idx === 0 ? 'open' : ''}`;
-
-          const badgeClass = proj.completed
-            ? 'bg-doodle-sage/25 text-cocoa-800 dark:text-doodle-sage'
-            : dday.urgent
-              ? 'bg-rose-400/20 text-rose-600 dark:text-rose-300 font-semibold'
-              : 'bg-doodle-butter/45 text-cocoa-800 dark:text-doodle-butter';
-
-          let subtasksHTML = '';
-          if (subtasks.length > 0) {
-            subtasksHTML = `
-              <div class="space-y-1 pt-1">
-                <div class="flex items-center justify-between text-[10px] text-cocoa-500">
-                  <span>진행률</span>
-                  <span>${doneSub}/${subtasks.length} (${subPercent}%)</span>
-                </div>
-                <div class="w-full h-1.5 rounded-full bg-cream-200 dark:bg-night-card overflow-hidden mb-1.5">
-                  <div class="h-full bg-doodle-sage rounded-full transition-all" style="width:${subPercent}%"></div>
-                </div>
-                ${subtasks.map(st => `
-                  <button type="button" class="toggle-subtask-btn flex items-center gap-1.5 w-full text-left text-[11px] py-0.5 cursor-pointer ${st.done ? 'line-through text-cocoa-400' : ''}" data-proj-id="${proj.id}" data-sub-id="${st.id}">
-                    <span class="w-3.5 h-3.5 rounded-full border border-cocoa-400/50 flex items-center justify-center text-[9px] ${st.done ? 'bg-doodle-sage border-doodle-sage text-white' : ''}">${st.done ? '✓' : ''}</span>
-                    <span class="truncate">${escapeHTML(st.text)}</span>
-                  </button>
-                `).join('')}
-              </div>
-            `;
-          }
-
-          card.innerHTML = `
-            <div class="flex items-start justify-between gap-1.5">
-              <div class="flex items-start gap-2 flex-1 min-w-0 cursor-pointer accordion-trigger">
-                <button type="button" class="toggle-proj-btn mt-0.5 w-4 h-4 rounded-full flex items-center justify-center text-[10px] border border-cocoa-400/40 shrink-0 cursor-pointer ${
-                  proj.completed
-                    ? 'bg-doodle-sage border-doodle-sage text-white'
-                    : 'bg-cream-50 dark:bg-night-card'
-                }" data-id="${proj.id}" title="완료 상태 전환">
-                  ${proj.completed ? '✓' : ''}
-                </button>
-                <div class="min-w-0 flex-1">
-                  <div class="flex flex-wrap items-center gap-1 mb-1">
-                    <span class="px-2 py-0.5 rounded-full text-[9px] font-medium bg-cream-50 dark:bg-night-card">
-                      ${escapeHTML(proj.tag)}
-                    </span>
-                    <span class="px-2 py-0.5 rounded-full text-[9px] ${badgeClass}">
-                      ${proj.completed ? '완료' : dday.label}
-                    </span>
-                  </div>
-                  <h4 class="text-xs font-semibold leading-snug break-keep ${proj.completed ? 'line-through text-cocoa-400' : ''}">
-                    ${escapeHTML(proj.title)}
-                  </h4>
-                </div>
-              </div>
-
-              <div class="flex items-center gap-0.5 shrink-0">
-                <button type="button" class="edit-proj-btn px-1.5 py-1 text-[11px] text-cocoa-400 hover:text-doodle-caramel cursor-pointer" data-id="${proj.id}" title="프로젝트 수정">
-                  ✎
-                </button>
-                <button type="button" class="accordion-trigger px-1.5 py-1 text-[11px] text-cocoa-400 hover:text-cocoa-800 cursor-pointer" title="상세 펼치기">
-                  <span class="accordion-chevron">▾</span>
-                </button>
-                <button type="button" class="delete-proj-btn px-1.5 py-1 text-[11px] text-cocoa-400 hover:text-rose-500 cursor-pointer" data-id="${proj.id}" title="프로젝트 삭제">
-                  ✕
-                </button>
-              </div>
-            </div>
-
-            <div class="accordion-content">
-              <div class="accordion-inner">
-                <div class="pt-2.5 mt-2.5 border-t border-cocoa-400/15 dark:border-night-border/60 text-[11px] text-cocoa-600 dark:text-night-muted space-y-2">
-                  <p class="leading-relaxed">${escapeHTML(proj.summary || '작성된 회고 메모가 없습니다.')}</p>
-                  ${subtasksHTML}
-                  <div class="text-[10px] text-cocoa-400 pt-0.5">
-                    기간: ${proj.startDate || proj.deadline} ~ ${proj.deadline}
-                  </div>
-                </div>
-              </div>
-            </div>
-          `;
-          container.appendChild(card);
-        });
-      }
-
       function renderCategoryUI() {
         const select = document.getElementById('proj-tag');
         if (select) {
           const prevVal = select.value;
-          select.innerHTML = '';
-          appData.categories.forEach(cat => {
-            const opt = document.createElement('option');
-            opt.value = cat;
-            opt.textContent = cat;
-            select.appendChild(opt);
-          });
-          if (appData.categories.includes(prevVal)) select.value = prevVal;
+          select.innerHTML = appData.categories.map(cat =>
+            `<option value="${escapeHTML(cat)}">${escapeHTML(cat)}</option>`
+          ).join('');
+          if (appData.categories.includes(prevVal)) {
+            select.value = prevVal;
+          }
         }
 
-        // 프로젝트 상단 필터 바의 카테고리 버튼 렌더링
         const filterPills = document.getElementById('proj-category-filter-pills');
         if (filterPills) {
           if (currentCategoryFilter !== 'all' && !appData.categories.includes(currentCategoryFilter)) {
             currentCategoryFilter = 'all';
           }
-          filterPills.innerHTML = '';
-          appData.categories.forEach(cat => {
-            const isSelected = currentCategoryFilter === cat;
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.dataset.catFilter = cat;
-            btn.className = `proj-cat-filter-btn px-2.5 py-1 rounded-full text-[11px] font-medium spring-transition cursor-pointer ${
-              isSelected
-                ? 'bg-doodle-sage text-white dark:bg-doodle-sage dark:text-cocoa-900'
+          filterPills.innerHTML = appData.categories.map(cat => {
+            const active = currentCategoryFilter === cat;
+            return `<button type="button" data-cat="${escapeHTML(cat)}" class="proj-cat-filter-btn px-2.5 py-1 rounded-full text-[11px] font-medium spring-transition cursor-pointer ${
+              active
+                ? 'bg-doodle-sage text-white'
                 : 'bg-cream-200/70 dark:bg-night-elevated text-cocoa-600 dark:text-night-muted hover:bg-doodle-sage/25'
-            }`;
-            btn.textContent = `#${cat}`;
-            filterPills.appendChild(btn);
-          });
+            }">${escapeHTML(cat)}</button>`;
+          }).join('');
         }
 
-        const list = document.getElementById('category-manage-list');
-        if (!list) return;
-        list.innerHTML = '';
-        appData.categories.forEach((cat, idx) => {
-          const li = document.createElement('li');
-          li.className = 'flex items-center justify-between gap-2 px-3.5 py-2 rounded-full bg-cream-100 dark:bg-night-elevated';
-          li.innerHTML = `
-            <input type="text" value="${escapeHTML(cat)}" data-idx="${idx}" class="cat-edit-input flex-1 bg-transparent text-xs font-medium focus:outline-none focus:border-b focus:border-doodle-caramel px-1" />
-            <div class="flex items-center gap-1 shrink-0">
-              <button type="button" class="save-cat-btn px-2.5 py-1 rounded-full text-[11px] bg-doodle-sage/30 hover:bg-doodle-sage/50 text-cocoa-900 dark:text-doodle-sage cursor-pointer" data-idx="${idx}">수정</button>
-              <button type="button" class="del-cat-btn px-2 py-1 rounded-full text-[11px] text-cocoa-400 hover:text-rose-500 cursor-pointer" data-idx="${idx}">✕</button>
-            </div>
-          `;
-          list.appendChild(li);
+        const manageList = document.getElementById('category-manage-list');
+        if (manageList) {
+          manageList.innerHTML = appData.categories.map((cat, idx) => `
+            <li class="flex items-center justify-between gap-2 px-3.5 py-2 rounded-full bg-cream-100 dark:bg-night-elevated">
+              <span class="text-xs font-medium truncate">${escapeHTML(cat)}</span>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" class="rename-cat-btn text-[11px] text-doodle-caramel hover:underline cursor-pointer" data-idx="${idx}">수정</button>
+                ${appData.categories.length > 1
+                  ? `<button type="button" class="delete-cat-btn text-[11px] text-rose-500 hover:underline cursor-pointer" data-idx="${idx}">삭제</button>`
+                  : ''}
+              </div>
+            </li>
+          `).join('');
+        }
+      }
+
+      function getDdayLabel(deadlineISO, completed) {
+        if (completed) return { text: '완료됨', cls: 'bg-doodle-sage/30 text-cocoa-800 dark:text-doodle-sage' };
+        const diff = diffDaysISO(getTodayISO(), deadlineISO);
+        if (diff < 0) return { text: `D+${Math.abs(diff)} 지남`, cls: 'bg-rose-500/20 text-rose-600 dark:text-rose-300' };
+        if (diff === 0) return { text: 'D-DAY', cls: 'bg-doodle-pink/50 text-cocoa-900 dark:text-doodle-pink font-semibold' };
+        if (diff <= 3) return { text: `D-${diff}`, cls: 'bg-doodle-peach/50 text-cocoa-900 dark:text-doodle-peach font-semibold' };
+        return { text: `D-${diff}`, cls: 'bg-cream-200 dark:bg-night-elevated text-cocoa-600 dark:text-night-muted' };
+      }
+
+      function renderProjects() {
+        const container = document.getElementById('project-list');
+        if (!container) return;
+
+        const openIds = new Set(
+          Array.from(container.querySelectorAll('.accordion-item.open')).map(el => el.dataset.projId)
+        );
+
+        let list = [...appData.projects];
+        if (currentFilter === 'active') list = list.filter(p => !p.completed);
+        if (currentFilter === 'done') list = list.filter(p => p.completed);
+        if (currentCategoryFilter !== 'all') {
+          list = list.filter(p => p.tag === currentCategoryFilter);
+        }
+
+        // 마감일이 가까운 순서로 정렬 (진행 중 우선)
+        list.sort((a, b) => {
+          if (a.completed !== b.completed) return a.completed ? 1 : -1;
+          return (a.deadline || '9999-12-31').localeCompare(b.deadline || '9999-12-31');
         });
+
+        if (list.length === 0) {
+          container.innerHTML = `<div class="text-xs text-cocoa-400 text-center py-8">표시할 프로젝트가 없습니다.</div>`;
+          return;
+        }
+
+        container.innerHTML = list.map(proj => {
+          const dday = getDdayLabel(proj.deadline, proj.completed);
+          const subtasks = Array.isArray(proj.subtasks) ? proj.subtasks : [];
+          const doneSub = subtasks.filter(s => s.done).length;
+          const pct = subtasks.length > 0
+            ? Math.round((doneSub / subtasks.length) * 100)
+            : (proj.completed ? 100 : 0);
+          const isOpen = openIds.has(proj.id);
+
+          return `
+            <article data-proj-id="${proj.id}" class="accordion-item ${isOpen ? 'open' : ''} rounded-[22px] bg-cream-100/85 dark:bg-night-elevated/85 p-3.5 spring-transition">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-start gap-2 min-w-0 flex-1">
+                  <button type="button" class="toggle-proj-done-btn mt-0.5 w-4 h-4 rounded-full border border-cocoa-400/50 flex items-center justify-center text-[10px] shrink-0 cursor-pointer transition ${
+                    proj.completed ? 'bg-doodle-sage border-doodle-sage text-white' : 'bg-cream-50 dark:bg-night-card'
+                  }" data-id="${proj.id}" title="완료 상태 전환">
+                    ${proj.completed ? '✓' : ''}
+                  </button>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-medium ${dday.cls}">${dday.text}</span>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] bg-cream-50/80 dark:bg-night-card text-cocoa-600 dark:text-night-muted">${escapeHTML(proj.tag || 'General')}</span>
+                    </div>
+                    <h4 class="text-xs sm:text-sm font-semibold leading-snug break-words ${proj.completed ? 'line-through text-cocoa-400' : ''}">
+                      ${escapeHTML(proj.title)}
+                    </h4>
+                    <p class="text-[10px] text-cocoa-400 mt-0.5">${proj.startDate || proj.deadline} ~ ${proj.deadline}</p>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-1 shrink-0">
+                  <button type="button" class="edit-proj-btn text-[11px] text-cocoa-400 hover:text-doodle-caramel px-1.5 py-0.5 cursor-pointer" data-id="${proj.id}" title="수정">✎</button>
+                  <button type="button" class="delete-proj-btn text-[11px] text-cocoa-400 hover:text-rose-500 px-1.5 py-0.5 cursor-pointer" data-id="${proj.id}" title="삭제">✕</button>
+                  <button type="button" class="toggle-accordion-btn w-6 h-6 rounded-full bg-cream-50/80 dark:bg-night-card flex items-center justify-center text-[10px] cursor-pointer" title="상세 펼치기">
+                    <span class="accordion-chevron">▾</span>
+                  </button>
+                </div>
+              </div>
+
+              ${subtasks.length > 0 ? `
+                <div class="mt-2.5 flex items-center gap-2">
+                  <div class="flex-1 h-1.5 rounded-full bg-cream-200 dark:bg-night-card overflow-hidden">
+                    <div class="h-full rounded-full bg-doodle-sage spring-transition" style="width: ${pct}%"></div>
+                  </div>
+                  <span class="text-[10px] text-cocoa-400 shrink-0">${doneSub}/${subtasks.length}</span>
+                </div>
+              ` : ''}
+
+              <div class="accordion-content">
+                <div class="accordion-inner">
+                  <div class="pt-3 mt-3 border-t border-cocoa-400/15 dark:border-night-border space-y-2.5">
+                    ${proj.summary ? `<p class="text-[11px] text-cocoa-600 dark:text-night-muted leading-relaxed">${escapeHTML(proj.summary)}</p>` : ''}
+                    ${subtasks.length > 0 ? `
+                      <ul class="space-y-1.5">
+                        ${subtasks.map(st => `
+                          <li>
+                            <button type="button" class="toggle-subtask-btn flex items-center gap-2 text-left w-full text-[11px] cursor-pointer ${st.done ? 'line-through text-cocoa-400' : ''}" data-proj-id="${proj.id}" data-sub-id="${st.id}">
+                              <span class="w-3.5 h-3.5 rounded-full border border-cocoa-400/40 flex items-center justify-center text-[9px] shrink-0 ${st.done ? 'bg-doodle-sage border-doodle-sage text-white' : ''}">
+                                ${st.done ? '✓' : ''}
+                              </span>
+                              <span class="break-words">${escapeHTML(st.text)}</span>
+                            </button>
+                          </li>
+                        `).join('')}
+                      </ul>
+                    ` : ''}
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function openProjectModal(proj = null) {
+        renderCategoryUI();
+        const titleEl = document.getElementById('project-modal-title');
+        const editIdEl = document.getElementById('proj-edit-id');
+        const nameEl = document.getElementById('proj-title');
+        const startEl = document.getElementById('proj-start-date');
+        const deadEl = document.getElementById('proj-deadline');
+        const tagEl = document.getElementById('proj-tag');
+        const subEl = document.getElementById('proj-subtasks');
+        const sumEl = document.getElementById('proj-summary');
+
+        if (proj) {
+          titleEl.textContent = '프로젝트 수정';
+          editIdEl.value = proj.id;
+          nameEl.value = proj.title || '';
+          startEl.value = proj.startDate || getTodayISO();
+          deadEl.value = proj.deadline || getTodayISO();
+          if (proj.tag && !appData.categories.includes(proj.tag)) {
+            appData.categories.push(proj.tag);
+            renderCategoryUI();
+          }
+          tagEl.value = proj.tag || appData.categories[0];
+          subEl.value = (proj.subtasks || []).map(s => s.text).join('\n');
+          sumEl.value = proj.summary || '';
+        } else {
+          titleEl.textContent = '새 프로젝트 아카이브';
+          editIdEl.value = '';
+          nameEl.value = '';
+          startEl.value = selectedDateISO || getTodayISO();
+          deadEl.value = addDaysISO(5, selectedDateISO || getTodayISO());
+          tagEl.value = appData.categories[0] || 'Design';
+          subEl.value = '';
+          sumEl.value = '';
+        }
+        openModal('project-modal', 'project-modal-card');
       }
 
       /* ---------------------------------------------------------
-         10) 캘린더 렌더링 (드래그 앤 드롭 이동 + 클릭 수정/삭제 + 할일/프로젝트 통합 표시)
+         10) 캘린더 렌더링 (호버 시 열 비율 확장, 프로젝트 연속 바,
+             시작일 단독 드래그, 일정/할 일 드래그 이동 & 클릭 수정/삭제)
       --------------------------------------------------------- */
-      const COLOR_STYLES = {
-        peach: 'bg-doodle-peach/45 text-cocoa-900 dark:bg-doodle-peach/25 dark:text-doodle-peach',
-        sage: 'bg-doodle-sage/40 text-cocoa-900 dark:bg-doodle-sage/25 dark:text-doodle-sage',
-        butter: 'bg-doodle-butter/55 text-cocoa-900 dark:bg-doodle-butter/25 dark:text-doodle-butter',
-        pink: 'bg-doodle-pink/45 text-cocoa-900 dark:bg-doodle-pink/25 dark:text-doodle-pink'
-      };
+      function setCalendarHoverColumn(colIdx) {
+        const grid = document.getElementById('calendar-grid');
+        const header = document.getElementById('calendar-weekday-header');
+        if (!grid || !header) return;
 
-      const PROJECT_SPAN_STYLES = [
-        'bg-doodle-peach/55 text-cocoa-900 dark:bg-doodle-peach/35 dark:text-cream-50',
-        'bg-doodle-sage/45 text-cocoa-900 dark:bg-doodle-sage/35 dark:text-cream-50',
-        'bg-doodle-butter/65 text-cocoa-900 dark:bg-doodle-butter/35 dark:text-cream-50',
-        'bg-doodle-pink/50 text-cocoa-900 dark:bg-doodle-pink/35 dark:text-cream-50'
-      ];
-
-      let draggedCalendarItem = null;
+        if (colIdx === null || colIdx === undefined) {
+          const resetCols = 'repeat(7, minmax(0, 1fr))';
+          grid.style.gridTemplateColumns = resetCols;
+          header.style.gridTemplateColumns = resetCols;
+        } else {
+          const cols = Array.from({ length: 7 }, (_, i) =>
+            i === colIdx ? 'minmax(0, 2.2fr)' : 'minmax(0, 0.8fr)'
+          ).join(' ');
+          grid.style.gridTemplateColumns = cols;
+          header.style.gridTemplateColumns = cols;
+        }
+      }
 
       function renderCalendar() {
         const year = viewDate.getFullYear();
@@ -2004,405 +2080,561 @@
         grid.innerHTML = '';
 
         const firstDay = new Date(year, month, 1).getDay();
-        const lastDate = new Date(year, month + 1, 0).getDate();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        const totalCells = Math.ceil((firstDay + daysInMonth) / 7) * 7;
         const todayISO = getTodayISO();
 
-        // 주간(7일) 단위로 프로젝트 가로 트랙(행 번호) 배정 -> 다른 주에 여백이 번지지 않고, 같은 주 내에서는 일직선 유지
-        const totalCells = firstDay + lastDate;
-        const totalWeeks = Math.ceil(totalCells / 7);
-        const weekTrackMaps = [];
+        const projectPalette = [
+          'bg-doodle-peach/55 dark:bg-doodle-peach/25 text-cocoa-900 dark:text-cream-50',
+          'bg-doodle-sage/45 dark:bg-doodle-sage/25 text-cocoa-900 dark:text-cream-50',
+          'bg-doodle-butter/65 dark:bg-doodle-butter/25 text-cocoa-900 dark:text-cream-50',
+          'bg-doodle-pink/50 dark:bg-doodle-pink/25 text-cocoa-900 dark:text-cream-50'
+        ];
 
-        const indexedProjects = appData.projects.map((p, idx) => ({
-          p,
-          idx,
-          start: p.startDate || p.deadline,
-          end: p.deadline
-        }));
-
-        for (let w = 0; w < totalWeeks; w++) {
-          const wStartDay = Math.max(1, w * 7 - firstDay + 1);
-          const wEndDay = Math.min(lastDate, (w + 1) * 7 - firstDay);
-          const wStartISO = `${year}-${String(month + 1).padStart(2, '0')}-${String(wStartDay).padStart(2, '0')}`;
-          const wEndISO = `${year}-${String(month + 1).padStart(2, '0')}-${String(wEndDay).padStart(2, '0')}`;
-
-          const weekProjects = indexedProjects
-            .filter(item => item.end >= wStartISO && item.start <= wEndISO)
-            .sort((a, b) => a.start.localeCompare(b.start) || b.end.localeCompare(a.end));
-
-          const trackEndDates = [];
-          const trackMap = new Map();
-          weekProjects.forEach(item => {
-            let assignedTrack = trackEndDates.findIndex(endDate => endDate < item.start);
-            if (assignedTrack === -1) {
-              assignedTrack = trackEndDates.length;
-              trackEndDates.push(item.end);
-            } else {
-              trackEndDates[assignedTrack] = item.end;
-            }
-            trackMap.set(item.p.id, { track: assignedTrack, colorIdx: item.idx });
-          });
-
-          weekTrackMaps.push({ weekProjects, trackMap });
-        }
-
-        const resetGridColumns = () => {
-          const defaultCols = 'repeat(7, minmax(0, 1fr))';
-          grid.style.gridTemplateColumns = defaultCols;
-          const header = document.getElementById('calendar-weekday-header');
-          if (header) header.style.gridTemplateColumns = defaultCols;
+        const schedColorMap = {
+          peach: 'bg-doodle-peach/45 text-cocoa-900 dark:text-cream-50',
+          sage: 'bg-doodle-sage/35 text-cocoa-900 dark:text-cream-50',
+          butter: 'bg-doodle-butter/50 text-cocoa-900 dark:text-cream-50',
+          pink: 'bg-doodle-pink/40 text-cocoa-900 dark:text-cream-50'
         };
 
-        const expandGridColumn = (targetCol) => {
-          const cols = Array.from({ length: 7 }, (_, i) => (i === targetCol ? 'minmax(0, 2.2fr)' : 'minmax(0, 0.8fr)')).join(' ');
-          grid.style.gridTemplateColumns = cols;
-          const header = document.getElementById('calendar-weekday-header');
-          if (header) header.style.gridTemplateColumns = cols;
-        };
+        const sortedProjects = [...appData.projects].sort((a, b) =>
+          (a.startDate || a.deadline).localeCompare(b.startDate || b.deadline)
+        );
 
-        resetGridColumns();
-        grid.onmouseleave = resetGridColumns;
+        for (let idx = 0; idx < totalCells; idx++) {
+          const dayNum = idx - firstDay + 1;
+          const colIdx = idx % 7;
+          const cell = document.createElement('div');
 
-        for (let i = 0; i < firstDay; i++) {
-          const empty = document.createElement('div');
-          empty.className = 'min-h-[86px] sm:min-h-[98px] rounded-[18px] bg-cream-100/40 dark:bg-night-elevated/25';
-          empty.addEventListener('mouseenter', () => expandGridColumn(i % 7));
-          grid.appendChild(empty);
-        }
+          if (dayNum < 1 || dayNum > daysInMonth) {
+            cell.className = 'calendar-cell min-h-[96px] rounded-[18px] bg-cream-100/35 dark:bg-night-elevated/25 p-1.5';
+            cell.addEventListener('mouseenter', () => setCalendarHoverColumn(colIdx));
+            grid.appendChild(cell);
+            continue;
+          }
 
-        for (let day = 1; day <= lastDate; day++) {
-          const dateISO = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+          const dateISO = `${year}-${String(month + 1).padStart(2, '0')}-${String(dayNum).padStart(2, '0')}`;
           const isToday = dateISO === todayISO;
           const isSelected = dateISO === selectedDateISO;
-          const cellIndex = firstDay + day - 1;
-          const colIndex = cellIndex % 7;
-          const weekIndex = Math.floor(cellIndex / 7);
 
-          const daySchedules = appData.schedules.filter(s => s.date === dateISO);
-          const dayTodos = appData.todos.filter(t => (t.date || todayISO) === dateISO);
-
-          const cell = document.createElement('div');
-          cell.className = `calendar-cell min-h-[92px] sm:min-h-[104px] rounded-[18px] p-1.5 flex flex-col cursor-pointer ${
+          cell.className = `calendar-cell min-h-[96px] rounded-[18px] p-1.5 flex flex-col gap-1 cursor-pointer ${
             isSelected
-              ? 'bg-cream-50 dark:bg-night-elevated ring-2 ring-doodle-caramel/50'
-              : 'bg-cream-100/75 dark:bg-night-elevated/65 hover:bg-cream-50 dark:hover:bg-night-elevated'
+              ? 'bg-cream-200/90 dark:bg-night-elevated ring-1 ring-doodle-caramel'
+              : 'bg-cream-100/75 dark:bg-night-elevated/60 hover:bg-cream-200/65 dark:hover:bg-night-elevated'
           }`;
-          cell.dataset.date = dateISO;
-          cell.addEventListener('mouseenter', () => expandGridColumn(colIndex));
 
-          // 캘린더 셀 드롭 이벤트 (드래그로 일정/할일/프로젝트 날짜 이동 및 시작일 단독 조정)
+          cell.addEventListener('mouseenter', () => setCalendarHoverColumn(colIdx));
+
+          // 날짜 헤더
+          const topRow = document.createElement('div');
+          topRow.className = 'flex items-center justify-between px-0.5';
+          topRow.innerHTML = `
+            <span class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-medium ${
+              isToday
+                ? 'bg-cocoa-800 text-cream-50 dark:bg-doodle-caramel dark:text-cocoa-900 font-semibold'
+                : colIdx === 0 ? 'text-rose-400' : 'text-cocoa-700 dark:text-night-text'
+            }">${dayNum}</span>
+            <button type="button" class="cell-hover-actions w-4 h-4 rounded-full bg-cream-50/90 dark:bg-night-card text-[10px] flex items-center justify-center hover:bg-doodle-peach/60 cursor-pointer" title="이 날짜에 일정 추가">+</button>
+          `;
+          topRow.querySelector('button').addEventListener('click', (e) => {
+            e.stopPropagation();
+            openScheduleModal({ date: dateISO });
+          });
+          cell.appendChild(topRow);
+
+          const itemsWrap = document.createElement('div');
+          itemsWrap.className = 'flex flex-col gap-1 min-w-0';
+
+          // 1) 해당 날짜에 걸친 프로젝트 막대 (여백 없이 촘촘히 배치, 시작일/일요일에만 제목 표시)
+          sortedProjects.forEach((proj, pIdx) => {
+            const sDate = proj.startDate || proj.deadline;
+            const eDate = proj.deadline || sDate;
+            if (dateISO < sDate || dateISO > eDate) return;
+
+            const isStart = dateISO === sDate;
+            const isEnd = dateISO === eDate;
+            const showLabel = isStart || colIdx === 0;
+            const barColor = projectPalette[pIdx % projectPalette.length];
+
+            const bar = document.createElement('div');
+            bar.draggable = true;
+            bar.className = `cal-draggable group/bar flex items-center gap-1 px-1.5 py-0.5 text-[10px] font-medium min-h-[20px] cursor-grab active:cursor-grabbing ${barColor} ${
+              isStart && isEnd ? 'rounded-full' : isStart ? 'rounded-l-full rounded-r-sm' : isEnd ? 'rounded-r-full rounded-l-sm' : 'rounded-sm'
+            }`;
+            bar.title = `${proj.title} (${sDate} ~ ${eDate})`;
+
+            if (isStart) {
+              const startHandle = document.createElement('span');
+              startHandle.draggable = true;
+              startHandle.className = 'px-0.5 text-[10px] opacity-70 hover:opacity-100 cursor-ew-resize shrink-0 font-bold';
+              startHandle.textContent = '⋮';
+              startHandle.title = '시작일만 드래그하여 변경';
+              startHandle.addEventListener('dragstart', (e) => {
+                e.stopPropagation();
+                draggedCalendarItem = { kind: 'project-start', id: proj.id };
+                if (e.dataTransfer) e.dataTransfer.effectAllowed = 'move';
+              });
+              bar.appendChild(startHandle);
+            }
+
+            if (showLabel) {
+              const lbl = document.createElement('span');
+              lbl.className = 'event-text leading-tight';
+              lbl.textContent = `${isStart ? '📌 ' : ''}${proj.title}`;
+              bar.appendChild(lbl);
+            } else {
+              const spacer = document.createElement('span');
+              spacer.className = 'inline-block h-[14px]';
+              bar.appendChild(spacer);
+            }
+
+            bar.addEventListener('dragstart', (e) => {
+              e.stopPropagation();
+              draggedCalendarItem = { kind: 'project-move', id: proj.id };
+              if (e.dataTransfer) e.dataTransfer.effectAllowed = 'move';
+            });
+
+            bar.addEventListener('click', (e) => {
+              e.stopPropagation();
+              openProjectModal(proj);
+            });
+
+            itemsWrap.appendChild(bar);
+          });
+
+          // 2) 해당 날짜의 일반 일정
+          appData.schedules.filter(s => s.date === dateISO).forEach(sched => {
+            const item = document.createElement('div');
+            item.draggable = true;
+            item.className = `cal-draggable flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] min-h-[20px] cursor-pointer ${schedColorMap[sched.color] || schedColorMap.peach}`;
+            item.innerHTML = `<span class="event-text leading-tight">• ${escapeHTML(sched.title)}</span>`;
+
+            item.addEventListener('dragstart', (e) => {
+              e.stopPropagation();
+              draggedCalendarItem = { kind: 'schedule', id: sched.id };
+              if (e.dataTransfer) e.dataTransfer.effectAllowed = 'move';
+            });
+
+            item.addEventListener('click', (e) => {
+              e.stopPropagation();
+              openScheduleModal({ kind: 'schedule', item: sched });
+            });
+
+            itemsWrap.appendChild(item);
+          });
+
+          // 3) 해당 날짜의 할 일
+          appData.todos.filter(t => (t.date || todayISO) === dateISO).forEach(todo => {
+            const item = document.createElement('div');
+            item.draggable = true;
+            item.className = `cal-draggable flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] min-h-[20px] cursor-pointer bg-cream-50/90 dark:bg-night-card/90 ${
+              todo.done ? 'line-through text-cocoa-400' : 'text-cocoa-800 dark:text-night-text'
+            }`;
+            item.innerHTML = `<span class="event-text leading-tight">${todo.done ? '✓' : '○'} ${escapeHTML(todo.text)}</span>`;
+
+            item.addEventListener('dragstart', (e) => {
+              e.stopPropagation();
+              draggedCalendarItem = { kind: 'todo', id: todo.id };
+              if (e.dataTransfer) e.dataTransfer.effectAllowed = 'move';
+            });
+
+            item.addEventListener('click', (e) => {
+              e.stopPropagation();
+              openScheduleModal({ kind: 'todo', item: todo });
+            });
+
+            itemsWrap.appendChild(item);
+          });
+
+          cell.appendChild(itemsWrap);
+
+          // 날짜 클릭 시 해당 날짜 선택 및 우측 할 일 패널 동기화
+          cell.addEventListener('click', () => {
+            selectedDateISO = dateISO;
+            renderCalendar();
+            renderTodos();
+          });
+
+          // 드래그 오버 & 드롭 처리 (일정 이동, 할 일 날짜 이동, 프로젝트 기간/시작일 변경)
           cell.addEventListener('dragover', (e) => {
             e.preventDefault();
             cell.classList.add('drag-over-target');
           });
+
           cell.addEventListener('dragleave', () => {
             cell.classList.remove('drag-over-target');
           });
+
           cell.addEventListener('drop', async (e) => {
             e.preventDefault();
-            cell.classList.remove('drag-over-target');
+            e.stopPropagation();
+            document.querySelectorAll('.calendar-cell.drag-over-target').forEach(el => {
+              el.classList.remove('drag-over-target');
+            });
             if (!draggedCalendarItem) return;
 
             const { kind, id } = draggedCalendarItem;
             draggedCalendarItem = null;
 
             if (kind === 'schedule') {
-              const s = appData.schedules.find(item => item.id === id);
-              if (s && s.date !== dateISO) {
-                s.date = dateISO;
+              const target = appData.schedules.find(s => s.id === id);
+              if (target && target.date !== dateISO) {
+                target.date = dateISO;
                 selectedDateISO = dateISO;
                 renderCalendar();
-                renderTodos();
                 await saveAllData();
-                showToast(`일정이 ${dateISO}로 이동되었습니다.`);
+                showToast(`일정을 ${dateISO}로 옮겼어요.`);
               }
             } else if (kind === 'todo') {
-              const t = appData.todos.find(item => item.id === id);
-              if (t && t.date !== dateISO) {
-                t.date = dateISO;
+              const target = appData.todos.find(t => t.id === id);
+              if (target && (target.date || todayISO) !== dateISO) {
+                target.date = dateISO;
                 selectedDateISO = dateISO;
-                renderCalendar();
                 renderTodos();
+                renderCalendar();
                 await saveAllData();
-                showToast(`할 일이 ${dateISO}로 이동되었습니다.`);
+                showToast(`할 일을 ${dateISO}로 옮겼어요.`);
               }
             } else if (kind === 'project-start') {
-              const p = appData.projects.find(item => item.id === id);
-              if (p) {
-                if (dateISO > p.deadline) {
-                  showToast('시작일은 마감일보다 뒤로 설정할 수 없습니다.');
-                  return;
+              const proj = appData.projects.find(p => p.id === id);
+              if (proj) {
+                if (dateISO <= proj.deadline) {
+                  proj.startDate = dateISO;
+                  renderProjects();
+                  renderCalendar();
+                  await saveAllData();
+                  showToast(`프로젝트 시작일을 ${dateISO}로 변경했어요.`);
+                } else {
+                  showToast('시작일은 마감기한보다 늦을 수 없어요.');
                 }
-                p.startDate = dateISO;
-                selectedDateISO = dateISO;
-                renderCalendar();
-                renderProjects();
-                await saveAllData();
-                showToast(`프로젝트 시작일이 ${p.startDate}로 변경되었습니다. (마감일 ${p.deadline} 유지)`);
               }
-            } else if (kind === 'project') {
-              const p = appData.projects.find(item => item.id === id);
-              if (p) {
-                const start = p.startDate || p.deadline;
-                const duration = Math.max(0, diffDaysISO(start, p.deadline));
-                p.startDate = dateISO;
-                p.deadline = addDaysISO(duration, dateISO);
-                selectedDateISO = dateISO;
-                renderCalendar();
-                renderProjects();
-                await saveAllData();
-                showToast(`프로젝트 기간이 ${p.startDate} ~ ${p.deadline}로 이동되었습니다.`);
+            } else if (kind === 'project-move') {
+              const proj = appData.projects.find(p => p.id === id);
+              if (proj) {
+                const oldStart = proj.startDate || proj.deadline;
+                const delta = diffDaysISO(oldStart, dateISO);
+                if (delta !== 0) {
+                  proj.startDate = addDaysISO(delta, oldStart);
+                  proj.deadline = addDaysISO(delta, proj.deadline);
+                  renderProjects();
+                  renderCalendar();
+                  await saveAllData();
+                  showToast(`프로젝트 일정을 ${proj.startDate} ~ ${proj.deadline}로 이동했어요.`);
+                }
               }
             }
           });
 
-          // 단일 날짜 항목(일정 + 할 일) HTML 생성
-          const singleDayItems = [
-            ...daySchedules.map(s => `
-              <div draggable="true" data-drag-kind="schedule" data-drag-id="${s.id}" data-id="${s.id}" data-kind="schedule" class="cal-draggable group/item edit-entry-trigger min-h-[20px] px-1.5 py-0.5 rounded-md text-[10px] ${COLOR_STYLES[s.color] || COLOR_STYLES.peach} flex items-center justify-between gap-1 cursor-grab active:cursor-grabbing" title="클릭: 수정 / 드래그: 날짜 변경">
-                <span class="event-text">${escapeHTML(s.title)}</span>
-                <button type="button" class="remove-sched-btn opacity-0 group-hover/item:opacity-100 text-[9px] hover:text-rose-600 font-bold shrink-0 cursor-pointer" data-id="${s.id}" title="삭제">✕</button>
-              </div>
-            `),
-            ...dayTodos.map(t => `
-              <div draggable="true" data-drag-kind="todo" data-drag-id="${t.id}" data-id="${t.id}" data-kind="todo" class="cal-draggable group/item edit-entry-trigger min-h-[20px] px-1.5 py-0.5 rounded-md text-[10px] bg-cream-50/90 dark:bg-night-card/90 border border-cocoa-400/20 flex items-center justify-between gap-1 cursor-grab active:cursor-grabbing ${t.done ? 'line-through opacity-60' : ''}" title="클릭: 할 일 수정 / 드래그: 날짜 이동">
-                <span class="event-text">${t.done ? '✓' : '•'} ${escapeHTML(t.text)}</span>
-                <button type="button" class="remove-todo-cal-btn opacity-0 group-hover/item:opacity-100 text-[9px] hover:text-rose-600 font-bold shrink-0 cursor-pointer" data-id="${t.id}" title="삭제">✕</button>
-              </div>
-            `)
-          ];
-
-          // 해당 날짜에 활성화된 프로젝트 트랙 맵핑 (빈 트랙 슬롯에는 일정·할 일을 끼워 넣어 여백 제거)
-          const { weekProjects, trackMap } = weekTrackMaps[weekIndex];
-          const activeByTrack = new Map();
-          let maxTrackToday = -1;
-
-          weekProjects.forEach(item => {
-            if (dateISO >= item.start && dateISO <= item.end) {
-              const meta = trackMap.get(item.p.id);
-              if (meta) {
-                activeByTrack.set(meta.track, { ...item, colorIdx: meta.colorIdx });
-                if (meta.track > maxTrackToday) maxTrackToday = meta.track;
-              }
-            }
-          });
-
-          let eventsHTML = '';
-          let singleIdx = 0;
-
-          for (let trackIdx = 0; trackIdx <= maxTrackToday; trackIdx++) {
-            const activeItem = activeByTrack.get(trackIdx);
-
-            if (!activeItem) {
-              // 겹친 프로젝트 사이의 빈 슬롯에 오늘 일정/할 일을 우선 배치해 여백 제거
-              if (singleIdx < singleDayItems.length) {
-                eventsHTML += singleDayItems[singleIdx++];
-              } else {
-                eventsHTML += `<div class="h-[20px] pointer-events-none select-none" aria-hidden="true"></div>`;
-              }
-              continue;
-            }
-
-            const { p, start, end, colorIdx } = activeItem;
-            const isStart = dateISO === start;
-            const isEnd = dateISO === end;
-            const isRowStart = colIndex === 0;
-            const isRowEnd = colIndex === 6;
-
-            const leftEdgeClass = (isStart || isRowStart) ? 'rounded-l-md pl-1' : '-ml-2 pl-2 rounded-l-none';
-            const rightEdgeClass = (isEnd || isRowEnd) ? 'rounded-r-md pr-1' : '-mr-2 pr-2 rounded-r-none';
-            const spanColor = PROJECT_SPAN_STYLES[colorIdx % PROJECT_SPAN_STYLES.length];
-            const showTitle = isStart || isRowStart;
-            const labelPrefix = isStart ? '📌 ' : '';
-
-            const startResizeHandle = isStart
-              ? `<span draggable="true" data-drag-kind="project-start" data-drag-id="${p.id}" class="cal-draggable inline-flex items-center justify-center px-1 mr-0.5 rounded bg-cocoa-900/15 dark:bg-cream-50/20 hover:bg-doodle-caramel hover:text-white cursor-ew-resize font-bold text-[9px] shrink-0" title="드래그하여 시작일만 변경 (마감일 고정)">⋮</span>`
-              : '';
-
-            eventsHTML += `
-              <div draggable="true" data-drag-kind="project" data-drag-id="${p.id}" data-proj-id="${p.id}" class="cal-draggable edit-proj-from-cal min-h-[20px] py-0.5 text-[10px] font-medium ${spanColor} ${leftEdgeClass} ${rightEdgeClass} flex items-center gap-0.5 cursor-grab active:cursor-grabbing" title="클릭: 프로젝트 수정 / ⋮ 드래그: 시작일만 변경">
-                ${startResizeHandle}
-                <span class="event-text">${showTitle ? labelPrefix + escapeHTML(p.title) : '&nbsp;'}</span>
-              </div>
-            `;
-          }
-
-          // 남은 일정과 할 일 이어서 배치
-          while (singleIdx < singleDayItems.length) {
-            eventsHTML += singleDayItems[singleIdx++];
-          }
-
-          cell.innerHTML = `
-            <div class="flex items-center justify-between mb-1 shrink-0">
-              <span class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-medium ${
-                isToday ? 'bg-cocoa-800 text-cream-50 dark:bg-doodle-caramel dark:text-cocoa-900 font-bold' : ''
-              }">
-                ${day}
-              </span>
-              <button type="button" class="cell-hover-actions quick-cell-add-btn w-4 h-4 rounded-full bg-cream-200 dark:bg-night-card text-[10px] flex items-center justify-center hover:bg-doodle-caramel hover:text-white cursor-pointer" data-date="${dateISO}" title="일정 추가">
-                +
-              </button>
-            </div>
-            <div class="cell-events-wrap min-w-0 flex-1 space-y-1">
-              ${eventsHTML}
-            </div>
-          `;
           grid.appendChild(cell);
         }
-        // 드래그 시작 핸들러 연결 (자식 핸들 드래그 시 부모 바 이벤트와 충돌 방지)
-        grid.querySelectorAll('.cal-draggable').forEach(el => {
-          el.addEventListener('dragstart', (e) => {
-            e.stopPropagation();
-            draggedCalendarItem = {
-              kind: el.dataset.dragKind,
-              id: el.dataset.dragId
-            };
-            e.dataTransfer.effectAllowed = 'move';
-          });
-          el.addEventListener('dragend', () => {
-            draggedCalendarItem = null;
-          });
-        });
 
+        grid.onmouseleave = () => setCalendarHoverColumn(null);
         renderSelectedDayPanel();
       }
 
       function renderSelectedDayPanel() {
-        document.getElementById('selected-day-title').textContent = `${selectedDateISO} 일정 · 할 일 · 프로젝트`;
-        const box = document.getElementById('selected-day-items');
-        const todayISO = getTodayISO();
-        const daySchedules = appData.schedules.filter(s => s.date === selectedDateISO);
-        const dayTodos = appData.todos.filter(t => (t.date || todayISO) === selectedDateISO);
-        const dayProjects = appData.projects.filter(p => {
-          const start = p.startDate || p.deadline;
-          return selectedDateISO >= start && selectedDateISO <= p.deadline;
-        });
+        const titleEl = document.getElementById('selected-day-title');
+        const listEl = document.getElementById('selected-day-items');
+        if (!titleEl || !listEl) return;
 
-        if (daySchedules.length === 0 && dayProjects.length === 0 && dayTodos.length === 0) {
-          box.innerHTML = `<p class="text-xs text-cocoa-400">이 날짜에 등록된 항목이 없습니다.</p>`;
+        titleEl.textContent = `${selectedDateISO} 일정 및 마감`;
+
+        const dayProjects = appData.projects.filter(p => {
+          const s = p.startDate || p.deadline;
+          return selectedDateISO >= s && selectedDateISO <= p.deadline;
+        });
+        const daySchedules = appData.schedules.filter(s => s.date === selectedDateISO);
+
+        if (dayProjects.length === 0 && daySchedules.length === 0) {
+          listEl.innerHTML = `<p class="text-xs text-cocoa-400 py-2">이 날짜에 등록된 일정이나 마감이 없습니다.</p>`;
           return;
         }
 
-        box.innerHTML = '';
-
+        const rows = [];
         dayProjects.forEach(p => {
-          const start = p.startDate || p.deadline;
-          const isDeadline = p.deadline === selectedDateISO;
-          const div = document.createElement('div');
-          div.className = 'flex items-center justify-between px-3.5 py-1.5 rounded-full bg-doodle-peach/25 text-xs';
-          div.innerHTML = `
-            <span class="truncate">${isDeadline ? '🚩 <strong>[마감]</strong>' : '📌 <strong>[프로젝트]</strong>'} ${escapeHTML(p.title)}</span>
-            <button type="button" class="edit-proj-from-cal px-2.5 py-0.5 rounded-full bg-cream-50/70 dark:bg-night-card/70 text-[10px] hover:text-doodle-caramel cursor-pointer shrink-0" data-proj-id="${p.id}">
-              수정
+          rows.push(`
+            <div class="flex items-center justify-between gap-2 px-3.5 py-2 rounded-full bg-doodle-peach/25 text-xs">
+              <span class="truncate">📌 <strong>[프로젝트]</strong> ${escapeHTML(p.title)} (${p.startDate || p.deadline} ~ ${p.deadline})</span>
+              <button type="button" class="detail-edit-proj-btn text-[11px] text-doodle-caramel hover:underline shrink-0 cursor-pointer" data-id="${p.id}">수정</button>
+            </div>
+          `);
+        });
+        daySchedules.forEach(s => {
+          rows.push(`
+            <div class="flex items-center justify-between gap-2 px-3.5 py-2 rounded-full bg-cream-100 dark:bg-night-elevated text-xs">
+              <span class="truncate">• ${escapeHTML(s.title)}</span>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" class="detail-edit-sched-btn text-[11px] text-doodle-caramel hover:underline cursor-pointer" data-id="${s.id}">수정</button>
+                <button type="button" class="detail-del-sched-btn text-[11px] text-rose-500 hover:underline cursor-pointer" data-id="${s.id}">삭제</button>
+              </div>
+            </div>
+          `);
+        });
+
+        listEl.innerHTML = rows.join('');
+      }
+
+      function openScheduleModal({ date = selectedDateISO, kind = 'schedule', item = null } = {}) {
+        const modalTitle = document.getElementById('schedule-modal-title');
+        const editIdEl = document.getElementById('sched-edit-id');
+        const editKindEl = document.getElementById('sched-edit-kind');
+        const titleInput = document.getElementById('sched-title');
+        const dateInput = document.getElementById('sched-date');
+        const colorWrap = document.getElementById('sched-color-wrap');
+        const colorSelect = document.getElementById('sched-color');
+        const delBtn = document.getElementById('schedule-delete-modal-btn');
+        const subBtn = document.getElementById('schedule-submit-btn');
+
+        editKindEl.value = kind;
+        if (item) {
+          editIdEl.value = item.id;
+          delBtn.classList.remove('hidden');
+          subBtn.textContent = '수정 완료';
+          if (kind === 'todo') {
+            modalTitle.textContent = '할 일 수정';
+            titleInput.value = item.text || '';
+            dateInput.value = item.date || getTodayISO();
+            colorWrap.classList.add('hidden');
+          } else {
+            modalTitle.textContent = '캘린더 일정 수정';
+            titleInput.value = item.title || '';
+            dateInput.value = item.date || date;
+            colorWrap.classList.remove('hidden');
+            colorSelect.value = item.color || 'peach';
+          }
+        } else {
+          editIdEl.value = '';
+          delBtn.classList.add('hidden');
+          subBtn.textContent = '일정 등록';
+          modalTitle.textContent = '캘린더 일정 추가';
+          titleInput.value = '';
+          dateInput.value = date || selectedDateISO;
+          colorWrap.classList.remove('hidden');
+          colorSelect.value = 'peach';
+        }
+
+        openModal('schedule-modal', 'schedule-modal-card');
+      }
+
+      /* ---------------------------------------------------------
+         11) Recommend / Flow / Timeline 렌더링
+      --------------------------------------------------------- */
+      let recommendOffset = 0;
+      let selectedTimelineId = null;
+
+      function toggleDrawerPanel(panelId) {
+        const allPanels = ['recommend-drawer', 'flow-drawer', 'guide-drawer'];
+        allPanels.forEach(id => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          if (id === panelId) {
+            el.classList.toggle('is-open');
+          } else {
+            el.classList.remove('is-open');
+          }
+        });
+      }
+
+      function renderRecommendations() {
+        const grid = document.getElementById('recommend-items-grid');
+        if (!grid) return;
+        const picks = [];
+        for (let i = 0; i < 3; i++) {
+          picks.push(SMALL_RECOMMENDATIONS[(recommendOffset + i) % SMALL_RECOMMENDATIONS.length]);
+        }
+        grid.innerHTML = picks.map(item => `
+          <button type="button" class="add-recommend-todo-btn text-left p-3.5 rounded-[20px] bg-cream-50/90 dark:bg-night-card/90 hover:bg-doodle-butter/35 spring-transition cursor-pointer flex flex-col justify-between gap-1.5" data-title="${escapeHTML(item.title)}">
+            <span class="text-xs font-semibold text-cocoa-900 dark:text-night-text">+ ${escapeHTML(item.title)}</span>
+            <span class="text-[11px] text-cocoa-600 dark:text-night-muted leading-snug">${escapeHTML(item.desc)}</span>
+          </button>
+        `).join('');
+      }
+
+      function renderFlowComfort(moodKey) {
+        const list = FLOW_COMFORT_LIBRARY[moodKey];
+        if (!list) return;
+        const daySeed = Math.floor(new Date().getTime() / (1000 * 60 * 60 * 24));
+        const pick = list[daySeed % list.length];
+        document.getElementById('flow-comfort-title').textContent = pick.title;
+        document.getElementById('flow-comfort-text').textContent = pick.body;
+
+        document.querySelectorAll('.flow-mood-btn').forEach(btn => {
+          const active = btn.dataset.mood === moodKey;
+          btn.classList.toggle('ring-2', active);
+          btn.classList.toggle('ring-doodle-pink', active);
+        });
+      }
+
+      function renderTimeline() {
+        const track = document.getElementById('timeline-horizontal-track');
+        if (!track) return;
+
+        const sorted = [...(appData.timelineEntries || [])].sort((a, b) => a.date.localeCompare(b.date));
+        if (!selectedTimelineId && sorted.length > 0) {
+          selectedTimelineId = sorted[sorted.length - 1].id;
+        }
+
+        const lineHTML = `<div class="absolute left-0 right-0 top-[38px] h-[1.5px] bg-cocoa-400/35 dark:bg-night-border pointer-events-none"></div>`;
+        const nodesHTML = sorted.map(node => {
+          const isSelected = node.id === selectedTimelineId;
+          return `
+            <button type="button" class="tl-node-btn relative z-10 flex flex-col items-center text-center w-44 shrink-0 group cursor-pointer" data-id="${node.id}">
+              <span class="text-[10px] font-medium text-cocoa-400 mb-2">${node.date}</span>
+              <span class="w-4 h-4 rounded-full border-2 spring-transition ${
+                isSelected
+                  ? 'bg-doodle-caramel border-cocoa-800 dark:border-cream-50 scale-125'
+                  : 'bg-cream-50 dark:bg-night-card border-doodle-sage group-hover:scale-110'
+              }"></span>
+              <span class="mt-2.5 text-xs font-semibold line-clamp-1 ${isSelected ? 'text-doodle-caramel' : ''}">${escapeHTML(node.title)}</span>
+              <span class="mt-0.5 text-[11px] text-cocoa-600 dark:text-night-muted line-clamp-2 leading-snug">${escapeHTML(node.brief)}</span>
             </button>
           `;
-          box.appendChild(div);
-        });
+        }).join('');
 
-        daySchedules.forEach(s => {
-          const div = document.createElement('div');
-          div.className = `flex items-center justify-between px-3.5 py-1.5 rounded-full text-xs ${COLOR_STYLES[s.color] || COLOR_STYLES.peach}`;
-          div.innerHTML = `
-            <span class="edit-entry-trigger flex-1 truncate cursor-pointer" data-id="${s.id}" data-kind="schedule">• ${escapeHTML(s.title)}</span>
-            <div class="flex items-center gap-1 shrink-0">
-              <button type="button" class="edit-entry-trigger px-2 py-0.5 rounded-full bg-cream-50/70 dark:bg-night-card/70 text-[10px] hover:text-doodle-caramel cursor-pointer" data-id="${s.id}" data-kind="schedule">수정</button>
-              <button type="button" class="remove-sched-btn px-2 py-0.5 rounded-full bg-cream-50/70 dark:bg-night-card/70 text-[10px] hover:text-rose-600 cursor-pointer" data-id="${s.id}">삭제</button>
-            </div>
-          `;
-          box.appendChild(div);
-        });
+        track.innerHTML = lineHTML + nodesHTML;
 
-        dayTodos.forEach(t => {
-          const div = document.createElement('div');
-          div.className = 'flex items-center justify-between px-3.5 py-1.5 rounded-full bg-cream-100 dark:bg-night-elevated text-xs';
-          div.innerHTML = `
-            <span class="edit-entry-trigger flex-1 truncate cursor-pointer ${t.done ? 'line-through text-cocoa-400' : ''}" data-id="${t.id}" data-kind="todo">${t.done ? '✓' : '☐'} [할 일] ${escapeHTML(t.text)}</span>
-            <div class="flex items-center gap-1 shrink-0">
-              <button type="button" class="edit-entry-trigger px-2 py-0.5 rounded-full bg-cream-50 dark:bg-night-card text-[10px] hover:text-doodle-caramel cursor-pointer" data-id="${t.id}" data-kind="todo">수정</button>
-              <button type="button" class="remove-todo-cal-btn px-2 py-0.5 rounded-full bg-cream-50 dark:bg-night-card text-[10px] hover:text-rose-600 cursor-pointer" data-id="${t.id}">삭제</button>
-            </div>
-          `;
-          box.appendChild(div);
-        });
+        const activeNode = sorted.find(n => n.id === selectedTimelineId);
+        const delBtn = document.getElementById('delete-timeline-node-btn');
+        if (activeNode) {
+          document.getElementById('reader-date-pill').textContent = activeNode.date;
+          document.getElementById('reader-title').textContent = activeNode.title;
+          document.getElementById('reader-brief').textContent = activeNode.brief;
+          document.getElementById('reader-story').textContent = activeNode.story;
+          delBtn.classList.remove('hidden');
+        } else {
+          document.getElementById('reader-date-pill').textContent = '기록 없음';
+          document.getElementById('reader-title').textContent = '첫 발자취를 추가해 보세요';
+          document.getElementById('reader-brief').textContent = '';
+          document.getElementById('reader-story').textContent = '상단의 "+ 기록 추가" 버튼을 눌러 소중한 순간을 기록할 수 있습니다.';
+          delBtn.classList.add('hidden');
+        }
       }
 
       /* ---------------------------------------------------------
-         11) 비밀 슬라이드 서랍 (404 위장 + 0807 암호 검증 + AES-256-GCM 금고)
+         12) 암호화 비밀 금고 렌더링
       --------------------------------------------------------- */
-      async function renderSecretVault() {
+      async function renderSecretNotes() {
         const list = document.getElementById('secret-notes-list');
-        list.innerHTML = '';
+        if (!list) return;
 
-        if (!sessionPassword) return;
-        if (appData.encryptedSecrets.length === 0) {
-          list.innerHTML = `<p class="text-xs text-cocoa-400 text-center py-6">보관된 암호화 비밀 메모가 없습니다.</p>`;
+        const notes = appData.encryptedSecrets || [];
+        if (notes.length === 0) {
+          list.innerHTML = `<p class="text-xs text-cocoa-400 text-center py-6">보관된 비밀 기록이 없습니다.</p>`;
           return;
         }
 
-        for (const item of appData.encryptedSecrets) {
+        const keyPwd = sessionPassword || '0906';
+        const cards = await Promise.all(notes.map(async (item) => {
+          let decryptedText = '(복호화 키 확인 필요)';
           try {
-            const decryptedStr = await CryptoVault.decrypt(item.payload, sessionPassword);
-            const parsed = JSON.parse(decryptedStr);
-            const card = document.createElement('div');
-            card.className = 'p-4 rounded-[22px] bg-cream-100 dark:bg-night-elevated border border-cream-300 dark:border-night-border space-y-1.5';
-            card.innerHTML = `
-              <div class="flex items-center justify-between">
-                <h5 class="text-xs font-semibold text-cocoa-900 dark:text-night-text">${escapeHTML(parsed.title)}</h5>
-                <button type="button" class="delete-secret-btn text-[11px] text-cocoa-400 hover:text-rose-500 cursor-pointer" data-id="${item.id}">삭제</button>
+            decryptedText = await CryptoVault.decrypt(item.encrypted, keyPwd);
+          } catch (_) {}
+          return `
+            <div class="p-4 rounded-[22px] bg-cream-100 dark:bg-night-elevated border border-cream-300 dark:border-night-border space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <h5 class="text-xs font-semibold text-cocoa-900 dark:text-night-text">${escapeHTML(item.title)}</h5>
+                <button type="button" class="delete-secret-note-btn text-[11px] text-rose-500 hover:underline cursor-pointer" data-id="${item.id}">삭제</button>
               </div>
-              <p class="text-xs text-cocoa-600 dark:text-night-muted whitespace-pre-line leading-relaxed">${escapeHTML(parsed.body)}</p>
-              <span class="block text-[10px] text-cocoa-400">${item.createdAt}</span>
-            `;
-            list.appendChild(card);
-          } catch (e) {
-            const errCard = document.createElement('div');
-            errCard.className = 'p-3 rounded-[20px] bg-rose-500/10 text-[11px] text-rose-500';
-            errCard.textContent = '다른 마스터 비밀번호로 암호화된 항목입니다.';
-            list.appendChild(errCard);
-          }
-        }
-      }
+              <p class="text-xs text-cocoa-600 dark:text-night-muted whitespace-pre-line leading-relaxed">${escapeHTML(decryptedText)}</p>
+              <span class="block text-[10px] text-cocoa-400">${item.createdAt || ''}</span>
+            </div>
+          `;
+        }));
 
-      function openSecretDrawer(directUnlockVault = false) {
-        const drawer = document.getElementById('secret-drawer');
-        const backdrop = document.getElementById('secret-drawer-backdrop');
-        backdrop.classList.remove('hidden');
-        requestAnimationFrame(() => {
-          backdrop.classList.remove('opacity-0');
-          drawer.classList.remove('-translate-x-full');
-        });
-
-        if (directUnlockVault) {
-          activateRealVault();
-        } else {
-          document.getElementById('drawer-header-label').textContent = '404 Not Found';
-          document.getElementById('decoy-404-view').classList.remove('hidden');
-          document.getElementById('real-secret-vault').classList.add('hidden');
-          document.getElementById('real-secret-vault').classList.remove('flex');
-        }
-      }
-
-      function activateRealVault() {
-        document.getElementById('drawer-header-label').textContent = 'Secret Encrypted Vault';
-        document.getElementById('decoy-404-view').classList.add('hidden');
-        document.getElementById('real-secret-vault').classList.remove('hidden');
-        document.getElementById('real-secret-vault').classList.add('flex');
-        renderSecretVault();
-      }
-
-      function closeSecretDrawer() {
-        const drawer = document.getElementById('secret-drawer');
-        const backdrop = document.getElementById('secret-drawer-backdrop');
-        backdrop.classList.add('opacity-0');
-        drawer.classList.add('-translate-x-full');
-        setTimeout(() => backdrop.classList.add('hidden'), 350);
+        list.innerHTML = cards.join('');
       }
 
       /* ---------------------------------------------------------
-         12) 모달 오픈 / 클로즈 헬퍼 (일정/할일 통합 수정 & 프로젝트 수정)
+         13) 초코 쓰다듬기 & 좌우 스플리터 & 모달 유틸
       --------------------------------------------------------- */
+      function initBerryPetting() {
+        const container = document.getElementById('berry-illustration-container');
+        if (!container) return;
+
+        let isDragging = false;
+        let distanceMoved = 0;
+        let lastX = 0;
+        let lastY = 0;
+
+        const triggerPetAnimation = () => {
+          if (isPettingBerry) return;
+          isPettingBerry = true;
+          updateBerryAndHero();
+          clearTimeout(berryPetTimer);
+          const duration = isNightMode ? 1000 : 2000;
+          berryPetTimer = setTimeout(() => {
+            isPettingBerry = false;
+            updateBerryAndHero();
+          }, duration);
+        };
+
+        const startDrag = (x, y) => {
+          isDragging = true;
+          distanceMoved = 0;
+          lastX = x;
+          lastY = y;
+        };
+
+        const moveDrag = (x, y) => {
+          if (!isDragging) return;
+          distanceMoved += Math.hypot(x - lastX, y - lastY);
+          lastX = x;
+          lastY = y;
+          if (distanceMoved > 28) {
+            isDragging = false;
+            triggerPetAnimation();
+          }
+        };
+
+        container.addEventListener('mousedown', (e) => startDrag(e.clientX, e.clientY));
+        window.addEventListener('mousemove', (e) => moveDrag(e.clientX, e.clientY));
+        window.addEventListener('mouseup', () => { isDragging = false; });
+
+        container.addEventListener('touchstart', (e) => {
+          if (e.touches[0]) startDrag(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: true });
+        container.addEventListener('touchmove', (e) => {
+          if (e.touches[0]) moveDrag(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: true });
+        container.addEventListener('touchend', () => { isDragging = false; });
+      }
+
+      function initPaneResizer() {
+        const resizer = document.querySelector('.pane-resizer');
+        const container = document.getElementById('workspace-split-container');
+        const leftPane = document.getElementById('pane-calendar');
+        const rightPane = document.getElementById('pane-right-stack');
+        if (!resizer || !container || !leftPane || !rightPane) return;
+
+        let dragging = false;
+
+        resizer.addEventListener('mousedown', (e) => {
+          e.preventDefault();
+          dragging = true;
+          resizer.classList.add('is-dragging');
+        });
+
+        window.addEventListener('mousemove', (e) => {
+          if (!dragging) return;
+          const rect = container.getBoundingClientRect();
+          const pct = ((e.clientX - rect.left) / rect.width) * 100;
+          const clamped = Math.min(75, Math.max(35, pct));
+          leftPane.style.flexBasis = `${clamped}%`;
+          rightPane.style.flexBasis = `${100 - clamped}%`;
+        });
+
+        window.addEventListener('mouseup', () => {
+          if (!dragging) return;
+          dragging = false;
+          resizer.classList.remove('is-dragging');
+        });
+      }
+
       function openModal(modalId, cardId) {
         const modal = document.getElementById(modalId);
         const card = document.getElementById(cardId);
+        if (!modal || !card) return;
         modal.classList.remove('hidden');
         modal.classList.add('flex');
         requestAnimationFrame(() => {
@@ -2411,498 +2643,296 @@
       }
 
       function closeAllModals() {
-        document.querySelectorAll('#project-modal, #schedule-modal, #sync-modal, #category-modal').forEach(m => {
-          m.classList.add('hidden');
-          m.classList.remove('flex');
-        });
-        document.querySelectorAll('#project-modal-card, #schedule-modal-card, #sync-modal-card, #category-modal-card').forEach(c => {
-          c.classList.add('scale-95', 'opacity-0');
-        });
-      }
-
-      function openScheduleModalForCreate(dateISO) {
-        document.getElementById('schedule-modal-title').textContent = '캘린더 일정 추가';
-        document.getElementById('schedule-submit-btn').textContent = '일정 등록';
-        document.getElementById('sched-edit-id').value = '';
-        document.getElementById('sched-edit-kind').value = 'schedule';
-        document.getElementById('sched-title').value = '';
-        document.getElementById('sched-date').value = dateISO || selectedDateISO;
-        document.getElementById('sched-color').value = 'peach';
-        document.getElementById('sched-color-wrap').classList.remove('hidden');
-        document.getElementById('schedule-delete-modal-btn').classList.add('hidden');
-        openModal('schedule-modal', 'schedule-modal-card');
-      }
-
-      function openEntryModalForEdit(id, kind = 'schedule') {
-        if (kind === 'todo') {
-          const target = appData.todos.find(t => t.id === id);
-          if (!target) return;
-          document.getElementById('schedule-modal-title').textContent = '할 일 수정';
-          document.getElementById('schedule-submit-btn').textContent = '수정 완료';
-          document.getElementById('sched-edit-id').value = target.id;
-          document.getElementById('sched-edit-kind').value = 'todo';
-          document.getElementById('sched-title').value = target.text;
-          document.getElementById('sched-date').value = target.date || getTodayISO();
-          document.getElementById('sched-color-wrap').classList.add('hidden');
-          document.getElementById('schedule-delete-modal-btn').classList.remove('hidden');
-          openModal('schedule-modal', 'schedule-modal-card');
-          return;
-        }
-
-        const target = appData.schedules.find(s => s.id === id);
-        if (!target) return;
-        document.getElementById('schedule-modal-title').textContent = '캘린더 일정 수정';
-        document.getElementById('schedule-submit-btn').textContent = '수정 완료';
-        document.getElementById('sched-edit-id').value = target.id;
-        document.getElementById('sched-edit-kind').value = 'schedule';
-        document.getElementById('sched-title').value = target.title;
-        document.getElementById('sched-date').value = target.date;
-        document.getElementById('sched-color').value = target.color || 'peach';
-        document.getElementById('sched-color-wrap').classList.remove('hidden');
-        document.getElementById('schedule-delete-modal-btn').classList.remove('hidden');
-        openModal('schedule-modal', 'schedule-modal-card');
-      }
-
-      function openProjectModalForCreate() {
-        renderCategoryUI();
-        document.getElementById('project-modal-title').textContent = '새 프로젝트 아카이브';
-        document.getElementById('project-submit-btn').textContent = '저장하기';
-        document.getElementById('proj-edit-id').value = '';
-        document.getElementById('proj-title').value = '';
-        document.getElementById('proj-start-date').value = selectedDateISO || getTodayISO();
-        document.getElementById('proj-deadline').value = selectedDateISO || getTodayISO();
-        document.getElementById('proj-subtasks').value = '';
-        document.getElementById('proj-summary').value = '';
-        openModal('project-modal', 'project-modal-card');
-      }
-
-      function openProjectModalForEdit(projId) {
-        const proj = appData.projects.find(p => p.id === projId);
-        if (!proj) return;
-        renderCategoryUI();
-        document.getElementById('project-modal-title').textContent = '프로젝트 수정';
-        document.getElementById('project-submit-btn').textContent = '수정 완료';
-        document.getElementById('proj-edit-id').value = proj.id;
-        document.getElementById('proj-title').value = proj.title;
-        document.getElementById('proj-start-date').value = proj.startDate || proj.deadline;
-        document.getElementById('proj-deadline').value = proj.deadline;
-        document.getElementById('proj-tag').value = proj.tag;
-        document.getElementById('proj-subtasks').value = (proj.subtasks || []).map(s => s.text).join('\n');
-        document.getElementById('proj-summary').value = proj.summary || '';
-        openModal('project-modal', 'project-modal-card');
-      }
-
-      /* ---------------------------------------------------------
-         12-1) Recommend / Timeline / Flow 렌더링
-      --------------------------------------------------------- */
-      let recommendOffset = 0;
-      let activeTimelineNodeId = null;
-
-      function renderRecommendations() {
-        const grid = document.getElementById('recommend-items-grid');
-        if (!grid) return;
-        grid.innerHTML = '';
-
-        const total = SMALL_RECOMMENDATIONS.length;
-        for (let i = 0; i < 3; i++) {
-          const item = SMALL_RECOMMENDATIONS[(recommendOffset + i) % total];
-          const card = document.createElement('button');
-          card.type = 'button';
-          card.className = 'text-left p-3.5 rounded-[20px] bg-cream-50/90 dark:bg-night-card/90 hover:bg-doodle-butter/35 dark:hover:bg-doodle-butter/15 spring-transition cursor-pointer flex flex-col justify-between gap-1.5';
-          card.innerHTML = `
-            <span class="text-xs font-semibold text-cocoa-900 dark:text-night-text">+ ${escapeHTML(item.title)}</span>
-            <span class="text-[11px] text-cocoa-600 dark:text-night-muted leading-snug">${escapeHTML(item.desc)}</span>
-          `;
-          card.addEventListener('click', async () => {
-            appData.todos.push({ id: 't_' + Date.now(), date: selectedDateISO, text: item.title, done: false });
-            renderTodos();
-            renderCalendar();
-            await saveAllData();
-            showToast(`'${item.title}' 할 일에 담았어요!`);
-          });
-          grid.appendChild(card);
-        }
-      }
-
-      function renderFlowComfort(moodKey) {
-        const list = FLOW_COMFORT_LIBRARY[moodKey];
-        if (!list) return;
-        const daySeed = Math.floor(new Date().getTime() / (1000 * 60 * 60 * 24));
-        const picked = list[daySeed % list.length];
-        document.getElementById('flow-comfort-title').textContent = picked.title;
-        document.getElementById('flow-comfort-text').textContent = picked.body;
-      }
-
-      function renderTimeline() {
-        const track = document.getElementById('timeline-horizontal-track');
-        if (!track) return;
-
-        track.querySelectorAll('.tl-node-item').forEach(el => el.remove());
-
-        const sorted = [...(appData.timelineEntries || [])].sort((a, b) => a.date.localeCompare(b.date));
-        if (sorted.length === 0) return;
-
-        if (!activeTimelineNodeId || !sorted.some(n => n.id === activeTimelineNodeId)) {
-          activeTimelineNodeId = sorted[sorted.length - 1].id;
-        }
-
-        sorted.forEach(node => {
-          const isSelected = node.id === activeTimelineNodeId;
-          const item = document.createElement('div');
-          item.className = 'tl-node-item relative z-10 w-52 shrink-0 flex flex-col items-center text-center cursor-pointer group';
-          item.innerHTML = `
-            <span class="text-[11px] font-medium text-cocoa-500 dark:text-night-muted mb-2">${escapeHTML(node.date)}</span>
-            <button type="button" class="w-6 h-6 rounded-full flex items-center justify-center spring-transition cursor-pointer ${
-              isSelected
-                ? 'bg-doodle-caramel ring-4 ring-doodle-caramel/30 scale-115'
-                : 'bg-cream-50 dark:bg-night-card border-2 border-doodle-caramel group-hover:scale-110'
-            }">
-              <span class="w-2 h-2 rounded-full ${isSelected ? 'bg-cream-50' : 'bg-doodle-caramel'}"></span>
-            </button>
-            <div class="mt-3 px-3 py-2.5 rounded-[18px] w-full spring-transition ${
-              isSelected
-                ? 'bg-cream-100 dark:bg-night-elevated'
-                : 'bg-transparent group-hover:bg-cream-100/70 dark:group-hover:bg-night-elevated/60'
-            }">
-              <h5 class="text-xs font-semibold text-cocoa-900 dark:text-night-text line-clamp-1 mb-1">${escapeHTML(node.title)}</h5>
-              <p class="text-[11px] text-cocoa-600 dark:text-night-muted line-clamp-2 leading-snug">${escapeHTML(node.brief)}</p>
-            </div>
-          `;
-          item.addEventListener('click', () => {
-            activeTimelineNodeId = node.id;
-            renderTimeline();
-          });
-          track.appendChild(item);
-        });
-
-        const current = sorted.find(n => n.id === activeTimelineNodeId);
-        if (current) {
-          document.getElementById('reader-date-pill').textContent = current.date;
-          document.getElementById('reader-title').textContent = current.title;
-          document.getElementById('reader-brief').textContent = current.brief;
-          document.getElementById('reader-story').textContent = current.story;
-          document.getElementById('delete-timeline-node-btn').classList.remove('hidden');
-        }
-      }
-
-      function escapeHTML(str) {
-        return String(str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
-      }
-
-      /* ---------------------------------------------------------
-         13) 드래그 스플리터 (캘린더 / 할 일 / 프로젝트 크기 조절)
-      --------------------------------------------------------- */
-      function initPaneResizers() {
-        document.querySelectorAll('.pane-resizer').forEach(resizer => {
-          resizer.addEventListener('mousedown', (e) => {
-            e.preventDefault();
-            const container = document.getElementById('workspace-split-container');
-            const leftEl = document.getElementById(resizer.dataset.left);
-            const rightEl = document.getElementById(resizer.dataset.right);
-            if (!container || !leftEl || !rightEl) return;
-
-            resizer.classList.add('is-dragging');
-            const startX = e.clientX;
-            const totalW = container.getBoundingClientRect().width;
-            const startLeftW = leftEl.getBoundingClientRect().width;
-            const startRightW = rightEl.getBoundingClientRect().width;
-
-            const onMouseMove = (moveEvent) => {
-              const dx = moveEvent.clientX - startX;
-              const minPx = 220;
-              let newLeftW = startLeftW + dx;
-              let newRightW = startRightW - dx;
-
-              if (newLeftW < minPx) {
-                newRightW -= (minPx - newLeftW);
-                newLeftW = minPx;
-              }
-              if (newRightW < minPx) {
-                newLeftW -= (minPx - newRightW);
-                newRightW = minPx;
-              }
-
-              leftEl.style.flexBasis = `${(newLeftW / totalW) * 100}%`;
-              rightEl.style.flexBasis = `${(newRightW / totalW) * 100}%`;
-            };
-
-            const onMouseUp = () => {
-              resizer.classList.remove('is-dragging');
-              window.removeEventListener('mousemove', onMouseMove);
-              window.removeEventListener('mouseup', onMouseUp);
-            };
-
-            window.addEventListener('mousemove', onMouseMove);
-            window.addEventListener('mouseup', onMouseUp);
-          });
+        [
+          ['project-modal', 'project-modal-card'],
+          ['schedule-modal', 'schedule-modal-card'],
+          ['category-modal', 'category-modal-card'],
+          ['sync-modal', 'sync-modal-card']
+        ].forEach(([mId, cId]) => {
+          const modal = document.getElementById(mId);
+          const card = document.getElementById(cId);
+          if (!modal || !card) return;
+          card.classList.add('scale-95', 'opacity-0');
+          setTimeout(() => {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+          }, 220);
         });
       }
 
       /* ---------------------------------------------------------
-         14) 이벤트 바인딩 & 초기화
+         14) 전체 이벤트 바인딩
       --------------------------------------------------------- */
-      function initEvents() {
-        initPaneResizers();
-
-        let selectedSequence = [];
-        const CORRECT_PATTERN = ['coffee', 'letter', 'tulip'];
+      function initEventListeners() {
+        // 1. 잠금 게이트 (비밀번호 0906 + 커피 -> 편지 -> 튤립)
         const symbolNames = { cake: '케이크', coffee: '커피', letter: '편지', tulip: '튤립' };
+        let selectedSequence = [];
 
         const updateSeqDisplay = () => {
           const el = document.getElementById('quiz-sequence-display');
-          if (selectedSequence.length === 0) {
-            el.textContent = '선택된 순서: 없음';
-          } else {
-            el.textContent = '선택된 순서: ' + selectedSequence.map(s => symbolNames[s]).join(' → ');
-          }
+          el.textContent = selectedSequence.length === 0
+            ? '선택된 순서: 없음'
+            : `선택된 순서: ${selectedSequence.map(s => symbolNames[s]).join(' → ')}`;
         };
 
         document.querySelectorAll('.quiz-btn').forEach(btn => {
           btn.addEventListener('click', () => {
-            if (selectedSequence.length >= 3) {
-              selectedSequence = [];
-              document.querySelectorAll('.quiz-btn').forEach(b => b.classList.remove('ring-2', 'ring-doodle-caramel'));
-            }
+            if (selectedSequence.length >= 3) selectedSequence = [];
             selectedSequence.push(btn.dataset.symbol);
-            btn.classList.add('ring-2', 'ring-doodle-caramel');
             updateSeqDisplay();
           });
         });
 
         document.getElementById('reset-quiz-btn').addEventListener('click', () => {
           selectedSequence = [];
-          document.querySelectorAll('.quiz-btn').forEach(b => b.classList.remove('ring-2', 'ring-doodle-caramel'));
           updateSeqDisplay();
         });
-
-        const unlockSuccess = (pwd) => {
-          sessionPassword = pwd;
-          const gate = document.getElementById('lock-gate');
-          gate.classList.add('opacity-0', 'pointer-events-none');
-          setTimeout(() => gate.classList.add('hidden'), 450);
-          showToast('✨ 성공! 민지님의 작업실에 오신 걸 환영해요.');
-        };
 
         document.getElementById('lock-form').addEventListener('submit', (e) => {
           e.preventDefault();
           const pwd = document.getElementById('gate-password').value.trim();
           const errEl = document.getElementById('lock-error-msg');
-          const isPatternOk =
-            selectedSequence.length === 3 &&
-            selectedSequence.every((v, i) => v === CORRECT_PATTERN[i]);
+          const validSeq = ['coffee', 'letter', 'tulip'];
+          const seqMatch = selectedSequence.length === 3 &&
+            selectedSequence.every((val, i) => val === validSeq[i]);
 
-          if (pwd !== '0906') {
-            errEl.textContent = '비밀번호가 일치하지 않습니다.';
+          if (pwd !== '0906' || !seqMatch) {
+            errEl.textContent = '비밀번호 또는 소품 선택 순서가 일치하지 않습니다.';
             errEl.classList.remove('hidden');
             return;
           }
-          if (!isPatternOk) {
-            errEl.textContent = '패턴 순서가 일치하지 않습니다.';
-            errEl.classList.remove('hidden');
-            return;
-          }
+
           errEl.classList.add('hidden');
-          unlockSuccess(pwd);
+          sessionPassword = pwd;
+          const gate = document.getElementById('lock-gate');
+          gate.classList.add('opacity-0', 'pointer-events-none');
+          setTimeout(() => gate.classList.add('hidden'), 450);
+          showToast('성공! 민지님의 작업실에 오신 걸 환영해요.');
         });
 
         document.getElementById('relock-app-btn').addEventListener('click', () => {
-          sessionPassword = null;
           selectedSequence = [];
-          document.querySelectorAll('.quiz-btn').forEach(b => b.classList.remove('ring-2', 'ring-doodle-caramel'));
           updateSeqDisplay();
           document.getElementById('gate-password').value = '';
           const gate = document.getElementById('lock-gate');
-          gate.classList.remove('hidden');
+          gate.classList.remove('hidden', 'pointer-events-none');
+          requestAnimationFrame(() => gate.classList.remove('opacity-0'));
+        });
+
+        // 2. 숨겨진 비밀 슬라이드 서랍 (MINJI'S WORKSPACE 오른쪽 드래그 -> 왼쪽 서랍 오픈)
+        const dragHandle = document.getElementById('workspace-drag-handle');
+        const drawer = document.getElementById('secret-drawer');
+        const drawerBackdrop = document.getElementById('secret-drawer-backdrop');
+        let wsStartX = null;
+
+        const openSecretDrawer = () => {
+          drawerBackdrop.classList.remove('hidden');
           requestAnimationFrame(() => {
-            gate.classList.remove('opacity-0', 'pointer-events-none');
+            drawerBackdrop.classList.remove('opacity-0');
+            drawer.classList.remove('-translate-x-full');
           });
-        });
-
-        document.getElementById('theme-toggle-btn').addEventListener('click', () => {
-          applyTheme(!isNightMode);
-        });
-
-        // 강아지(초코) 드래그 쓰다듬기 인터랙션 (낮 모드: 2초 점프 / 밤 모드: 1초 발라당 미소)
-        const berryContainer = document.getElementById('berry-illustration-container');
-        let isRubbingBerry = false;
-        let rubDistance = 0;
-        let lastRubX = 0;
-        let lastRubY = 0;
-
-        const triggerBerryPetting = () => {
-          const duration = isNightMode ? 1000 : 2000;
-          isPettingBerry = true;
-          updateBerryAndHero();
-          clearTimeout(berryPetTimer);
-          berryPetTimer = setTimeout(() => {
-            isPettingBerry = false;
-            updateBerryAndHero();
-          }, duration);
         };
 
-        berryContainer.addEventListener('mousedown', (e) => {
-          isRubbingBerry = true;
-          rubDistance = 0;
-          lastRubX = e.clientX;
-          lastRubY = e.clientY;
-        });
+        const closeSecretDrawer = () => {
+          drawer.classList.add('-translate-x-full');
+          drawerBackdrop.classList.add('opacity-0');
+          setTimeout(() => drawerBackdrop.classList.add('hidden'), 320);
+        };
 
-        window.addEventListener('mousemove', (e) => {
-          if (!isRubbingBerry) return;
-          rubDistance += Math.hypot(e.clientX - lastRubX, e.clientY - lastRubY);
-          lastRubX = e.clientX;
-          lastRubY = e.clientY;
-          if (rubDistance > 18 && !isPettingBerry) {
-            triggerBerryPetting();
-          }
-        });
-
-        window.addEventListener('mouseup', () => {
-          isRubbingBerry = false;
-        });
-
-        berryContainer.addEventListener('touchstart', (e) => {
-          if (!e.touches[0]) return;
-          isRubbingBerry = true;
-          rubDistance = 0;
-          lastRubX = e.touches[0].clientX;
-          lastRubY = e.touches[0].clientY;
-        }, { passive: true });
-
-        berryContainer.addEventListener('touchmove', (e) => {
-          if (!isRubbingBerry || !e.touches[0]) return;
-          rubDistance += Math.hypot(e.touches[0].clientX - lastRubX, e.touches[0].clientY - lastRubY);
-          lastRubX = e.touches[0].clientX;
-          lastRubY = e.touches[0].clientY;
-          if (rubDistance > 14 && !isPettingBerry) {
-            triggerBerryPetting();
-          }
-        }, { passive: true });
-
-        berryContainer.addEventListener('touchend', () => {
-          isRubbingBerry = false;
-        });
-
-        document.getElementById('share-link-btn').addEventListener('click', () => {
-          const shareUrl = window.location.href;
-          const tempInput = document.createElement('input');
-          tempInput.value = shareUrl;
-          document.body.appendChild(tempInput);
-          tempInput.select();
-          document.execCommand('copy');
-          document.body.removeChild(tempInput);
-          showToast('📋 사이트 주소가 복사되었어요! 카카오톡에 붙여넣어 공유해 보세요.');
-        });
-
-        // Workspace 오른쪽 드래그 시 왼쪽 비밀 슬라이드 서랍 오픈
-        const dragHandle = document.getElementById('workspace-drag-handle');
-        let dragStartX = null;
-        dragHandle.addEventListener('mousedown', (e) => { dragStartX = e.clientX; });
-        dragHandle.addEventListener('touchstart', (e) => { dragStartX = e.touches[0].clientX; }, { passive: true });
+        dragHandle.addEventListener('mousedown', (e) => { wsStartX = e.clientX; });
         window.addEventListener('mouseup', (e) => {
-          if (dragStartX !== null && (e.clientX - dragStartX) > 45) {
-            openSecretDrawer(false);
+          if (wsStartX !== null && (e.clientX - wsStartX) > 55) {
+            openSecretDrawer();
           }
-          dragStartX = null;
-        });
-        window.addEventListener('touchend', (e) => {
-          if (dragStartX !== null && e.changedTouches[0] && (e.changedTouches[0].clientX - dragStartX) > 45) {
-            openSecretDrawer(false);
-          }
-          dragStartX = null;
+          wsStartX = null;
         });
 
-        // 404 비밀 서랍 암호('0807') 검증
-        document.getElementById('vault-passcode-form').addEventListener('submit', (e) => {
+        dragHandle.addEventListener('touchstart', (e) => {
+          if (e.touches[0]) wsStartX = e.touches[0].clientX;
+        }, { passive: true });
+        dragHandle.addEventListener('touchend', (e) => {
+          if (wsStartX !== null && e.changedTouches[0] && (e.changedTouches[0].clientX - wsStartX) > 55) {
+            openSecretDrawer();
+          }
+          wsStartX = null;
+        });
+
+        document.getElementById('close-secret-drawer').addEventListener('click', closeSecretDrawer);
+        drawerBackdrop.addEventListener('click', closeSecretDrawer);
+
+        // 404 위장 페이지 비밀번호 ('0807') 검증
+        document.getElementById('vault-passcode-form').addEventListener('submit', async (e) => {
           e.preventDefault();
-          const code = document.getElementById('vault-passcode-input').value.trim();
+          const code = document.getElementById('vault-passcode-input').value.normalize('NFC').trim();
           const errEl = document.getElementById('vault-passcode-error');
           if (code === '0807') {
             errEl.classList.add('hidden');
             document.getElementById('vault-passcode-input').value = '';
-            activateRealVault();
-            showToast('비밀 금고가 열렸습니다.');
+            document.getElementById('decoy-404-view').classList.add('hidden');
+            document.getElementById('real-secret-vault').classList.remove('hidden');
+            document.getElementById('real-secret-vault').classList.add('flex');
+            document.getElementById('drawer-header-label').textContent = 'Secret Archive';
+            await renderSecretNotes();
           } else {
             errEl.classList.remove('hidden');
           }
         });
-        document.getElementById('close-secret-drawer').addEventListener('click', closeSecretDrawer);
-        document.getElementById('secret-drawer-backdrop').addEventListener('click', closeSecretDrawer);
 
         document.getElementById('secret-note-form').addEventListener('submit', async (e) => {
           e.preventDefault();
-          if (!sessionPassword) return;
           const title = document.getElementById('secret-note-title').value.trim();
           const body = document.getElementById('secret-note-body').value.trim();
           if (!title || !body) return;
 
-          const payload = await CryptoVault.encrypt(JSON.stringify({ title, body }), sessionPassword);
+          const encrypted = await CryptoVault.encrypt(body, sessionPassword || '0906');
           appData.encryptedSecrets.unshift({
             id: 'sec_' + Date.now(),
-            createdAt: new Date().toLocaleString('ko-KR'),
-            payload
+            title,
+            encrypted,
+            createdAt: getTodayISO()
           });
-          document.getElementById('secret-note-form').reset();
+          document.getElementById('secret-note-title').value = '';
+          document.getElementById('secret-note-body').value = '';
+          await renderSecretNotes();
           await saveAllData();
-          await renderSecretVault();
-          showToast('AES-256-GCM으로 암호화되어 안전하게 저장되었습니다.');
+          showToast('비밀 메모가 암호화되어 저장되었습니다.');
         });
 
         document.getElementById('secret-notes-list').addEventListener('click', async (e) => {
-          const btn = e.target.closest('.delete-secret-btn');
-          if (!btn) return;
-          appData.encryptedSecrets = appData.encryptedSecrets.filter(s => s.id !== btn.dataset.id);
+          const delBtn = e.target.closest('.delete-secret-note-btn');
+          if (!delBtn) return;
+          appData.encryptedSecrets = appData.encryptedSecrets.filter(n => n.id !== delBtn.dataset.id);
+          await renderSecretNotes();
           await saveAllData();
-          await renderSecretVault();
         });
 
-        // 할 일 필터 (전체 / 할 일 / 완료됨만)
-        document.querySelectorAll('.todo-filter-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            document.querySelectorAll('.todo-filter-btn').forEach(b => {
-              b.classList.remove('bg-cocoa-800', 'text-cream-50', 'dark:bg-doodle-caramel', 'dark:text-cocoa-900');
-              b.classList.add('bg-cream-200/70', 'dark:bg-night-elevated', 'text-cocoa-600', 'dark:text-night-muted');
-            });
-            btn.classList.add('bg-cocoa-800', 'text-cream-50', 'dark:bg-doodle-caramel', 'dark:text-cocoa-900');
-            btn.classList.remove('bg-cream-200/70', 'dark:bg-night-elevated', 'text-cocoa-600', 'dark:text-night-muted');
-            currentTodoFilter = btn.dataset.todoFilter;
-            renderTodos();
-          });
+        // 3. 테마 전환 & 링크 공유
+        document.getElementById('theme-toggle-btn').addEventListener('click', () => {
+          applyTheme(!isNightMode);
         });
 
-        // 오늘로 복귀 버튼
-        document.getElementById('reset-todo-today-btn').addEventListener('click', () => {
-          selectedDateISO = getTodayISO();
-          viewDate = new Date();
-          renderTodos();
-          renderCalendar();
-        });
-
-        // 미완료 할 일 다음 날로 미루기
-        document.getElementById('postpone-todos-btn').addEventListener('click', async () => {
-          const nextDay = addDaysISO(1, selectedDateISO);
-          let movedCount = 0;
-          appData.todos.forEach(t => {
-            if ((t.date || getTodayISO()) === selectedDateISO && !t.done) {
-              t.date = nextDay;
-              movedCount++;
+        document.getElementById('share-link-btn').addEventListener('click', async () => {
+          const url = window.location.href;
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(url);
+            } else {
+              const tmp = document.createElement('input');
+              tmp.value = url;
+              document.body.appendChild(tmp);
+              tmp.select();
+              document.execCommand('copy');
+              tmp.remove();
             }
-          });
-          if (movedCount === 0) {
-            showToast('다음 날로 미룰 미완료 할 일이 없습니다.');
-            return;
+            showToast('사이트 링크가 복사되었어요! 카카오톡에 붙여넣어 공유하세요.');
+          } catch (_) {
+            showToast('주소창의 링크를 복사해 공유해 주세요.');
           }
+        });
+
+        // 4. Recommend / Flow / Timeline 패널
+        document.getElementById('btn-open-recommend').addEventListener('click', () => {
+          renderRecommendations();
+          toggleDrawerPanel('recommend-drawer');
+        });
+
+        document.getElementById('refresh-recommend-btn').addEventListener('click', () => {
+          recommendOffset = (recommendOffset + 3) % SMALL_RECOMMENDATIONS.length;
+          renderRecommendations();
+        });
+
+        document.getElementById('recommend-items-grid').addEventListener('click', async (e) => {
+          const btn = e.target.closest('.add-recommend-todo-btn');
+          if (!btn) return;
+          appData.todos.push({
+            id: 't_' + Date.now(),
+            date: selectedDateISO,
+            text: btn.dataset.title,
+            done: false
+          });
           renderTodos();
           renderCalendar();
           await saveAllData();
-          showToast(`미완료 할 일 ${movedCount}개를 ${nextDay}로 옮겼습니다.`);
+          showToast(`"${btn.dataset.title}" 할 일에 추가했어요!`);
         });
 
-        // 할 일 추가 / 토글 / 수정 / 삭제 (캘린더 실시간 연동)
+        document.getElementById('btn-open-flow').addEventListener('click', () => {
+          toggleDrawerPanel('flow-drawer');
+        });
+
+        document.getElementById('btn-open-guide').addEventListener('click', () => {
+          toggleDrawerPanel('guide-drawer');
+        });
+
+        document.getElementById('flow-mood-buttons').addEventListener('click', (e) => {
+          const btn = e.target.closest('.flow-mood-btn');
+          if (!btn) return;
+          renderFlowComfort(btn.dataset.mood);
+        });
+
+        document.querySelectorAll('.close-drawer-panel').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const target = document.getElementById(btn.dataset.target);
+            if (target) target.classList.remove('is-open');
+          });
+        });
+
+        const timelineModal = document.getElementById('timeline-modal');
+
+        document.getElementById('btn-open-timeline').addEventListener('click', () => {
+          renderTimeline();
+          timelineModal.classList.add('is-open');
+        });
+
+        document.getElementById('close-timeline-modal').addEventListener('click', () => {
+          timelineModal.classList.remove('is-open');
+        });
+
+        timelineModal.addEventListener('click', (e) => {
+          if (e.target === timelineModal) timelineModal.classList.remove('is-open');
+        });
+
+        document.getElementById('toggle-add-timeline-form').addEventListener('click', () => {
+          const form = document.getElementById('timeline-add-form');
+          form.classList.toggle('hidden');
+          document.getElementById('tl-date').value = getTodayISO();
+        });
+
+        document.getElementById('timeline-add-form').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const date = document.getElementById('tl-date').value;
+          const title = document.getElementById('tl-title').value.trim();
+          const brief = document.getElementById('tl-brief').value.trim();
+          const story = document.getElementById('tl-story').value.trim();
+          if (!date || !title) return;
+
+          const newNode = { id: 'tl_' + Date.now(), date, title, brief, story };
+          appData.timelineEntries.push(newNode);
+          selectedTimelineId = newNode.id;
+          e.target.reset();
+          e.target.classList.add('hidden');
+          renderTimeline();
+          await saveAllData();
+          showToast('타임라인에 새 발자취가 기록되었습니다.');
+        });
+
+        document.getElementById('timeline-horizontal-track').addEventListener('click', (e) => {
+          const nodeBtn = e.target.closest('.tl-node-btn');
+          if (!nodeBtn) return;
+          selectedTimelineId = nodeBtn.dataset.id;
+          renderTimeline();
+        });
+
+        document.getElementById('delete-timeline-node-btn').addEventListener('click', async () => {
+          if (!selectedTimelineId) return;
+          appData.timelineEntries = appData.timelineEntries.filter(n => n.id !== selectedTimelineId);
+          selectedTimelineId = null;
+          renderTimeline();
+          await saveAllData();
+          showToast('타임라인 기록이 삭제되었습니다.');
+        });
+
+        // 5. 날짜별 / 오늘 할 일 이벤트
         document.getElementById('todo-form').addEventListener('submit', async (e) => {
           e.preventDefault();
           const input = document.getElementById('todo-input');
@@ -2920,6 +2950,8 @@
           await saveAllData();
         });
 
+        let lastCompletedTap = { id: null, time: 0 };
+
         document.getElementById('todo-list').addEventListener('click', async (e) => {
           const toggleBtn = e.target.closest('.toggle-todo-btn');
           const editBtn = e.target.closest('.edit-todo-btn');
@@ -2927,173 +2959,151 @@
 
           if (toggleBtn) {
             const item = appData.todos.find(t => t.id === toggleBtn.dataset.id);
-            if (item) {
-              item.done = !item.done;
-              const todayISO = getTodayISO();
-              const todayTodos = appData.todos.filter(t => (t.date || todayISO) === todayISO);
-              if (item.done && todayTodos.length > 0 && todayTodos.every(t => t.done)) {
-                showToast('🎉 오늘 할 일을 전부 완료했어요! 초코의 모습이 바뀌었어요!');
-              }
+            if (!item) return;
+
+            if (!item.done) {
+              item.done = true;
+              lastCompletedTap = { id: null, time: 0 };
               renderTodos();
               renderCalendar();
               await saveAllData();
+            } else {
+              const now = Date.now();
+              if (lastCompletedTap.id === item.id && (now - lastCompletedTap.time) < 550) {
+                item.done = false;
+                lastCompletedTap = { id: null, time: 0 };
+                renderTodos();
+                renderCalendar();
+                await saveAllData();
+              } else {
+                lastCompletedTap = { id: item.id, time: now };
+                showToast('완료된 일은 한 번 더(총 2번) 누르면 미완료로 돌아가요.');
+              }
             }
           } else if (editBtn) {
-            openEntryModalForEdit(editBtn.dataset.id, 'todo');
+            const item = appData.todos.find(t => t.id === editBtn.dataset.id);
+            if (item) openScheduleModal({ kind: 'todo', item });
           } else if (delBtn) {
             appData.todos = appData.todos.filter(t => t.id !== delBtn.dataset.id);
             renderTodos();
             renderCalendar();
             await saveAllData();
-            showToast('할 일이 삭제되었습니다.');
           }
         });
 
-        // 프로젝트 상태 & 카테고리 필터
-        document.querySelectorAll('.proj-filter-btn').forEach(btn => {
+        document.querySelectorAll('.todo-filter-btn').forEach(btn => {
           btn.addEventListener('click', () => {
-            document.querySelectorAll('.proj-filter-btn').forEach(b => {
-              b.classList.remove('bg-cocoa-800', 'text-cream-50', 'dark:bg-doodle-caramel', 'dark:text-cocoa-900');
-              b.classList.add('bg-cream-200/70', 'dark:bg-night-elevated', 'text-cocoa-600', 'dark:text-night-muted');
+            currentTodoFilter = btn.dataset.todoFilter;
+            document.querySelectorAll('.todo-filter-btn').forEach(b => {
+              const active = b === btn;
+              b.className = `todo-filter-btn px-2.5 py-1 rounded-full text-[11px] font-medium spring-transition cursor-pointer ${
+                active
+                  ? 'bg-cocoa-800 text-cream-50 dark:bg-doodle-caramel dark:text-cocoa-900'
+                  : 'bg-cream-200/70 dark:bg-night-elevated text-cocoa-600 dark:text-night-muted'
+              }`;
             });
-            btn.classList.add('bg-cocoa-800', 'text-cream-50', 'dark:bg-doodle-caramel', 'dark:text-cocoa-900');
-            btn.classList.remove('bg-cream-200/70', 'dark:bg-night-elevated', 'text-cocoa-600', 'dark:text-night-muted');
-            currentFilter = btn.dataset.filter;
-            renderProjects();
+            renderTodos();
           });
         });
 
-        document.getElementById('proj-category-filter-pills').addEventListener('click', (e) => {
-          const btn = e.target.closest('.proj-cat-filter-btn');
-          if (!btn) return;
-          const clickedCat = btn.dataset.catFilter;
-          currentCategoryFilter = (currentCategoryFilter === clickedCat) ? 'all' : clickedCat;
-          renderCategoryUI();
-          renderProjects();
+        document.getElementById('reset-todo-today-btn').addEventListener('click', () => {
+          selectedDateISO = getTodayISO();
+          viewDate = new Date();
+          renderTodos();
+          renderCalendar();
         });
 
-        document.getElementById('open-project-modal-btn').addEventListener('click', openProjectModalForCreate);
-
-        document.getElementById('open-category-modal-btn').addEventListener('click', () => {
-          renderCategoryUI();
-          openModal('category-modal', 'category-modal-card');
-        });
-
-        document.getElementById('inline-manage-cat-btn').addEventListener('click', () => {
-          renderCategoryUI();
-          openModal('category-modal', 'category-modal-card');
-        });
-
-        document.getElementById('add-category-form').addEventListener('submit', async (e) => {
-          e.preventDefault();
-          const input = document.getElementById('new-category-input');
-          const name = input.value.trim();
-          if (!name) return;
-          if (appData.categories.includes(name)) {
-            showToast('이미 존재하는 카테고리입니다.');
+        document.getElementById('postpone-todos-btn').addEventListener('click', async () => {
+          const todayISO = getTodayISO();
+          const nextISO = addDaysISO(1, selectedDateISO);
+          let movedCount = 0;
+          appData.todos.forEach(t => {
+            if ((t.date || todayISO) === selectedDateISO && !t.done) {
+              t.date = nextISO;
+              movedCount++;
+            }
+          });
+          if (movedCount === 0) {
+            showToast('내일로 미룰 미완료 할 일이 없습니다.');
             return;
           }
-          appData.categories.push(name);
-          input.value = '';
-          renderCategoryUI();
+          renderTodos();
+          renderCalendar();
           await saveAllData();
-          showToast(`'${name}' 카테고리가 추가되었습니다.`);
+          showToast(`미완료 할 일 ${movedCount}개를 다음 날(${nextISO})로 옮겼어요.`);
         });
 
-        document.getElementById('category-manage-list').addEventListener('click', async (e) => {
-          const saveBtn = e.target.closest('.save-cat-btn');
-          const delBtn = e.target.closest('.del-cat-btn');
-
-          if (saveBtn) {
-            const idx = Number(saveBtn.dataset.idx);
-            const oldName = appData.categories[idx];
-            const input = document.querySelector(`.cat-edit-input[data-idx="${idx}"]`);
-            const newName = input ? input.value.trim() : '';
-            if (!newName) return;
-            appData.categories[idx] = newName;
-            appData.projects.forEach(p => { if (p.tag === oldName) p.tag = newName; });
-            renderCategoryUI();
-            renderProjects();
-            await saveAllData();
-            showToast('카테고리 이름이 수정되었습니다.');
-          } else if (delBtn) {
-            if (appData.categories.length <= 1) {
-              showToast('최소 1개의 카테고리는 유지되어야 합니다.');
-              return;
-            }
-            const idx = Number(delBtn.dataset.idx);
-            const removed = appData.categories.splice(idx, 1)[0];
-            const fallback = appData.categories[0];
-            appData.projects.forEach(p => { if (p.tag === removed) p.tag = fallback; });
-            renderCategoryUI();
-            renderProjects();
-            await saveAllData();
-            showToast(`'${removed}' 카테고리가 삭제되었습니다.`);
-          }
+        // 6. 프로젝트 & 카테고리 이벤트
+        document.getElementById('open-project-modal-btn').addEventListener('click', () => {
+          openProjectModal(null);
         });
 
         document.getElementById('project-form').addEventListener('submit', async (e) => {
           e.preventDefault();
           const editId = document.getElementById('proj-edit-id').value;
           const title = document.getElementById('proj-title').value.trim();
-          let startDate = document.getElementById('proj-start-date').value;
+          const startDate = document.getElementById('proj-start-date').value;
           const deadline = document.getElementById('proj-deadline').value;
           const tag = document.getElementById('proj-tag').value;
-          const summary = document.getElementById('proj-summary').value.trim();
           const rawSubs = document.getElementById('proj-subtasks').value
             .split('\n')
-            .map(line => line.trim())
+            .map(s => s.trim())
             .filter(Boolean);
+          const summary = document.getElementById('proj-summary').value.trim();
 
-          if (!title || !deadline) return;
-          if (!startDate || startDate > deadline) startDate = deadline;
+          if (!title) return;
+          const validEnd = deadline < startDate ? startDate : deadline;
 
           if (editId) {
             const existing = appData.projects.find(p => p.id === editId);
             if (existing) {
-              const prevSubs = existing.subtasks || [];
+              const oldSubs = existing.subtasks || [];
               existing.title = title;
               existing.startDate = startDate;
-              existing.deadline = deadline;
+              existing.deadline = validEnd;
               existing.tag = tag;
               existing.summary = summary;
-              existing.subtasks = rawSubs.map((text, i) => {
-                const matched = prevSubs.find(s => s.text === text);
-                return matched || { id: `st_${Date.now()}_${i}`, text, done: false };
+              existing.subtasks = rawSubs.map((txt, i) => {
+                const matched = oldSubs.find(o => o.text === txt);
+                return matched || { id: `st_${Date.now()}_${i}`, text: txt, done: false };
               });
             }
-            showToast('프로젝트가 수정되었습니다.');
           } else {
-            appData.projects.unshift({
+            appData.projects.push({
               id: 'p_' + Date.now(),
               title,
               startDate,
-              deadline,
+              deadline: validEnd,
               tag,
               completed: false,
-              subtasks: rawSubs.map((text, i) => ({ id: `st_${Date.now()}_${i}`, text, done: false })),
+              subtasks: rawSubs.map((txt, i) => ({
+                id: `st_${Date.now()}_${i}`,
+                text: txt,
+                done: false
+              })),
               summary
             });
-            showToast('새 프로젝트가 추가되고 캘린더에 연결되었습니다.');
           }
 
-          document.getElementById('project-form').reset();
           closeAllModals();
           renderProjects();
           renderCalendar();
           await saveAllData();
+          showToast(editId ? '프로젝트가 수정되었습니다.' : '새 프로젝트가 추가되었습니다.');
         });
 
         document.getElementById('project-list').addEventListener('click', async (e) => {
-          const toggleBtn = e.target.closest('.toggle-proj-btn');
+          const accBtn = e.target.closest('.toggle-accordion-btn');
+          const doneBtn = e.target.closest('.toggle-proj-done-btn');
           const editBtn = e.target.closest('.edit-proj-btn');
           const delBtn = e.target.closest('.delete-proj-btn');
           const subBtn = e.target.closest('.toggle-subtask-btn');
-          const trigger = e.target.closest('.accordion-trigger');
 
-          if (toggleBtn) {
-            e.stopPropagation();
-            const proj = appData.projects.find(p => p.id === toggleBtn.dataset.id);
+          if (accBtn) {
+            const card = accBtn.closest('.accordion-item');
+            if (card) card.classList.toggle('open');
+          } else if (doneBtn) {
+            const proj = appData.projects.find(p => p.id === doneBtn.dataset.id);
             if (proj) {
               proj.completed = !proj.completed;
               renderProjects();
@@ -3101,39 +3111,123 @@
               await saveAllData();
             }
           } else if (editBtn) {
-            e.stopPropagation();
-            openProjectModalForEdit(editBtn.dataset.id);
+            const proj = appData.projects.find(p => p.id === editBtn.dataset.id);
+            if (proj) openProjectModal(proj);
           } else if (delBtn) {
-            e.stopPropagation();
             appData.projects = appData.projects.filter(p => p.id !== delBtn.dataset.id);
             renderProjects();
             renderCalendar();
             await saveAllData();
             showToast('프로젝트가 삭제되었습니다.');
           } else if (subBtn) {
-            e.stopPropagation();
             const proj = appData.projects.find(p => p.id === subBtn.dataset.projId);
-            const sub = proj && (proj.subtasks || []).find(s => s.id === subBtn.dataset.subId);
-            if (sub) {
-              sub.done = !sub.done;
-              renderProjects();
-              await saveAllData();
+            if (proj && proj.subtasks) {
+              const sub = proj.subtasks.find(s => s.id === subBtn.dataset.subId);
+              if (sub) {
+                sub.done = !sub.done;
+                proj.completed = proj.subtasks.length > 0 && proj.subtasks.every(s => s.done);
+                renderProjects();
+                renderCalendar();
+                await saveAllData();
+              }
             }
-          } else if (trigger) {
-            const item = trigger.closest('.accordion-item');
-            if (item) item.classList.toggle('open');
           }
         });
 
-        // 캘린더 월 이동 & 날짜 선택 & 일정/할일/프로젝트 클릭 수정/삭제
+        document.querySelectorAll('.proj-filter-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            currentFilter = btn.dataset.filter;
+            document.querySelectorAll('.proj-filter-btn').forEach(b => {
+              const active = b === btn;
+              b.className = `proj-filter-btn px-2.5 py-1 rounded-full text-[11px] font-medium spring-transition cursor-pointer ${
+                active
+                  ? 'bg-cocoa-800 text-cream-50 dark:bg-doodle-caramel dark:text-cocoa-900'
+                  : 'bg-cream-200/70 dark:bg-night-elevated text-cocoa-600 dark:text-night-muted'
+              }`;
+            });
+            renderProjects();
+          });
+        });
+
+        document.getElementById('proj-category-filter-pills').addEventListener('click', (e) => {
+          const btn = e.target.closest('.proj-cat-filter-btn');
+          if (!btn) return;
+          const clickedCat = btn.dataset.cat;
+          currentCategoryFilter = currentCategoryFilter === clickedCat ? 'all' : clickedCat;
+          renderCategoryUI();
+          renderProjects();
+        });
+
+        // 카테고리 모달
+        const openCatModal = () => {
+          renderCategoryUI();
+          openModal('category-modal', 'category-modal-card');
+        };
+        document.getElementById('open-category-modal-btn').addEventListener('click', openCatModal);
+        document.getElementById('inline-manage-cat-btn').addEventListener('click', openCatModal);
+
+        document.getElementById('add-category-form').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const input = document.getElementById('new-category-input');
+          const val = input.value.trim();
+          if (!val) return;
+          if (!appData.categories.includes(val)) {
+            appData.categories.push(val);
+            renderCategoryUI();
+            await saveAllData();
+          }
+          input.value = '';
+        });
+
+        document.getElementById('category-manage-list').addEventListener('click', async (e) => {
+          const renameBtn = e.target.closest('.rename-cat-btn');
+          const delBtn = e.target.closest('.delete-cat-btn');
+
+          if (renameBtn) {
+            const idx = Number(renameBtn.dataset.idx);
+            const oldName = appData.categories[idx];
+            const li = renameBtn.closest('li');
+            li.innerHTML = `
+              <input type="text" class="inline-cat-edit-input flex-1 px-3 py-1 text-xs rounded-full bg-cream-50 dark:bg-night-card border border-doodle-caramel focus:outline-none" value="${escapeHTML(oldName)}" />
+              <button type="button" class="save-cat-rename-btn px-3 py-1 rounded-full text-[11px] bg-cocoa-800 text-cream-50 cursor-pointer" data-idx="${idx}">저장</button>
+            `;
+          } else if (e.target.closest('.save-cat-rename-btn')) {
+            const saveBtn = e.target.closest('.save-cat-rename-btn');
+            const idx = Number(saveBtn.dataset.idx);
+            const oldName = appData.categories[idx];
+            const newName = saveBtn.closest('li').querySelector('.inline-cat-edit-input').value.trim();
+            if (newName && newName !== oldName) {
+              appData.categories[idx] = newName;
+              appData.projects.forEach(p => { if (p.tag === oldName) p.tag = newName; });
+              if (currentCategoryFilter === oldName) currentCategoryFilter = newName;
+              await saveAllData();
+            }
+            renderCategoryUI();
+            renderProjects();
+          } else if (delBtn) {
+            const idx = Number(delBtn.dataset.idx);
+            const removed = appData.categories[idx];
+            appData.categories.splice(idx, 1);
+            const fallback = appData.categories[0] || 'General';
+            appData.projects.forEach(p => { if (p.tag === removed) p.tag = fallback; });
+            if (currentCategoryFilter === removed) currentCategoryFilter = 'all';
+            renderCategoryUI();
+            renderProjects();
+            await saveAllData();
+          }
+        });
+
+        // 7. 캘린더 월 이동 & 일정 추가/수정/삭제 모달
         document.getElementById('prev-month-btn').addEventListener('click', () => {
-          viewDate.setMonth(viewDate.getMonth() - 1);
+          viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() - 1, 1);
           renderCalendar();
         });
+
         document.getElementById('next-month-btn').addEventListener('click', () => {
-          viewDate.setMonth(viewDate.getMonth() + 1);
+          viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() + 1, 1);
           renderCalendar();
         });
+
         document.getElementById('today-month-btn').addEventListener('click', () => {
           viewDate = new Date();
           selectedDateISO = getTodayISO();
@@ -3142,169 +3236,101 @@
         });
 
         document.getElementById('open-schedule-modal-btn').addEventListener('click', () => {
-          openScheduleModalForCreate(selectedDateISO);
+          openScheduleModal({ date: selectedDateISO });
         });
+
         document.getElementById('quick-add-selected-day').addEventListener('click', () => {
-          openScheduleModalForCreate(selectedDateISO);
+          openScheduleModal({ date: selectedDateISO });
         });
 
         document.getElementById('schedule-form').addEventListener('submit', async (e) => {
           e.preventDefault();
           const editId = document.getElementById('sched-edit-id').value;
-          const editKind = document.getElementById('sched-edit-kind').value;
+          const kind = document.getElementById('sched-edit-kind').value;
           const title = document.getElementById('sched-title').value.trim();
           const date = document.getElementById('sched-date').value;
           const color = document.getElementById('sched-color').value;
           if (!title || !date) return;
 
-          if (editId && editKind === 'todo') {
-            const target = appData.todos.find(t => t.id === editId);
-            if (target) {
-              target.text = title;
-              target.date = date;
+          if (editId && kind === 'todo') {
+            const todo = appData.todos.find(t => t.id === editId);
+            if (todo) {
+              todo.text = title;
+              todo.date = date;
             }
-            showToast('할 일이 수정되어 캘린더에 반영되었습니다.');
           } else if (editId) {
-            const target = appData.schedules.find(s => s.id === editId);
-            if (target) {
-              target.title = title;
-              target.date = date;
-              target.color = color;
+            const sched = appData.schedules.find(s => s.id === editId);
+            if (sched) {
+              sched.title = title;
+              sched.date = date;
+              sched.color = color;
             }
-            showToast('일정이 수정되었습니다.');
           } else {
-            appData.schedules.push({ id: 's_' + Date.now(), title, date, color });
-            showToast('캘린더에 일정이 추가되었습니다.');
+            appData.schedules.push({
+              id: 's_' + Date.now(),
+              date,
+              title,
+              color
+            });
           }
 
           selectedDateISO = date;
-          document.getElementById('schedule-form').reset();
           closeAllModals();
-          renderCalendar();
           renderTodos();
+          renderCalendar();
           await saveAllData();
+          showToast(editId ? '수정되었습니다.' : '캘린더에 일정이 추가되었습니다.');
         });
 
         document.getElementById('schedule-delete-modal-btn').addEventListener('click', async () => {
           const editId = document.getElementById('sched-edit-id').value;
-          const editKind = document.getElementById('sched-edit-kind').value;
+          const kind = document.getElementById('sched-edit-kind').value;
           if (!editId) return;
 
-          if (editKind === 'todo') {
+          if (kind === 'todo') {
             appData.todos = appData.todos.filter(t => t.id !== editId);
           } else {
             appData.schedules = appData.schedules.filter(s => s.id !== editId);
           }
+
           closeAllModals();
-          renderCalendar();
           renderTodos();
+          renderCalendar();
           await saveAllData();
           showToast('삭제되었습니다.');
         });
 
-        document.getElementById('calendar-grid').addEventListener('click', async (e) => {
-          const removeSchedBtn = e.target.closest('.remove-sched-btn');
-          const removeTodoBtn = e.target.closest('.remove-todo-cal-btn');
-          const editEntry = e.target.closest('.edit-entry-trigger');
-          const editProj = e.target.closest('.edit-proj-from-cal');
-          const quickAddBtn = e.target.closest('.quick-cell-add-btn');
-          const cell = e.target.closest('.calendar-cell');
-
-          if (removeSchedBtn) {
-            e.stopPropagation();
-            appData.schedules = appData.schedules.filter(s => s.id !== removeSchedBtn.dataset.id);
-            renderCalendar();
-            await saveAllData();
-            showToast('일정이 삭제되었습니다.');
-            return;
-          }
-
-          if (removeTodoBtn) {
-            e.stopPropagation();
-            appData.todos = appData.todos.filter(t => t.id !== removeTodoBtn.dataset.id);
-            renderCalendar();
-            renderTodos();
-            await saveAllData();
-            showToast('할 일이 삭제되었습니다.');
-            return;
-          }
-
-          if (editProj) {
-            e.stopPropagation();
-            openProjectModalForEdit(editProj.dataset.projId);
-            return;
-          }
-
-          if (editEntry) {
-            e.stopPropagation();
-            openEntryModalForEdit(editEntry.dataset.id, editEntry.dataset.kind || 'schedule');
-            return;
-          }
-
-          if (quickAddBtn) {
-            e.stopPropagation();
-            selectedDateISO = quickAddBtn.dataset.date;
-            openScheduleModalForCreate(selectedDateISO);
-            return;
-          }
-
-          if (cell && cell.dataset.date) {
-            selectedDateISO = cell.dataset.date;
-            renderCalendar();
-            renderTodos();
-          }
-        });
-
         document.getElementById('selected-day-items').addEventListener('click', async (e) => {
-          const removeSchedBtn = e.target.closest('.remove-sched-btn');
-          const removeTodoBtn = e.target.closest('.remove-todo-cal-btn');
-          const editEntry = e.target.closest('.edit-entry-trigger');
-          const editProj = e.target.closest('.edit-proj-from-cal');
+          const pBtn = e.target.closest('.detail-edit-proj-btn');
+          const sEditBtn = e.target.closest('.detail-edit-sched-btn');
+          const sDelBtn = e.target.closest('.detail-del-sched-btn');
+          const tEditBtn = e.target.closest('.detail-edit-todo-btn');
 
-          if (removeSchedBtn) {
-            appData.schedules = appData.schedules.filter(s => s.id !== removeSchedBtn.dataset.id);
+          if (pBtn) {
+            const proj = appData.projects.find(p => p.id === pBtn.dataset.id);
+            if (proj) openProjectModal(proj);
+          } else if (sEditBtn) {
+            const sched = appData.schedules.find(s => s.id === sEditBtn.dataset.id);
+            if (sched) openScheduleModal({ kind: 'schedule', item: sched });
+          } else if (sDelBtn) {
+            appData.schedules = appData.schedules.filter(s => s.id !== sDelBtn.dataset.id);
             renderCalendar();
             await saveAllData();
             showToast('일정이 삭제되었습니다.');
-            return;
-          }
-          if (removeTodoBtn) {
-            appData.todos = appData.todos.filter(t => t.id !== removeTodoBtn.dataset.id);
-            renderCalendar();
-            renderTodos();
-            await saveAllData();
-            showToast('할 일이 삭제되었습니다.');
-            return;
-          }
-          if (editProj) {
-            openProjectModalForEdit(editProj.dataset.projId);
-            return;
-          }
-          if (editEntry) {
-            openEntryModalForEdit(editEntry.dataset.id, editEntry.dataset.kind || 'schedule');
+          } else if (tEditBtn) {
+            const todo = appData.todos.find(t => t.id === tEditBtn.dataset.id);
+            if (todo) openScheduleModal({ kind: 'todo', item: todo });
           }
         });
 
-        // 백업(.json), 샘플 비우기 & Supabase REST 동기화
+        // 8. 백업 & 동기화 모달
         document.getElementById('open-sync-modal-btn').addEventListener('click', () => {
           const cfg = getSupabaseConfig();
           if (cfg) {
-            document.getElementById('sb-url').value = cfg.url;
-            document.getElementById('sb-key').value = cfg.key;
+            document.getElementById('sb-url').value = cfg.url || '';
+            document.getElementById('sb-key').value = cfg.key || '';
           }
           openModal('sync-modal', 'sync-modal-card');
-        });
-
-        document.getElementById('clear-sample-data-btn').addEventListener('click', async () => {
-          appData.projects = [];
-          appData.todos = [];
-          appData.schedules = [];
-          renderTodos();
-          renderProjects();
-          renderCalendar();
-          await saveAllData();
-          closeAllModals();
-          showToast('기존 샘플 데이터를 모두 비웠습니다. 새로 시작해 보세요!');
         });
 
         document.getElementById('export-json-btn').addEventListener('click', () => {
@@ -3312,10 +3338,10 @@
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url;
-          a.download = `minji_archive_backup_${getTodayISO()}.json`;
+          a.download = `minji_editorial_backup_${getTodayISO()}.json`;
           a.click();
           URL.revokeObjectURL(url);
-          showToast('.json 백업 파일이 다운로드되었습니다.');
+          showToast('백업 파일(.json)을 내려받았습니다.');
         });
 
         document.getElementById('import-json-input').addEventListener('change', (e) => {
@@ -3324,21 +3350,33 @@
           const reader = new FileReader();
           reader.onload = async (ev) => {
             try {
-              const imported = JSON.parse(ev.target.result);
-              if (imported.projects && imported.todos && imported.schedules) {
-                appData = { ...appData, ...imported };
-                await saveAllData();
-                renderTodos();
-                renderProjects();
-                renderCalendar();
-                closeAllModals();
-                showToast('백업 파일에서 성공적으로 복원되었습니다.');
-              }
-            } catch (err) {
+              const parsed = JSON.parse(ev.target.result);
+              appData = { ...appData, ...parsed };
+              renderCategoryUI();
+              renderTodos();
+              renderProjects();
+              renderCalendar();
+              await saveAllData();
+              closeAllModals();
+              showToast('백업 파일에서 기록을 복원했습니다.');
+            } catch (_) {
               showToast('올바른 JSON 백업 파일이 아닙니다.');
             }
           };
           reader.readAsText(file);
+        });
+
+        document.getElementById('clear-sample-data-btn').addEventListener('click', async () => {
+          appData.projects = [];
+          appData.todos = [];
+          appData.schedules = [];
+          appData.timelineEntries = [];
+          renderTodos();
+          renderProjects();
+          renderCalendar();
+          await saveAllData();
+          closeAllModals();
+          showToast('기본 예시 데이터를 모두 비웠습니다.');
         });
 
         document.getElementById('supabase-config-form').addEventListener('submit', async (e) => {
@@ -3348,136 +3386,44 @@
           localStorage.setItem(SB_CONFIG_KEY, JSON.stringify({ url, key }));
           await saveAllData(true);
           closeAllModals();
-          showToast('Supabase 동기화 설정이 저장되었습니다.');
+          showToast('클라우드 연동 설정이 저장되었습니다.');
         });
 
         document.getElementById('manual-cloud-pull-btn').addEventListener('click', async () => {
-          const url = document.getElementById('sb-url').value.trim();
-          const key = document.getElementById('sb-key').value.trim();
-          if (!url || !key) {
-            showToast('Supabase URL과 Key를 먼저 입력해주세요.');
-            return;
-          }
-          localStorage.setItem(SB_CONFIG_KEY, JSON.stringify({ url, key }));
-          const ok = await pullFromCloud(false);
-          if (ok) closeAllModals();
+          await pullFromCloud(false);
         });
 
+        // 모달 닫기 공통 버튼
         document.querySelectorAll('.close-modal-btn').forEach(btn => {
           btn.addEventListener('click', closeAllModals);
         });
-
-        // Recommend / Timeline / Flow 이벤트
-        const toggleDrawerPanel = (targetId) => {
-          ['recommend-drawer', 'flow-drawer'].forEach(id => {
-            const el = document.getElementById(id);
-            if (!el) return;
-            if (id === targetId) el.classList.toggle('is-open');
-            else el.classList.remove('is-open');
-          });
-        };
-
-        document.getElementById('btn-open-recommend').addEventListener('click', () => {
-          renderRecommendations();
-          toggleDrawerPanel('recommend-drawer');
-        });
-
-        document.getElementById('refresh-recommend-btn').addEventListener('click', () => {
-          recommendOffset = (recommendOffset + 3) % SMALL_RECOMMENDATIONS.length;
-          renderRecommendations();
-        });
-
-        document.getElementById('recommend-opacity-slider').addEventListener('input', (e) => {
-          document.getElementById('recommend-surface').style.opacity = e.target.value / 100;
-        });
-
-        document.getElementById('btn-open-flow').addEventListener('click', () => {
-          toggleDrawerPanel('flow-drawer');
-        });
-
-        document.getElementById('flow-opacity-slider').addEventListener('input', (e) => {
-          document.getElementById('flow-surface').style.opacity = e.target.value / 100;
-        });
-
-        document.querySelectorAll('.flow-mood-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            document.querySelectorAll('.flow-mood-btn').forEach(b => b.classList.remove('ring-2', 'ring-doodle-pink'));
-            btn.classList.add('ring-2', 'ring-doodle-pink');
-            renderFlowComfort(btn.dataset.mood);
-          });
-        });
-
-        document.querySelectorAll('.close-drawer-panel').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const target = document.getElementById(btn.dataset.target);
-            if (target) target.classList.remove('is-open');
-          });
-        });
-
-        const timelineModal = document.getElementById('timeline-modal');
-        const timelineBox = document.getElementById('timeline-modal-box');
-
-        document.getElementById('btn-open-timeline').addEventListener('click', () => {
-          renderTimeline();
-          timelineModal.classList.add('is-open');
-        });
-
-        document.getElementById('close-timeline-modal').addEventListener('click', () => {
-          timelineModal.classList.remove('is-open');
-        });
-
-        timelineModal.addEventListener('click', (e) => {
-          if (e.target === timelineModal) timelineModal.classList.remove('is-open');
-        });
-
-        document.getElementById('timeline-opacity-slider').addEventListener('input', (e) => {
-          timelineBox.style.opacity = e.target.value / 100;
-        });
-
-        document.getElementById('toggle-add-timeline-form').addEventListener('click', () => {
-          const form = document.getElementById('timeline-add-form');
-          document.getElementById('tl-date').value = getTodayISO();
-          form.classList.toggle('hidden');
-        });
-
-        document.getElementById('timeline-add-form').addEventListener('submit', async (e) => {
-          e.preventDefault();
-          const date = document.getElementById('tl-date').value;
-          const title = document.getElementById('tl-title').value.trim();
-          const brief = document.getElementById('tl-brief').value.trim();
-          const story = document.getElementById('tl-story').value.trim();
-          if (!date || !title) return;
-
-          const newId = 'tl_' + Date.now();
-          if (!appData.timelineEntries) appData.timelineEntries = [];
-          appData.timelineEntries.push({ id: newId, date, title, brief, story });
-          activeTimelineNodeId = newId;
-          e.target.reset();
-          e.target.classList.add('hidden');
-          renderTimeline();
-          await saveAllData();
-          showToast('타임라인에 새로운 기록이 추가되었습니다.');
-        });
-
-        document.getElementById('delete-timeline-node-btn').addEventListener('click', async () => {
-          if (!activeTimelineNodeId) return;
-          appData.timelineEntries = (appData.timelineEntries || []).filter(n => n.id !== activeTimelineNodeId);
-          activeTimelineNodeId = null;
-          renderTimeline();
-          await saveAllData();
-          showToast('타임라인 기록이 삭제되었습니다.');
-        });
       }
 
-      loadLocalData();
-      initEvents();
-      applyTheme(checkTimeIsNight());
-      renderCategoryUI();
-      renderTodos();
-      renderProjects();
-      renderCalendar();
-      renderRecommendations();
-      pullFromCloud(true);
+      /* ---------------------------------------------------------
+         15) 앱 초기화
+      --------------------------------------------------------- */
+      window.addEventListener('DOMContentLoaded', async () => {
+        loadLocalData();
+        applyTheme(checkTimeIsNight());
+        renderCategoryUI();
+        renderTodos();
+        renderProjects();
+        renderCalendar();
+        initBerryPetting();
+        initPaneResizer();
+        initEventListeners();
+
+        if (getSupabaseConfig()) {
+          await pullFromCloud(true);
+        }
+
+        setInterval(() => {
+          const shouldBeNight = checkTimeIsNight();
+          if (shouldBeNight !== isNightMode) {
+            applyTheme(shouldBeNight);
+          }
+        }, 60000);
+      });
     })();
   </script>
 </body>
