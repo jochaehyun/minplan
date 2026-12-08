@@ -1,0 +1,2727 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minji's Editorial Archive & Schedule</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: 에디토리얼 감성을 위한 Cormorant Garamond, Noto Serif KR, Pretendard/Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['"Cormorant Garamond"', '"Noto Serif KR"', 'serif'],
+          },
+          colors: {
+            /* 5번째 일러스트 기반 크림/두들 팔레트 */
+            cream: {
+              50: '#FCF9F4',
+              100: '#F7EFE5',
+              200: '#EFE3D3',
+              300: '#E3D1BA',
+            },
+            cocoa: {
+              400: '#A68E7E',
+              600: '#70584B',
+              800: '#4A382E',
+              900: '#2E221C',
+            },
+            doodle: {
+              peach: '#F2C1AE',
+              pink: '#EBB4BD',
+              sage: '#9EB093',
+              butter: '#F6DF9C',
+              caramel: '#B8835A',
+            },
+            night: {
+              bg: '#1C1715',
+              card: '#261F1C',
+              elevated: '#312824',
+              border: '#423630',
+              text: '#F5EDE4',
+              muted: '#B5A396',
+            }
+          },
+          transitionTimingFunction: {
+            'spring-out': 'cubic-bezier(0.22, 1, 0.36, 1)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      transition: background-color 0.5s var(--ease-spring), color 0.5s var(--ease-spring);
+      overflow-x: hidden;
+    }
+
+    /* 종이 질감 미세 노이즈 오버레이 */
+    .paper-texture {
+      background-image: radial-gradient(rgba(74, 56, 46, 0.04) 1px, transparent 0);
+      background-size: 20px 20px;
+    }
+    .dark .paper-texture {
+      background-image: radial-gradient(rgba(245, 237, 228, 0.03) 1px, transparent 0);
+    }
+
+    /* 탄력적 트랜지션 유틸리티 */
+    .spring-transition {
+      transition: all 0.45s var(--ease-spring);
+    }
+
+    /* 초슬림 커스텀 스크롤바 (중앙 헤어라인 트랙 + 캡슐형 핸들) */
+    .editorial-scroll::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    .editorial-scroll::-webkit-scrollbar-track {
+      background: linear-gradient(
+        to right,
+        transparent calc(50% - 0.5px),
+        rgba(112, 88, 75, 0.22) calc(50% - 0.5px),
+        rgba(112, 88, 75, 0.22) calc(50% + 0.5px),
+        transparent calc(50% + 0.5px)
+      );
+      margin-block: 6px;
+    }
+    .dark .editorial-scroll::-webkit-scrollbar-track {
+      background: linear-gradient(
+        to right,
+        transparent calc(50% - 0.5px),
+        rgba(245, 237, 228, 0.2) calc(50% - 0.5px),
+        rgba(245, 237, 228, 0.2) calc(50% + 0.5px),
+        transparent calc(50% + 0.5px)
+      );
+    }
+    .editorial-scroll::-webkit-scrollbar-thumb {
+      background-color: #B8835A;
+      border-radius: 9999px;
+      border: 3px solid transparent;
+      background-clip: content-box;
+    }
+    .editorial-scroll::-webkit-scrollbar-thumb:hover {
+      background-color: #70584B;
+    }
+
+    /* 셀 내부 스크롤바: 평소 숨김, 호버 시 노출 + 상하단 그라데이션 페이드 */
+    .cell-scroll {
+      overflow-y: auto;
+      mask-image: linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%);
+    }
+    .cell-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .cell-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .cell-scroll::-webkit-scrollbar-thumb {
+      background-color: transparent;
+      border-radius: 9999px;
+    }
+    .calendar-cell:hover .cell-scroll::-webkit-scrollbar-thumb {
+      background-color: rgba(184, 131, 90, 0.55);
+    }
+
+    /* 호버 시 가로로 넓어지는 캘린더 그리드 (0.28s 부드러운 트랜지션) */
+    .calendar-cell {
+      transition: transform 0.28s var(--ease-spring), box-shadow 0.28s var(--ease-spring), background-color 0.25s ease, z-index 0s;
+      position: relative;
+      z-index: 1;
+    }
+    @media (min-width: 768px) {
+      .calendar-cell:hover {
+        transform: scaleX(1.32) scaleY(1.03);
+        z-index: 30;
+        box-shadow: 0 16px 32px -10px rgba(74, 56, 46, 0.2);
+      }
+      .dark .calendar-cell:hover {
+        box-shadow: 0 16px 32px -10px rgba(0, 0, 0, 0.58);
+      }
+      /* 가로 확장 시 내부 글자 찌그러짐 보정 */
+      .calendar-cell:hover .cell-inner-content {
+        transform: scaleX(0.76);
+        transform-origin: left center;
+        width: 130%;
+      }
+    }
+    .cell-inner-content {
+      transition: transform 0.28s var(--ease-spring), width 0.28s var(--ease-spring);
+      width: 100%;
+    }
+    .calendar-cell .cell-hover-actions {
+      opacity: 0;
+      transform: translateY(3px);
+      transition: all 0.25s var(--ease-spring);
+    }
+    .calendar-cell:hover .cell-hover-actions {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .calendar-cell .event-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .calendar-cell:hover .event-text {
+      white-space: normal;
+      overflow: visible;
+    }
+      /* 아코디언 패널 */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.42s var(--ease-spring), opacity 0.35s var(--ease-spring);
+      opacity: 0;
+    }
+    .accordion-item.open .accordion-content {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .accordion-inner {
+      overflow: hidden;
+      min-height: 0;
+    }
+    .accordion-chevron {
+      display: inline-block;
+      transition: transform 0.35s var(--ease-spring);
+    }
+    .accordion-item.open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Recommend / Flow 슬라이드 & 불투명도 조절 창 */
+    .editorial-drawer-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transform: translateY(-8px);
+      transition: grid-template-rows 0.42s var(--ease-spring), opacity 0.35s var(--ease-spring), transform 0.42s var(--ease-spring);
+    }
+    .editorial-drawer-panel.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .editorial-drawer-inner {
+      overflow: hidden;
+    }
+
+    /* Timeline 대형 모달 슬라이드 & 불투명도 트랜지션 */
+    .timeline-modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.38s var(--ease-spring);
+    }
+    .timeline-modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .timeline-modal-box {
+      opacity: 0;
+      transform: translateY(20px) scale(0.97);
+      transition: opacity 0.42s var(--ease-spring), transform 0.45s var(--ease-spring);
+    }
+    .timeline-modal-backdrop.is-open .timeline-modal-box {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  </style>
+</head>
+<body class="bg-cream-100 text-cocoa-800 dark:bg-night-bg dark:text-night-text paper-texture min-h-screen selection:bg-doodle-peach/50">
+
+  <!-- =========================================================
+       SVG 필터: 과슈(Gouache) 핸드드로잉 질감 표현용
+  ========================================================== -->
+  <svg width="0" height="0" class="hidden" aria-hidden="true">
+    <defs>
+      <filter id="gouache-texture" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- =========================================================
+       1. 프라이버시 잠금 게이트 (비밀번호 + 감성 퀴즈 패턴)
+  ========================================================== -->
+  <div id="lock-gate" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-cream-100/95 dark:bg-night-bg/95 backdrop-blur-md transition-opacity duration-500">
+    <div class="w-full max-w-md bg-cream-50 dark:bg-night-card border border-cream-300 dark:border-night-border rounded-[32px] p-8 shadow-xl relative overflow-hidden">
+      <!-- 배경 은은한 두들 장식 -->
+      <div class="absolute -top-6 -right-6 w-24 h-24 rounded-full bg-doodle-peach/20 pointer-events-none"></div>
+      <div class="absolute -bottom-8 -left-8 w-28 h-28 rounded-full bg-doodle-butter/25 pointer-events-none"></div>
+
+      <div class="text-center mb-6">
+        <span class="inline-block px-3.5 py-1 text-xs font-medium tracking-wider uppercase rounded-full bg-cream-200 dark:bg-night-elevated text-cocoa-600 dark:text-night-muted mb-3">
+          Private Editorial Desk
+        </span>
+        <h1 class="font-serif text-3xl font-semibold tracking-tight text-cocoa-900 dark:text-night-text">
+          Minji’s Archive
+        </h1>
+        <p id="lock-subtitle" class="text-xs text-cocoa-600 dark:text-night-muted mt-1.5">
+          나만의 프로젝트와 일정을 열기 위해 비밀번호와 패턴을 확인해주세요.
+        </p>
+      </div>
+
+      <form id="lock-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-medium text-cocoa-600 dark:text-night-muted mb-1.5 ml-3">
+            마스터 비밀번호
+          </label>
+          <input
+            type="password"
+            id="gate-password"
+            required
+            placeholder="비밀번호를 입력하세요"
+            class="w-full px-5 py-3 text-sm rounded-full bg-cream-100 dark:bg-night-elevated border border-cream-300 dark:border-night-border focus:outline-none focus:ring-2 focus:ring-doodle-caramel transition"
+          />
+        </div>
+
+        <!-- 퀴즈 패턴 선택 (힌트 제거) -->
+        <div>
+          <label class="block text-xs font-medium text-cocoa-600 dark:text-night-muted mb-2 ml-3">
+            패턴 퀴즈: <span class="text-doodle-caramel font-semibold">다이어리 위의 세 가지 소품</span>을 순서대로 선택하세요
+          </label>
+          <div class="grid grid-cols-4 gap-2" id="quiz-pattern-grid">
+            <button type="button" data-symbol="cake" class="quiz-btn py-2.5 rounded-full border border-cream-300 dark:border-night-border bg-cream-100 dark:bg-night-elevated text-xs font-medium hover:border-doodle-caramel spring-transition flex flex-col items-center gap-0.5">
+              <span>🍰</span><span class="text-[10px]">케이크</span>
+            </button>
+            <button type="button" data-symbol="coffee" class="quiz-btn py-2.5 rounded-full border border-cream-300 dark:border-night-border bg-cream-100 dark:bg-night-elevated text-xs font-medium hover:border-doodle-caramel spring-transition flex flex-col items-center gap-0.5">
+              <span>☕</span><span class="text-[10px]">커피</span>
+            </button>
+            <button type="button" data-symbol="letter" class="quiz-btn py-2.5 rounded-full border border-cream-300 dark:border-night-border bg-cream-100 dark:bg-night-elevated text-xs font-medium hover:border-doodle-caramel spring-transition flex flex-col items-center gap-0.5">
+              <span>✉️</span><span class="text-[10px]">편지</span>
+            </button>
+            <button type="button" data-symbol="tulip" class="quiz-btn py-2.5 rounded-full border border-cream-300 dark:border-night-border bg-cream-100 dark:bg-night-elevated text-xs font-medium hover:border-doodle-caramel spring-transition flex flex-col items-center gap-0.5">
+              <span>🌷</span><span class="text-[10px]">튤립</span>
+            </button>
+          </div>
+          <div class="flex items-center justify-between mt-2 px-3">
+            <span id="quiz-sequence-display" class="text-[11px] text-cocoa-400 dark:text-night-muted">
+              선택된 순서: 없음
+            </span>
+            <button type="button" id="reset-quiz-btn" class="text-[11px] text-doodle-caramel hover:underline">
+              초기화
+            </button>
+          </div>
+        </div>
+
+        <p id="lock-error-msg" class="text-xs text-rose-500 text-center hidden"></p>
+
+        <button
+          type="submit"
+          class="w-full py-3.5 rounded-full bg-cocoa-800 hover:bg-cocoa-900 dark:bg-doodle-caramel dark:hover:bg-doodle-peach dark:text-cocoa-900 text-cream-50 text-sm font-medium shadow-md spring-transition cursor-pointer"
+        >
+          작업실 입장하기
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       2. 숨겨진 비밀 슬라이드 서랍 (평소엔 404 빈 페이지로 위장, 오른쪽 드래그 시 왼쪽에서 등장)
+  ========================================================== -->
+  <div id="secret-drawer-backdrop" class="fixed inset-0 z-40 bg-black/30 backdrop-blur-xs hidden opacity-0 transition-opacity duration-300"></div>
+  <aside id="secret-drawer" class="fixed top-0 left-0 z-50 h-full w-full max-w-md bg-cream-50 dark:bg-night-card border-r border-cream-300 dark:border-night-border shadow-2xl transform -translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] flex flex-col">
+    <div class="p-6 border-b border-cream-200 dark:border-night-border flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-doodle-pink"></span>
+        <span id="drawer-header-label" class="font-serif text-lg font-semibold">404 Not Found</span>
+      </div>
+      <button id="close-secret-drawer" class="px-4 py-1.5 rounded-full text-xs bg-cream-200 dark:bg-night-elevated hover:bg-cream-300 spring-transition cursor-pointer">
+        닫기
+      </button>
+    </div>
+
+    <!-- 위장용 404 화면 + 비밀 암호('전찌찌') 입력 게이트 -->
+    <div id="decoy-404-view" class="flex-1 flex flex-col items-center justify-center p-8 text-center">
+      <p class="font-serif text-6xl text-cocoa-400/50 mb-3 select-none">404</p>
+      <p class="text-sm font-medium text-cocoa-600 dark:text-night-muted">요청하신 페이지를 찾을 수 없습니다.</p>
+      <p class="text-xs text-cocoa-400 mt-1 mb-6">주소가 잘못되었거나 삭제된 아카이브입니다.</p>
+
+      <form id="vault-passcode-form" class="w-full max-w-xs space-y-2.5">
+        <input
+          type="password"
+          id="vault-passcode-input"
+          placeholder="비밀 암호 입력"
+          class="w-full px-4 py-2 text-xs text-center rounded-full bg-cream-100 dark:bg-night-elevated border border-cream-300 dark:border-night-border focus:outline-none focus:ring-2 focus:ring-doodle-pink"
+        />
+        <button type="submit" class="w-full py-2 rounded-full text-xs bg-cream-200/80 dark:bg-night-elevated hover:bg-doodle-pink/30 text-cocoa-700 dark:text-night-text transition cursor-pointer">
+          확인
+        </button>
+        <p id="vault-passcode-error" class="text-[11px] text-rose-500 hidden">비밀 암호가 올바르지 않습니다.</p>
+      </form>
+    </div>
+
+    <!-- 실제 AES-256-GCM 암호화 비밀 금고 -->
+    <div id="real-secret-vault" class="hidden flex-1 flex-col p-6 overflow-y-auto editorial-scroll">
+      <div class="bg-doodle-peach/20 dark:bg-night-elevated rounded-[24px] p-4 mb-5 border border-doodle-peach/40">
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-xs font-semibold text-cocoa-800 dark:text-doodle-peach">🔒 AES-256-GCM 암호화 금고</span>
+          <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-cream-50 dark:bg-night-card text-cocoa-600">PBKDF2 보호됨</span>
+        </div>
+        <p class="text-[11px] text-cocoa-600 dark:text-night-muted leading-relaxed">
+          이곳에 작성된 비밀 목표와 아이디어 메모는 브라우저 및 클라우드에 평문이 아닌 암호문(Ciphertext)으로만 저장됩니다.
+        </p>
+      </div>
+
+      <form id="secret-note-form" class="space-y-3 mb-6">
+        <input
+          type="text"
+          id="secret-note-title"
+          required
+          placeholder="비밀 목표 또는 비공개 프로젝트명"
+          class="w-full px-4 py-2.5 text-xs rounded-full bg-cream-100 dark:bg-night-elevated border border-cream-300 dark:border-night-border focus:outline-none focus:ring-2 focus:ring-doodle-pink"
+        />
+        <textarea
+          id="secret-note-body"
+          rows="3"
+          required
+          placeholder="암호화하여 보관할 내용을 입력하세요..."
+          class="w-full px-4 py-3 text-xs rounded-[20px] bg-cream-100 dark:bg-night-elevated border border-cream-300 dark:border-night-border focus:outline-none focus:ring-2 focus:ring-doodle-pink resize-none"
+        ></textarea>
+        <button type="submit" class="w-full py-2.5 rounded-full bg-cocoa-800 dark:bg-doodle-pink dark:text-cocoa-900 text-cream-50 text-xs font-medium spring-transition">
+          암호화하여 금고에 저장
+        </button>
+      </form>
+
+      <div class="space-y-3" id="secret-notes-list">
+        <!-- 복호화된 비밀 메모 렌더링 영역 -->
+      </div>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       3. 메인 에디토리얼 컨테이너
+  ========================================================== -->
+  <div id="app-shell" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- 상단 내비게이션 & 간결한 Workspace 영역 -->
+    <header class="flex flex-wrap items-center justify-between gap-3 mb-6">
+      <div class="flex items-center gap-3">
+        <!-- Workspace 영역: 설명 없이 간결하게 유지, 오른쪽 드래그 시 우측 비밀 서랍 오픈 -->
+        <div
+          id="workspace-drag-handle"
+          class="group flex items-center gap-2.5 px-4 py-2 rounded-full bg-cream-50 dark:bg-night-card border border-cream-300 dark:border-night-border shadow-xs cursor-grab active:cursor-grabbing select-none spring-transition"
+        >
+          <span class="w-2.5 h-2.5 rounded-full bg-doodle-caramel"></span>
+          <span class="font-serif text-base font-semibold tracking-wide">MINJI’S WORKSPACE</span>
+        </div>
+
+        <!-- 동기화 상태 배지 -->
+        <span id="sync-status-badge" class="px-3 py-1 rounded-full text-[11px] bg-doodle-sage/20 text-cocoa-800 dark:text-doodle-sage border border-doodle-sage/30">
+          ● 로컬 저장됨
+        </span>
+      </div>
+
+      <!-- 우측 액션 컨트롤 (주/야간 토글, 클라우드 설정, 백업/복원, 잠금) -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="theme-toggle-btn" class="px-4 py-2 rounded-full text-xs font-medium bg-cream-50 dark:bg-night-card border border-cream-300 dark:border-night-border hover:border-doodle-caramel spring-transition flex items-center gap-1.5 cursor-pointer">
+          <span id="theme-icon">☀️</span>
+          <span id="theme-label">주간 모드</span>
+        </button>
+
+        <button id="open-sync-modal-btn" class="px-4 py-2 rounded-full text-xs font-medium bg-cream-50 dark:bg-night-card border border-cream-300 dark:border-night-border hover:border-doodle-caramel spring-transition cursor-pointer">
+          ☁️ 백업 & 동기화
+        </button>
+
+        <button id="relock-app-btn" class="px-3.5 py-2 rounded-full text-xs font-medium bg-cream-200/70 dark:bg-night-elevated hover:bg-doodle-peach/40 spring-transition cursor-pointer" title="화면 잠금">
+          🔒
+        </button>
+      </div>
+    </header>
+
+    <!-- =========================================================
+         4. 히어로 에디토리얼 배너: Today is -- & 상태별 초코 일러스트
+    ========================================================== -->
+    <section class="bg-cream-50/90 dark:bg-night-card/90 rounded-[32px] p-6 sm:p-8 lg:p-10 mb-6 shadow-[0_12px_36px_-18px_rgba(74,56,46,0.12)] relative overflow-hidden">
+      <!-- 5번째 일러스트 감성의 은은한 두들 포인트 -->
+      <svg class="absolute top-5 right-8 w-8 h-8 text-doodle-caramel/40 pointer-events-none" viewBox="0 0 40 40" fill="none">
+        <path d="M20 4L22.5 14.5L33 17L22.5 19.5L20 30L17.5 19.5L7 17L17.5 14.5L20 4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+      </svg>
+      <svg class="absolute bottom-5 left-8 w-9 h-9 text-doodle-sage/50 pointer-events-none" viewBox="0 0 40 40" fill="none">
+        <path d="M10 30C15 22 22 15 30 10M16 24C14 20 15 16 18 15M22 18C25 19 28 17 29 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6 lg:gap-10">
+        <!-- 좌측: 매일 바뀌는 Today is 문구 & 설명 & Recommend / Timeline / Flow 버튼 -->
+        <div class="flex-1 text-center md:text-left space-y-3">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cream-200/70 dark:bg-night-elevated text-xs text-cocoa-600 dark:text-night-muted">
+            <span id="today-date-formatted">2026년 12월 8일 화요일</span>
+            <span>·</span>
+            <span id="berry-status-pill" class="font-medium text-doodle-caramel">초코가 응원하고 있어요</span>
+          </div>
+
+          <h2 id="daily-headline" class="font-serif text-3xl sm:text-4xl lg:text-[42px] font-semibold leading-tight text-cocoa-900 dark:text-night-text tracking-tight">
+            Today is a gentle step forward.
+          </h2>
+
+          <p id="daily-subtext" class="text-sm sm:text-base text-cocoa-600 dark:text-night-muted max-w-2xl leading-relaxed">
+            거창한 완벽함보다 오늘 책상 앞에 앉은 작은 몰입이 모여 단단한 아카이브가 됩니다. 차분한 마음으로 오늘의 할 일들을 함께 매듭지어 볼까요?
+          </p>
+
+          <!-- 제목 밑 3가지 감성 액션 버튼: Recommend / Timeline / Flow -->
+          <div class="pt-1 pb-1 flex flex-wrap items-center justify-center md:justify-start gap-2.5">
+            <button type="button" id="btn-open-recommend" class="feature-pill-btn px-4 py-1.5 rounded-full text-xs font-medium bg-doodle-butter/45 hover:bg-doodle-butter/75 dark:bg-night-elevated dark:hover:bg-doodle-butter/25 text-cocoa-900 dark:text-doodle-butter spring-transition flex items-center gap-1.5 cursor-pointer">
+              <span>✨</span><span>Recommend</span>
+            </button>
+            <button type="button" id="btn-open-timeline" class="feature-pill-btn px-4 py-1.5 rounded-full text-xs font-medium bg-doodle-sage/30 hover:bg-doodle-sage/55 dark:bg-night-elevated dark:hover:bg-doodle-sage/25 text-cocoa-900 dark:text-doodle-sage spring-transition flex items-center gap-1.5 cursor-pointer">
+              <span>🌿</span><span>Timeline</span>
+            </button>
+            <button type="button" id="btn-open-flow" class="feature-pill-btn px-4 py-1.5 rounded-full text-xs font-medium bg-doodle-pink/35 hover:bg-doodle-pink/65 dark:bg-night-elevated dark:hover:bg-doodle-pink/25 text-cocoa-900 dark:text-doodle-pink spring-transition flex items-center gap-1.5 cursor-pointer">
+              <span>☁️</span><span>Flow</span>
+            </button>
+          </div>
+
+          <!-- 은은한 가로 실선 구분 -->
+          <div class="border-t border-cocoa-400/15 dark:border-night-border/60 pt-3 max-w-md mx-auto md:mx-0">
+            <div class="flex items-center justify-between text-xs mb-1.5">
+              <span class="font-medium text-cocoa-600 dark:text-night-muted">오늘의 할 일 전체 달성 (모두 완료 시 초코 변신!)</span>
+              <span id="daily-goal-counter" class="font-semibold text-doodle-caramel">0 / 0 완료</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-cream-200 dark:bg-night-elevated overflow-hidden">
+              <div id="daily-goal-bar" class="h-full rounded-full bg-gradient-to-r from-doodle-butter via-doodle-peach to-doodle-caramel spring-transition" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 우측: 4가지 상태별 과슈 핸드드로잉 강아지(초코) 일러스트 (배경 투명) -->
+        <div class="relative flex flex-col items-center justify-center shrink-0">
+          <div id="berry-illustration-container" class="w-44 h-44 sm:w-52 sm:h-52 flex items-center justify-center berry-float select-none">
+            <!-- JS로 4가지 상태의 투명 배경 SVG 일러스트 동적 삽입 -->
+          </div>
+          <!-- 상태 인디케이터 -->
+          <span id="berry-state-caption" class="mt-1 px-3 py-0.5 rounded-full text-[11px] bg-cream-200/70 dark:bg-night-elevated text-cocoa-600 dark:text-night-muted">
+            낮 모드 · 기본 대기 중
+          </span>
+        </div>
+      </div>
+
+      <!-- =========================================================
+           슬라이드 & 불투명도 조절 미니 창 1: Recommend (작은 루틴 추천)
+      ========================================================== -->
+      <div id="recommend-drawer" class="editorial-drawer-panel">
+        <div class="editorial-drawer-inner">
+          <div id="recommend-surface" class="mt-6 pt-5 border-t border-cocoa-400/20 dark:border-night-border transition-opacity duration-200">
+            <div class="rounded-[24px] bg-cream-100/85 dark:bg-night-elevated/85 p-5">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div>
+                  <span class="text-[11px] font-semibold uppercase tracking-wider text-doodle-caramel">Small Daily Rituals</span>
+                  <h4 class="font-serif text-xl font-semibold">오늘 하루를 채우는 작은 추천 일과</h4>
+                </div>
+                <div class="flex items-center gap-3">
+                  <!-- 불투명도 조절 슬라이더 -->
+                  <label class="flex items-center gap-1.5 text-[11px] text-cocoa-600 dark:text-night-muted">
+                    <span>투명도</span>
+                    <input type="range" id="recommend-opacity-slider" min="45" max="100" value="95" class="w-16 accent-[#B8835A] cursor-pointer" />
+                  </label>
+                  <button type="button" id="refresh-recommend-btn" class="px-3 py-1 rounded-full text-[11px] bg-cream-50 dark:bg-night-card hover:bg-doodle-butter/40 spring-transition cursor-pointer">
+                    ↻ 다른 추천
+                  </button>
+                  <button type="button" class="close-drawer-panel px-2.5 py-1 rounded-full text-[11px] text-cocoa-400 hover:text-cocoa-800 cursor-pointer" data-target="recommend-drawer">
+                    닫기
+                  </button>
+                </div>
+              </div>
+              <p class="text-xs text-cocoa-600 dark:text-night-muted mb-3">
+                별다른 일정이 없어 하루가 흐릿하게 지나가는 느낌이 들 때, 가볍게 해볼 수 있는 10분 내외의 작은 행동들이에요. 클릭하면 오늘 할 일에 바로 담깁니다.
+              </p>
+              <div id="recommend-items-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <!-- JS로 3개의 작은 추천 일과 렌더링 -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =========================================================
+           슬라이드 & 불투명도 조절 미니 창 2: Flow (기분별 맞춤 위로)
+      ========================================================== -->
+      <div id="flow-drawer" class="editorial-drawer-panel">
+        <div class="editorial-drawer-inner">
+          <div id="flow-surface" class="mt-6 pt-5 border-t border-cocoa-400/20 dark:border-night-border transition-opacity duration-200">
+            <div class="rounded-[24px] bg-cream-100/85 dark:bg-night-elevated/85 p-5">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div>
+                  <span class="text-[11px] font-semibold uppercase tracking-wider text-doodle-pink">Emotional Flow & Comfort</span>
+                  <h4 class="font-serif text-xl font-semibold">지금 민지님의 마음 온도는 어떤가요?</h4>
+                </div>
+                <div class="flex items-center gap-3">
+                  <!-- 불투명도 조절 슬라이더 -->
+                  <label class="flex items-center gap-1.5 text-[11px] text-cocoa-600 dark:text-night-muted">
+                    <span>투명도</span>
+                    <input type="range" id="flow-opacity-slider" min="45" max="100" value="95" class="w-16 accent-[#B8835A] cursor-pointer" />
+                  </label>
+                  <button type="button" class="close-drawer-panel px-2.5 py-1 rounded-full text-[11px] text-cocoa-400 hover:text-cocoa-800 cursor-pointer" data-target="flow-drawer">
+                    닫기
+                  </button>
+                </div>
+              </div>
+
+              <!-- 기분 선택 캡슐 버튼들 -->
+              <div class="flex flex-wrap gap-2 mb-4" id="flow-mood-buttons">
+                <button type="button" data-mood="tired" class="flow-mood-btn px-3.5 py-1.5 rounded-full text-xs bg-cream-50 dark:bg-night-card hover:bg-doodle-peach/40 spring-transition cursor-pointer">
+                  🔋 기운이 없고 지쳐요
+                </button>
+                <button type="button" data-mood="cheer" class="flow-mood-btn px-3.5 py-1.5 rounded-full text-xs bg-cream-50 dark:bg-night-card hover:bg-doodle-butter/50 spring-transition cursor-pointer">
+                  📣 따뜻한 응원이 필요해요
+                </button>
+                <button type="button" data-mood="anxious" class="flow-mood-btn px-3.5 py-1.5 rounded-full text-xs bg-cream-50 dark:bg-night-card hover:bg-doodle-sage/40 spring-transition cursor-pointer">
+                  🌊 마음이 조금 조급해요
+                </button>
+                <button type="button" data-mood="blank" class="flow-mood-btn px-3.5 py-1.5 rounded-full text-xs bg-cream-50 dark:bg-night-card hover:bg-doodle-pink/40 spring-transition cursor-pointer">
+                  🍃 멍하고 아무 의욕이 없어요
+                </button>
+              </div>
+
+              <!-- 매일 달라지는 맞춤 위로 카드 -->
+              <div id="flow-comfort-box" class="rounded-[20px] bg-cream-50/90 dark:bg-night-card/90 p-4 border-l-2 border-doodle-pink">
+                <p id="flow-comfort-title" class="font-serif text-base font-semibold text-cocoa-900 dark:text-night-text mb-1">
+                  오늘의 마음 상태를 골라주세요
+                </p>
+                <p id="flow-comfort-text" class="text-xs text-cocoa-600 dark:text-night-muted leading-relaxed">
+                  위 버튼 중 지금 기분과 가장 닮은 항목을 누르면, 오늘 날짜에 맞춘 다정한 위로의 편지가 도착합니다.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. 메인 콘텐츠 영역 (외곽 테두리 제거 & 은은한 실선 구분 적용):
+            상단: 캘린더(좌측 8칸) + 오늘 할 일 주르륵 리스트(우측 4칸)
+            하단: 프로젝트 아카이브 & 마감기한(전체 12칸)
+    ========================================================== -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+
+      <!-- 좌측 컬럼 (8칸): 호버 가로 확장형 에디토리얼 캘린더 (테두리 제거) -->
+      <div class="lg:col-span-8 bg-cream-50/90 dark:bg-night-card/90 rounded-[32px] p-6 sm:p-7 shadow-[0_12px_36px_-18px_rgba(74,56,46,0.1)]">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-cocoa-400/15 dark:border-night-border/60">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-doodle-caramel font-semibold">Monthly Editorial Calendar</span>
+            <div class="flex items-center gap-3 mt-0.5">
+              <h3 id="calendar-month-title" class="font-serif text-2xl sm:text-3xl font-semibold">2026년 12월</h3>
+              <div class="flex items-center gap-1">
+                <button id="prev-month-btn" class="w-8 h-8 rounded-full bg-cream-100 dark:bg-night-elevated flex items-center justify-center text-xs hover:bg-cream-200 spring-transition cursor-pointer">‹</button>
+                <button id="today-month-btn" class="px-3 h-8 rounded-full bg-cream-100 dark:bg-night-elevated text-xs hover:bg-cream-200 spring-transition cursor-pointer">오늘</button>
+                <button id="next-month-btn" class="w-8 h-8 rounded-full bg-cream-100 dark:bg-night-elevated flex items-center justify-center text-xs hover:bg-cream-200 spring-transition cursor-pointer">›</button>
+              </div>
+            </div>
+          </div>
+
+          <button id="open-schedule-modal-btn" class="px-4 py-2 rounded-full bg-cocoa-800 dark:bg-doodle-caramel text-cream-50 dark:text-cocoa-900 text-xs font-medium hover:opacity-90 spring-transition cursor-pointer">
+            + 일정 추가
+          </button>
+        </div>
+
+        <!-- 요일 헤더 -->
+        <div class="grid grid-cols-7 gap-2 mb-2 text-center text-[11px] font-medium text-cocoa-400 dark:text-night-muted">
+          <div class="text-rose-400">SUN</div>
+          <div>MON</div>
+          <div>TUE</div>
+          <div>WED</div>
+          <div>THU</div>
+          <div>FRI</div>
+          <div class="text-doodle-caramel">SAT</div>
+        </div>
+
+        <!-- 캘린더 날짜 그리드 -->
+        <div id="calendar-grid" class="grid grid-cols-7 gap-2">
+          <!-- JS로 날짜 셀 렌더링 -->
+        </div>
+
+        <!-- 선택한 날짜의 상세 일정 패널 (은은한 실선 구분) -->
+        <div id="selected-day-panel" class="mt-6 pt-5 border-t border-cocoa-400/15 dark:border-night-border/60">
+          <div class="flex items-center justify-between mb-3">
+            <h4 id="selected-day-title" class="font-serif text-lg font-semibold">2026-12-08 일정 및 마감</h4>
+            <button id="quick-add-selected-day" class="px-3.5 py-1 rounded-full text-xs bg-cream-200/80 dark:bg-night-elevated hover:bg-doodle-peach/50 spring-transition cursor-pointer">
+              + 이 날짜에 일정 추가
+            </button>
+          </div>
+          <div id="selected-day-items" class="space-y-2">
+            <!-- 선택 날짜 아이템 렌더링 -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 우측 컬럼 (4칸): 캘린더 옆 오늘 할 일 주르륵 리스트 (테두리 제거 + 은은한 실선) -->
+      <div class="lg:col-span-4 bg-cream-50/90 dark:bg-night-card/90 rounded-[28px] p-6 shadow-[0_12px_36px_-18px_rgba(74,56,46,0.1)] flex flex-col">
+        <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-cocoa-400/15 dark:border-night-border/60">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-doodle-caramel font-semibold">Daily Checklist</span>
+            <h3 class="font-serif text-2xl font-semibold">오늘 할 일</h3>
+          </div>
+          <span id="todo-badge-status" class="text-xs px-3 py-1 rounded-full bg-doodle-butter/40 dark:bg-night-elevated text-cocoa-800 dark:text-doodle-butter">
+            전부 완료 시 변신
+          </span>
+        </div>
+
+        <form id="todo-form" class="flex gap-2 mb-4">
+          <input
+            type="text"
+            id="todo-input"
+            required
+            placeholder="오늘 할 일을 입력하세요..."
+            class="flex-1 px-4 py-2.5 text-xs sm:text-sm rounded-full bg-cream-100 dark:bg-night-elevated focus:outline-none focus:ring-2 focus:ring-doodle-caramel"
+          />
+          <button type="submit" class="px-4 py-2.5 rounded-full bg-cocoa-800 dark:bg-doodle-caramel text-cream-50 dark:text-cocoa-900 text-xs font-medium hover:opacity-90 spring-transition shrink-0 cursor-pointer">
+            추가
+          </button>
+        </form>
+
+        <!-- 할 일이 주르륵 나열되는 영역 -->
+        <ul id="todo-list" class="space-y-2 max-h-[520px] overflow-y-auto editorial-scroll pr-1">
+          <!-- 할 일 목록 렌더링 -->
+        </ul>
+      </div>
+
+      <!-- 하단 전체 (12칸): 프로젝트 아카이브 & 마감기한(D-Day) 트래커 (테두리 제거 + 은은한 실선) -->
+      <div class="lg:col-span-12 bg-cream-50/90 dark:bg-night-card/90 rounded-[28px] p-6 sm:p-7 shadow-[0_12px_36px_-18px_rgba(74,56,46,0.1)]">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-cocoa-400/15 dark:border-night-border/60">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-doodle-sage font-semibold">Project Archive</span>
+            <h3 class="font-serif text-2xl font-semibold">프로젝트 정리 & 마감기한</h3>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- 상태 필터 탭 -->
+            <div class="flex gap-1.5 mr-1">
+              <button data-filter="all" class="proj-filter-btn active px-3.5 py-1.5 rounded-full text-xs font-medium bg-cocoa-800 text-cream-50 dark:bg-doodle-caramel dark:text-cocoa-900 spring-transition cursor-pointer">전체</button>
+              <button data-filter="active" class="proj-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-cream-200/70 dark:bg-night-elevated text-cocoa-600 dark:text-night-muted spring-transition cursor-pointer">진행 중</button>
+              <button data-filter="done" class="proj-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-cream-200/70 dark:bg-night-elevated text-cocoa-600 dark:text-night-muted spring-transition cursor-pointer">완료됨</button>
+            </div>
+
+            <button type="button" id="open-category-modal-btn" class="px-3.5 py-2 rounded-full bg-cream-200/80 hover:bg-cream-300/80 dark:bg-night-elevated text-cocoa-700 dark:text-night-text text-xs font-medium spring-transition cursor-pointer">
+              🏷️ 카테고리 관리
+            </button>
+
+            <button id="open-project-modal-btn" class="px-4 py-2 rounded-full bg-doodle-peach/45 hover:bg-doodle-peach/70 dark:bg-night-elevated dark:hover:bg-doodle-caramel/30 text-cocoa-900 dark:text-night-text text-xs font-medium spring-transition cursor-pointer">
+              + 새 프로젝트
+            </button>
+          </div>
+        </div>
+
+        <!-- 아코디언 프로젝트 리스트 (items-start로 각 카드 높이가 독립적으로 조절됨) -->
+        <div id="project-list" class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+          <!-- 프로젝트 카드 렌더링 -->
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- =========================================================
+       5-1. 대형 타임라인 창 (가로 긴 실선 + 원형 노드 + 상세 스토리 뷰어)
+  ========================================================== -->
+  <div id="timeline-modal" class="timeline-modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-cocoa-900/35 backdrop-blur-xs">
+    <div id="timeline-modal-box" class="timeline-modal-box w-full max-w-5xl bg-cream-50 dark:bg-night-card rounded-[32px] p-6 sm:p-8 shadow-2xl max-h-[90vh] flex flex-col">
+      <!-- 상단 헤더 & 투명도 조절 -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-cocoa-400/20 dark:border-night-border">
+        <div>
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-doodle-sage">Chronological Storyline</span>
+          <h3 class="font-serif text-2xl sm:text-3xl font-semibold">나의 발자취 타임라인</h3>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <label class="flex items-center gap-1.5 text-[11px] text-cocoa-600 dark:text-night-muted">
+            <span>투명도</span>
+            <input type="range" id="timeline-opacity-slider" min="50" max="100" value="98" class="w-20 accent-[#B8835A] cursor-pointer" />
+          </label>
+          <button type="button" id="toggle-add-timeline-form" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-doodle-sage/30 hover:bg-doodle-sage/50 text-cocoa-900 dark:text-doodle-sage spring-transition cursor-pointer">
+            + 기록 추가
+          </button>
+          <button type="button" id="close-timeline-modal" class="w-8 h-8 rounded-full bg-cream-200 dark:bg-night-elevated text-xs cursor-pointer">✕</button>
+        </div>
+      </div>
+
+      <!-- 새 타임라인 노드 추가 폼 -->
+      <form id="timeline-add-form" class="hidden mb-5 p-4 rounded-[24px] bg-cream-100 dark:bg-night-elevated space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <input type="date" id="tl-date" required class="px-4 py-2 text-xs rounded-full bg-cream-50 dark:bg-night-card border border-cream-300 dark:border-night-border focus:outline-none" />
+          <input type="text" id="tl-title" required placeholder="제목 (예: 첫 개인 전시회 오픈)" class="sm:col-span-2 px-4 py-2 text-xs rounded-full bg-cream-50 dark:bg-night-card border border-cream-300 dark:border-night-border focus:outline-none" />
+        </div>
+        <input type="text" id="tl-brief" required placeholder="원형 노드 아래에 보일 한 줄 요약 설명" class="w-full px-4 py-2 text-xs rounded-full bg-cream-50 dark:bg-night-card border border-cream-300 dark:border-night-border focus:outline-none" />
+        <textarea id="tl-story" rows="2" required placeholder="원형을 클릭했을 때 펼쳐질 자세한 이야기를 적어주세요..." class="w-full px-4 py-2.5 text-xs rounded-[18px] bg-cream-50 dark:bg-night-card border border-cream-300 dark:border-night-border focus:outline-none resize-none"></textarea>
+        <div class="flex justify-end">
+          <button type="submit" class="px-5 py-2 rounded-full text-xs font-medium bg-cocoa-800 dark:bg-doodle-caramel text-cream-50 dark:text-cocoa-900 cursor-pointer">타임라인에 등록</button>
+        </div>
+      </form>
+
+      <!-- 긴 가로 실선 + 원형 노드 스크롤 영역 -->
+      <div class="overflow-x-auto editorial-scroll pb-4 mb-5">
+        <div id="timeline-horizontal-track" class="relative inline-flex items-start gap-6 min-w-full px-6 pt-3 pb-2">
+          <!-- 긴 가로 실선 -->
+          <div class="absolute left-0 right-0 top-[38px] h-[1.5px] bg-cocoa-400/35 dark:bg-night-border pointer-events-none"></div>
+          <!-- JS로 원형 노드 렌더링 -->
+        </div>
+      </div>
+
+      <!-- 선택된 원형 노드의 자세한 이야기 뷰어 -->
+      <div class="flex-1 overflow-y-auto editorial-scroll rounded-[24px] bg-cream-100/80 dark:bg-night-elevated/80 p-5 sm:p-6">
+        <div class="flex items-start justify-between gap-3 mb-2">
+          <div>
+            <span id="reader-date-pill" class="inline-block px-3 py-0.5 rounded-full text-[11px] bg-doodle-butter/50 dark:bg-night-card text-cocoa-800 dark:text-doodle-butter mb-1.5">날짜</span>
+            <h4 id="reader-title" class="font-serif text-xl sm:text-2xl font-semibold">원형을 클릭해 이야기를 읽어보세요</h4>
+            <p id="reader-brief" class="text-xs text-doodle-caramel font-medium mt-0.5"></p>
+          </div>
+          <button type="button" id="delete-timeline-node-btn" class="hidden px-3 py-1 rounded-full text-[11px] text-rose-500 hover:bg-rose-500/10 cursor-pointer">삭제</button>
+        </div>
+        <p id="reader-story" class="text-xs sm:text-sm text-cocoa-700 dark:text-night-muted leading-relaxed whitespace-pre-line mt-3 pt-3 border-t border-cocoa-400/15 dark:border-night-border">
+          위 가로선 위의 원형 노드를 누르면 그날의 상세한 기록이 여기에 펼쳐집니다.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       6. 모달 1: 새 프로젝트 추가 모달
+  ========================================================== -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/35 backdrop-blur-xs">
+    <div class="w-full max-w-md bg-cream-50 dark:bg-night-card border border-cream-300 dark:border-night-border rounded-[28px] p-6 sm:p-7 shadow-2xl transform scale-95 opacity-0 spring-transition" id="project-modal-card">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-serif text-2xl font-semibold">새 프로젝트 아카이브</h3>
+        <button type="button" class="close-modal-btn w-8 h-8 rounded-full bg-cream-200 dark:bg-night-elevated text-xs cursor-pointer">✕</button>
+      </div>
+      <form id="project-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-medium mb-1 ml-3">프로젝트명</label>
+          <input type="text" id="proj-title" required placeholder="예: 2027 브랜드 리뉴얼 디자인" class="w-full px-4 py-2.5 text-xs rounded-full bg-cream-100 dark:bg-night-elevated border border-cream-300 dark:border-night-border focus:outline-none focus:ring-2 focus:ring-doodle-caramel" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium mb-1 ml-3">시작일</label>
+            <input type="date" id="proj-start-date" required class="w-full px-4 py-2.5 text-xs rounded-full bg-cream-100 dark:bg-night-elevated border border-cream-300 dark:border-night-border focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium mb-1 ml-3">마감기한</label>
+            <input type="date" id="proj-deadline" required class="w-full px-4 py-2.5 text-xs rounded-full bg-cream-100 dark:bg-night-elevated border border-cream-300 dark:border-night-border focus:outline-none" />
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-1 px-3">
+            <label class="block text-xs font-medium">카테고리 태그</label>
+            <button type="button" id="inline-manage-cat-btn" class="text-[11px] text-doodle-caramel hover:underline cursor-pointer">+ 카테고리 추가/수정</button>
+          </div>
+          <select id="proj-tag" class="w-full px-4 py-2.5 text-xs rounded-full bg-cream-100 dark:bg-night-elevated border border-cream-300 dark:border-night-border focus:outline-none">
+            <!-- JS에서 동적 렌더링 -->
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-medium mb-1 ml-3">회고 및 핵심 메모</label>
+          <textarea id="proj-summary" rows="3" placeholder="프로젝트의 목표, 주요 산출물, 회고 등을 기록하세요..." class="w-full px-4 py-3 text-xs rounded-[20px] bg-cream-100 dark:bg-night-elevated border border-cream-300 dark:border-night-border focus:outline-none focus:ring-2 focus:ring-doodle-caramel resize-none"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" class="close-modal-btn px-5 py-2.5 rounded-full text-xs bg-cream-200 dark:bg-night-elevated cursor-pointer">취소</button>
+          <button type="submit" class="px-6 py-2.5 rounded-full text-xs font-medium bg-cocoa-800 dark:bg-doodle-caramel text-cream-50 dark:text-cocoa-900 cursor-pointer">저장하기</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       7. 모달 2: 캘린더 일정 추가 / 수정 모달
+  ========================================================== -->
+  <div id="schedule-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/35 backdrop-blur-xs">
+    <div class="w-full max-w-md bg-cream-50 dark:bg-night-card border border-cream-300 dark:border-night-border rounded-[28px] p-6 sm:p-7 shadow-2xl transform scale-95 opacity-0 spring-transition" id="schedule-modal-card">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="schedule-modal-title" class="font-serif text-2xl font-semibold">캘린더 일정 추가</h3>
+        <button type="button" class="close-modal-btn w-8 h-8 rounded-full bg-cream-200 dark:bg-night-elevated text-xs cursor-pointer">✕</button>
+      </div>
+      <form id="schedule-form" class="space-y-4">
+        <input type="hidden" id="sched-edit-id" value="" />
+        <div>
+          <label class="block text-xs font-medium mb-1 ml-3">일정 내용</label>
+          <input type="text" id="sched-title" required placeholder="예: 클라이언트 디자인 시안 미팅" class="w-full px-4 py-2.5 text-xs rounded-full bg-cream-100 dark:bg-night-elevated border border-cream-300 dark:border-night-border focus:outline-none focus:ring-2 focus:ring-doodle-caramel" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium mb-1 ml-3">날짜</label>
+            <input type="date" id="sched-date" required class="w-full px-4 py-2.5 text-xs rounded-full bg-cream-100 dark:bg-night-elevated border border-cream-300 dark:border-night-border focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium mb-1 ml-3">라벨 컬러</label>
+            <select id="sched-color" class="w-full px-4 py-2.5 text-xs rounded-full bg-cream-100 dark:bg-night-elevated border border-cream-300 dark:border-night-border focus:outline-none">
+              <option value="peach">피치 (미팅/약속)</option>
+              <option value="sage">세이지 (작업/집중)</option>
+              <option value="butter">버터 (아이디어/리서치)</option>
+              <option value="pink">핑크 (중요/기념)</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" class="close-modal-btn px-5 py-2.5 rounded-full text-xs bg-cream-200 dark:bg-night-elevated cursor-pointer">취소</button>
+          <button type="submit" id="schedule-submit-btn" class="px-6 py-2.5 rounded-full text-xs font-medium bg-cocoa-800 dark:bg-doodle-caramel text-cream-50 dark:text-cocoa-900 cursor-pointer">일정 등록</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       7-1. 모달 2-1: 프로젝트 카테고리 직접 추가 / 수정 / 삭제 모달
+  ========================================================== -->
+  <div id="category-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/35 backdrop-blur-xs">
+    <div class="w-full max-w-md bg-cream-50 dark:bg-night-card border border-cream-300 dark:border-night-border rounded-[28px] p-6 sm:p-7 shadow-2xl transform scale-95 opacity-0 spring-transition" id="category-modal-card">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-serif text-2xl font-semibold">카테고리 직접 관리</h3>
+        <button type="button" class="close-modal-btn w-8 h-8 rounded-full bg-cream-200 dark:bg-night-elevated text-xs cursor-pointer">✕</button>
+      </div>
+      <form id="add-category-form" class="flex gap-2 mb-4">
+        <input type="text" id="new-category-input" required placeholder="새 카테고리 이름 (예: Study, Art)" class="flex-1 px-4 py-2 text-xs rounded-full bg-cream-100 dark:bg-night-elevated border border-cream-300 dark:border-night-border focus:outline-none focus:ring-2 focus:ring-doodle-caramel" />
+        <button type="submit" class="px-4 py-2 rounded-full bg-cocoa-800 dark:bg-doodle-caramel text-cream-50 dark:text-cocoa-900 text-xs font-medium cursor-pointer shrink-0">
+          추가
+        </button>
+      </form>
+      <ul id="category-manage-list" class="space-y-2 max-h-60 overflow-y-auto editorial-scroll pr-1">
+        <!-- JS로 수정/삭제 가능한 카테고리 목록 렌더링 -->
+      </ul>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       8. 모달 3: 하이브리드 백업(.json) & Supabase REST 동기화 설정
+  ========================================================== -->
+  <div id="sync-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/35 backdrop-blur-xs">
+    <div class="w-full max-w-lg bg-cream-50 dark:bg-night-card border border-cream-300 dark:border-night-border rounded-[28px] p-6 sm:p-7 shadow-2xl transform scale-95 opacity-0 spring-transition" id="sync-modal-card">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-serif text-2xl font-semibold">데이터 백업 & 클라우드 동기화</h3>
+        <button type="button" class="close-modal-btn w-8 h-8 rounded-full bg-cream-200 dark:bg-night-elevated text-xs cursor-pointer">✕</button>
+      </div>
+
+      <div class="space-y-5">
+        <!-- JSON 내보내기 / 불러오기 -->
+        <div class="p-4 rounded-[24px] bg-cream-100 dark:bg-night-elevated border border-cream-300 dark:border-night-border">
+          <h4 class="text-xs font-semibold mb-1">📦 JSON 파일 백업 및 복원</h4>
+          <p class="text-[11px] text-cocoa-600 dark:text-night-muted mb-3">
+            프로젝트, 일정, 할 일 및 암호화된 비밀 금고 데이터를 `.json` 파일로 안전하게 내려받거나 복원합니다.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="export-json-btn" class="px-4 py-2 rounded-full bg-cocoa-800 dark:bg-doodle-caramel text-cream-50 dark:text-cocoa-900 text-xs font-medium cursor-pointer">
+              .json 백업 내보내기
+            </button>
+            <label class="px-4 py-2 rounded-full bg-cream-50 dark:bg-night-card border border-cream-300 dark:border-night-border text-xs font-medium cursor-pointer hover:border-doodle-caramel">
+              .json 파일 불러오기
+              <input type="file" id="import-json-input" accept=".json" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Supabase REST API 연동 -->
+        <form id="supabase-config-form" class="p-4 rounded-[24px] bg-cream-100 dark:bg-night-elevated border border-cream-300 dark:border-night-border space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-semibold">☁️ Supabase REST API 자동 동기화 (선택)</h4>
+            <span class="text-[10px] text-cocoa-400">테이블: editorial_archives</span>
+          </div>
+          <input type="url" id="sb-url" placeholder="Supabase Project URL (예: https://xyz.supabase.co)" class="w-full px-4 py-2 text-xs rounded-full bg-cream-50 dark:bg-night-card border border-cream-300 dark:border-night-border focus:outline-none" />
+          <input type="password" id="sb-key" placeholder="Supabase Anon Public Key" class="w-full px-4 py-2 text-xs rounded-full bg-cream-50 dark:bg-night-card border border-cream-300 dark:border-night-border focus:outline-none" />
+          <div class="flex items-center justify-between pt-1">
+            <button type="button" id="manual-cloud-pull-btn" class="px-3.5 py-1.5 rounded-full text-xs bg-cream-200 dark:bg-night-card hover:bg-doodle-sage/30 cursor-pointer">
+              클라우드에서 가져오기
+            </button>
+            <button type="submit" class="px-4 py-1.5 rounded-full text-xs font-medium bg-doodle-sage text-white cursor-pointer">
+              연동 저장 및 동기화
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 토스트 알림 컨테이너 -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- =========================================================
+       9. 애플리케이션 로직 (암호화, 일러스트 상태머신, 캘린더, 하이브리드 저장)
+  ========================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------------------------------------------------------
+         1) 매일 바뀌는 Today is -- 에디토리얼 문구 데이터베이스
+      --------------------------------------------------------- */
+      const DAILY_QUOTES = [
+        {
+          headline: "Today is a gentle step forward.",
+          subtext: "거창한 완벽함보다 오늘 책상 앞에 앉은 작은 몰입이 모여 단단한 아카이브가 됩니다. 차분한 마음으로 우선순위 세 가지만 함께 매듭지어 볼까요?"
+        },
+        {
+          headline: "Today is curated with quiet focus.",
+          subtext: "어제의 기록을 딛고 오늘의 페이지를 채워가는 시간입니다. 마감 기한이 다가오는 프로젝트부터 하나씩 다정하게 정리해 보세요."
+        },
+        {
+          headline: "Today is made for finishing small things.",
+          subtext: "오늘 할 일을 모두 끝낼 때마다 성취감이 선명해집니다. 초코도 책상 곁에서 당신의 리듬을 응원하고 있어요."
+        },
+        {
+          headline: "Today is a blank page waiting for warmth.",
+          subtext: "바쁜 일정 속에서도 나만의 속도를 잃지 마세요. 중요한 약속과 프로젝트 마일스톤을 캘린더에 차곡차곡 담아두면 마음이 한결 가벼워집니다."
+        },
+        {
+          headline: "Today is blooming at your own pace.",
+          subtext: "모든 작업에는 저마다의 계절이 있습니다. 지금까지 쌓아온 프로젝트 기록들을 돌아보며 오늘 할 수 있는 최선의 한 걸음을 내디뎌 보세요."
+        },
+        {
+          headline: "Today is steady, calm, and yours.",
+          subtext: "흐트러진 생각을 글과 일정으로 옮기는 순간 이미 절반은 시작된 셈입니다. 오늘의 작은 완료들이 모여 멋진 결과물이 될 거예요."
+        },
+        {
+          headline: "Today is an archive in the making.",
+          subtext: "사소해 보이는 메모와 일정 관리가 훗날 가장 믿음직한 포트폴리오가 됩니다. 오늘도 나만의 작업실에서 기분 좋은 몰입을 경험하세요."
+        }
+      ];
+
+      /* ---------------------------------------------------------
+         2) 4가지 상태별 과슈 핸드드로잉 강아지(베리) 투명 배경 SVG
+            - State 1: 낮 기본 (앉아서 정면을 바라보는 베리)
+            - State 2: 낮 + 할 일 3개 이상 완료 (반짝이며 신나게 달리는 베리)
+            - State 3: 밤 10시~오전 8시 기본 (엎드려 zzz 자는 베리)
+            - State 4: 밤 10시~오전 8시 + 할 일 3개 이상 완료 (배를 보이고 발바닥 젤리를 드러낸 채 zzz 꿀잠 자는 베리)
+      --------------------------------------------------------- */
+      const BERRY_SVGS = {
+        // 1번째 일러스트: 얌전히 앉아있는 베리 (배경 완전 투명)
+        dayDefault: `
+          <svg viewBox="0 0 220 220" class="w-full h-full drop-shadow-sm" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g filter="url(#gouache-texture)">
+              <!-- 바닥 은은한 그림자 -->
+              <ellipse cx="110" cy="186" rx="44" ry="8" fill="#E3D1BA" opacity="0.55"/>
+              <!-- 몸통 (크림색) -->
+              <path d="M74 128C68 145 67 168 72 180C76 186 92 185 110 185C128 185 144 186 148 180C153 168 152 145 146 128" fill="#FFFDF7" stroke="#5A4235" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- 앞다리 & 발 디테일 -->
+              <path d="M88 155V183M132 155V183M108 164V184" stroke="#5A4235" stroke-width="3.5" stroke-linecap="round"/>
+              <!-- 왼쪽 갈색 귀 -->
+              <path d="M72 72C53 76 46 104 51 124C54 134 65 135 74 126" fill="#B58059" stroke="#5A4235" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- 오른쪽 갈색 귀 -->
+              <path d="M148 72C167 76 174 104 169 124C166 134 155 135 146 126" fill="#B58059" stroke="#5A4235" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- 얼굴 베이스 (크림색) -->
+              <path d="M68 96C68 68 86 56 110 56C134 56 152 68 152 96C152 122 135 134 110 134C85 134 68 122 68 96Z" fill="#FFFDF7"/>
+              <!-- 왼쪽 얼굴 갈색 무늬 -->
+              <path d="M100 57C80 60 68 74 68 96C68 113 77 124 91 128C97 118 98 98 100 57Z" fill="#B58059"/>
+              <!-- 오른쪽 얼굴 갈색 무늬 -->
+              <path d="M120 57C140 60 152 74 152 96C152 113 143 124 129 128C123 118 122 98 120 57Z" fill="#B58059"/>
+              <!-- 얼굴 외곽 브러시 라인 -->
+              <path d="M72 80C76 64 90 56 110 56C130 56 144 64 148 80M69 102C71 123 87 134 110 134C133 134 149 123 151 102" stroke="#5A4235" stroke-width="4.2" stroke-linecap="round"/>
+              <!-- 초롱초롱한 눈 & 하이라이트 -->
+              <circle cx="93" cy="102" r="4.8" fill="#4A352A"/>
+              <circle cx="91.5" cy="100.5" r="1.5" fill="#FFFDF7"/>
+              <circle cx="127" cy="102" r="4.8" fill="#4A352A"/>
+              <circle cx="125.5" cy="100.5" r="1.5" fill="#FFFDF7"/>
+              <!-- 코 & 입 -->
+              <ellipse cx="110" cy="110" rx="4.2" ry="3" fill="#4A352A"/>
+              <path d="M110 113V117M106 118C108 119 112 119 114 118" stroke="#4A352A" stroke-width="2.8" stroke-linecap="round"/>
+            </g>
+          </svg>
+        `,
+
+        // 2번째 일러스트: 반짝이며 신나게 뛰어가는 베리 (할 일 3개 달성)
+        dayCompleted: `
+          <svg viewBox="0 0 240 220" class="w-full h-full drop-shadow-sm" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g filter="url(#gouache-texture)">
+              <!-- 바닥 그림자 -->
+              <ellipse cx="122" cy="184" rx="52" ry="8" fill="#E3D1BA" opacity="0.55"/>
+              <!-- 반짝이 효과 (좌/우) -->
+              <path d="M44 132L46 138L52 140L46 142L44 148L42 142L36 140L42 138L44 132Z" stroke="#5A4235" stroke-width="2.2" fill="#F6DF9C"/>
+              <path d="M196 66L199 75L208 78L199 81L196 90L193 81L184 78L193 75L196 66Z" stroke="#5A4235" stroke-width="2.5" fill="#F6DF9C"/>
+              <!-- 흔들리는 꼬리 -->
+              <path d="M162 128C172 120 178 106 172 100C166 96 158 106 155 118" fill="#FFFDF7" stroke="#5A4235" stroke-width="4" stroke-linecap="round"/>
+              <path d="M182 114C185 119 185 125 182 130" stroke="#8C7365" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- 몸통 & 뒷다리 -->
+              <path d="M78 126C70 138 66 150 56 156C50 160 54 170 64 168C74 166 82 158 88 154L92 174C92 181 105 181 107 173L112 158H146L154 172C159 178 170 173 167 164C164 155 166 138 160 124" fill="#FFFDF7" stroke="#5A4235" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- 등 갈색 반점 -->
+              <path d="M132 118C144 116 158 122 160 134C150 138 136 134 132 118Z" fill="#B58059"/>
+              <!-- 펄럭이는 왼쪽 귀 -->
+              <path d="M66 74C46 72 36 90 42 106C46 115 58 114 66 106" fill="#B58059" stroke="#5A4235" stroke-width="4.2" stroke-linecap="round"/>
+              <!-- 펄럭이는 오른쪽 귀 -->
+              <path d="M138 72C158 66 174 80 170 98C167 108 154 110 144 102" fill="#B58059" stroke="#5A4235" stroke-width="4.2" stroke-linecap="round"/>
+              <!-- 얼굴 베이스 -->
+              <path d="M62 94C62 66 80 54 102 54C124 54 142 66 142 94C142 118 126 130 102 130C78 130 62 118 62 94Z" fill="#FFFDF7"/>
+              <!-- 얼굴 갈색 무늬 -->
+              <path d="M93 55C74 58 62 72 62 94C62 109 71 120 84 124C90 114 91 95 93 55Z" fill="#B58059"/>
+              <path d="M111 55C130 58 142 72 142 94C142 109 133 120 120 124C114 114 113 95 111 55Z" fill="#B58059"/>
+              <!-- 얼굴 외곽선 -->
+              <path d="M66 78C72 62 84 54 102 54C120 54 134 62 138 78M64 102C68 120 82 130 102 130C122 130 136 120 140 102" stroke="#5A4235" stroke-width="4.2" stroke-linecap="round"/>
+              <!-- 반달 눈웃음 -->
+              <path d="M81 97C84 92 90 92 93 97" stroke="#4A352A" stroke-width="3.6" stroke-linecap="round"/>
+              <path d="M111 97C114 92 120 92 123 97" stroke="#4A352A" stroke-width="3.6" stroke-linecap="round"/>
+              <!-- 코 & 활짝 웃는 입 -->
+              <ellipse cx="102" cy="104" rx="4.2" ry="3" fill="#4A352A"/>
+              <path d="M95 110C96 120 108 120 109 110Z" fill="#E88B84" stroke="#4A352A" stroke-width="2.6" stroke-linejoin="round"/>
+            </g>
+          </svg>
+        `,
+
+        // 3번째 일러스트: 밤 10시~아침 8시 기본 (엎드려 zzz 자는 베리)
+        nightDefault: `
+          <svg viewBox="0 0 240 200" class="w-full h-full drop-shadow-sm" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g filter="url(#gouache-texture)">
+              <!-- 바닥 그림자 -->
+              <ellipse cx="120" cy="166" rx="76" ry="9" fill="#423630" opacity="0.45"/>
+              <!-- zzz 수면 표시 -->
+              <path d="M150 74H158L150 82H158" stroke="#B5A396" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M164 62H174L164 72H174" stroke="#B5A396" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M180 48H192L180 60H192" stroke="#B5A396" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- 엎드린 몸통 -->
+              <path d="M114 106C136 96 168 100 176 126C180 138 176 154 162 158C144 162 110 160 88 158" fill="#FFFDF7" stroke="#5A4235" stroke-width="4.2" stroke-linecap="round"/>
+              <!-- 등 갈색 무늬 & 꼬리 -->
+              <path d="M134 102C148 100 164 108 168 122C156 128 140 124 134 102Z" fill="#B58059"/>
+              <path d="M176 134C186 134 190 148 180 156C174 160 166 156 166 150" fill="#B58059" stroke="#5A4235" stroke-width="4" stroke-linecap="round"/>
+              <!-- 모은 앞발 -->
+              <ellipse cx="82" cy="153" rx="14" ry="8" fill="#FFFDF7" stroke="#5A4235" stroke-width="4"/>
+              <ellipse cx="106" cy="154" rx="14" ry="8" fill="#FFFDF7" stroke="#5A4235" stroke-width="4"/>
+              <!-- 머리 베이스 -->
+              <path d="M52 122C52 94 70 82 94 82C118 82 134 94 134 122C134 142 118 148 94 148C70 148 52 142 52 122Z" fill="#FFFDF7"/>
+              <!-- 얼굴 갈색 무늬 -->
+              <path d="M84 83C66 86 54 98 54 120C54 134 62 142 74 144C80 134 82 114 84 83Z" fill="#B58059"/>
+              <path d="M104 83C122 86 134 98 134 120C134 134 126 142 114 144C108 134 106 114 104 83Z" fill="#B58059"/>
+              <!-- 양쪽 늘어진 귀 -->
+              <path d="M56 102C42 108 38 132 46 144C52 150 62 146 66 136" fill="#B58059" stroke="#5A4235" stroke-width="4.2" stroke-linecap="round"/>
+              <path d="M130 102C144 108 148 132 140 144C134 150 124 146 120 136" fill="#B58059" stroke="#5A4235" stroke-width="4.2" stroke-linecap="round"/>
+              <!-- 머리 외곽선 -->
+              <path d="M62 96C70 85 80 82 94 82C108 82 118 85 126 96" stroke="#5A4235" stroke-width="4.2" stroke-linecap="round"/>
+              <!-- 감은 눈 & 코 -->
+              <path d="M74 126C78 130 84 130 87 126" stroke="#4A352A" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M103 126C106 130 112 130 116 126" stroke="#4A352A" stroke-width="3.5" stroke-linecap="round"/>
+              <ellipse cx="95" cy="133" rx="4" ry="2.8" fill="#4A352A"/>
+            </g>
+          </svg>
+        `,
+        // 4번째 일러스트: 밤 10시~아침 8시 + 할 일 전부 달성 (배를 보이고 머리와 몸통이 자연스럽게 이어진 꿀잠 초코)
+        nightCompleted: `
+          <svg viewBox="0 0 240 220" class="w-full h-full drop-shadow-sm" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g filter="url(#gouache-texture)">
+              <!-- 바닥 그림자 -->
+              <ellipse cx="122" cy="178" rx="66" ry="10" fill="#423630" opacity="0.45"/>
+              <!-- zzz 수면 표시 -->
+              <path d="M74 52H85L74 63H85" stroke="#B5A396" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M90 70H99L90 79H99" stroke="#B5A396" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- 꼬리 -->
+              <path d="M68 156C54 156 48 168 58 174C66 178 78 172 82 166" fill="#B58059" stroke="#5A4235" stroke-width="4" stroke-linecap="round"/>
+              <!-- 통통한 배 & 몸통 (머리 뒤쪽까지 넉넉하게 연결하여 목 분리 방지) -->
+              <path d="M114 96C82 100 64 126 74 156C84 178 126 180 148 160C166 144 166 116 150 98Z" fill="#FFFDF7"/>
+              <path d="M108 98C80 104 65 130 76 158C88 178 126 180 148 160C162 146 164 124 154 108" stroke="#5A4235" stroke-width="4.2" stroke-linecap="round"/>
+              <!-- 배 털 포인트 -->
+              <path d="M94 136C92 140 93 144 96 146M104 142C103 146 104 149 107 151" stroke="#E3D1BA" stroke-width="2.8" stroke-linecap="round"/>
+              <!-- 왼쪽 뒷발 & 발바닥 젤리 -->
+              <g transform="rotate(-18 68 134)">
+                <ellipse cx="68" cy="134" rx="11" ry="16" fill="#FFFDF7" stroke="#5A4235" stroke-width="4"/>
+                <circle cx="68" cy="136" r="4" fill="#5A4235"/>
+                <circle cx="63" cy="128" r="2" fill="#5A4235"/>
+                <circle cx="68" cy="126" r="2" fill="#5A4235"/>
+                <circle cx="73" cy="128" r="2" fill="#5A4235"/>
+              </g>
+              <!-- 오른쪽 뒷발 & 발바닥 젤리 -->
+              <g transform="rotate(14 114 156)">
+                <ellipse cx="114" cy="156" rx="11" ry="16" fill="#FFFDF7" stroke="#5A4235" stroke-width="4"/>
+                <circle cx="114" cy="158" r="4" fill="#5A4235"/>
+                <circle cx="109" cy="150" r="2" fill="#5A4235"/>
+                <circle cx="114" cy="148" r="2" fill="#5A4235"/>
+                <circle cx="119" cy="150" r="2" fill="#5A4235"/>
+              </g>
+              <!-- 머리 베이스 (몸통과 부드럽게 겹쳐지도록 배치) -->
+              <path d="M104 86C104 62 122 50 144 50C166 50 182 62 182 86C182 108 166 118 144 118C122 118 104 108 104 86Z" fill="#FFFDF7"/>
+              <!-- 얼굴 갈색 무늬 -->
+              <path d="M135 51C116 54 104 66 104 86C104 100 112 110 124 114C130 104 132 86 135 51Z" fill="#B58059"/>
+              <path d="M153 51C172 54 182 66 182 86C182 100 174 110 162 114C156 104 155 86 153 51Z" fill="#B58059"/>
+              <!-- 양쪽 귀 -->
+              <path d="M106 72C92 78 88 98 96 108C102 114 110 110 114 100" fill="#B58059" stroke="#5A4235" stroke-width="4.2" stroke-linecap="round"/>
+              <path d="M180 72C194 78 198 102 190 114C184 120 174 116 170 106" fill="#B58059" stroke="#5A4235" stroke-width="4.2" stroke-linecap="round"/>
+              <!-- 머리 외곽선 (하단은 몸통과 자연스럽게 이어지도록 개방형 브러시 라인) -->
+              <path d="M112 64C120 53 130 50 144 50C158 50 168 53 176 64M116 111C124 116 134 118 144 118C154 118 163 116 170 111" stroke="#5A4235" stroke-width="4.2" stroke-linecap="round"/>
+              <!-- 올린 앞발 두 개 (목과 가슴 경계를 자연스럽게 감싸줌) -->
+              <ellipse cx="104" cy="114" rx="11" ry="8.5" fill="#FFFDF7" stroke="#5A4235" stroke-width="3.8"/>
+              <ellipse cx="136" cy="123" rx="11" ry="8.5" fill="#FFFDF7" stroke="#5A4235" stroke-width="3.8"/>
+              <!-- 행복한 잠든 표정 -->
+              <path d="M122 86C125 90 131 90 134 86" stroke="#4A352A" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M154 88C157 92 163 92 166 88" stroke="#4A352A" stroke-width="3.5" stroke-linecap="round"/>
+              <ellipse cx="144" cy="95" rx="4" ry="2.8" fill="#4A352A"/>
+              <path d="M144 98V101M140 102C142 103 146 103 148 102" stroke="#4A352A" stroke-width="2.6" stroke-linecap="round"/>
+            </g>
+          </svg>
+        `
+      };
+
+      /* ---------------------------------------------------------
+         3) Web Crypto API 기반 PBKDF2 + AES-256-GCM 암호화 엔진
+      --------------------------------------------------------- */
+      const CryptoVault = {
+        async deriveKey(password, saltBytes) {
+          const enc = new TextEncoder();
+          const keyMaterial = await crypto.subtle.importKey(
+            'raw',
+            enc.encode(password),
+            { name: 'PBKDF2' },
+            false,
+            ['deriveKey']
+          );
+          return crypto.subtle.deriveKey(
+            {
+              name: 'PBKDF2',
+              salt: saltBytes,
+              iterations: 100000,
+              hash: 'SHA-256'
+            },
+            keyMaterial,
+            { name: 'AES-GCM', length: 256 },
+            false,
+            ['encrypt', 'decrypt']
+          );
+        },
+
+        async encrypt(plainText, password) {
+          const enc = new TextEncoder();
+          const salt = crypto.getRandomValues(new Uint8Array(16));
+          const iv = crypto.getRandomValues(new Uint8Array(12));
+          const key = await this.deriveKey(password, salt);
+          const cipherBuffer = await crypto.subtle.encrypt(
+            { name: 'AES-GCM', iv },
+            key,
+            enc.encode(plainText)
+          );
+          return {
+            salt: btoa(String.fromCharCode(...salt)),
+            iv: btoa(String.fromCharCode(...iv)),
+            ciphertext: btoa(String.fromCharCode(...new Uint8Array(cipherBuffer)))
+          };
+        },
+
+        async decrypt(payload, password) {
+          const dec = new TextDecoder();
+          const salt = Uint8Array.from(atob(payload.salt), c => c.charCodeAt(0));
+          const iv = Uint8Array.from(atob(payload.iv), c => c.charCodeAt(0));
+          const ciphertext = Uint8Array.from(atob(payload.ciphertext), c => c.charCodeAt(0));
+          const key = await this.deriveKey(password, salt);
+          const plainBuffer = await crypto.subtle.decrypt(
+            { name: 'AES-GCM', iv },
+            key,
+            ciphertext
+          );
+          return dec.decode(plainBuffer);
+        }
+      };
+
+      /* ---------------------------------------------------------
+         4) 앱 전역 상태 & 기본 샘플 데이터
+      --------------------------------------------------------- */
+      const STORAGE_KEY = 'berry_editorial_planner_v1';
+      const SB_CONFIG_KEY = 'berry_supabase_config_v1';
+
+      const getTodayISO = () => {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const d = String(now.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      };
+
+      const addDaysISO = (days) => {
+        const d = new Date();
+        d.setDate(d.getDate() + days);
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      };
+
+      let sessionPassword = null;
+      let currentFilter = 'all';
+      let viewDate = new Date();
+      let selectedDateISO = getTodayISO();
+      let isNightMode = false;
+
+      let appData = {
+        categories: ['Design', 'Dev', 'Editorial', 'Personal'],
+        projects: [
+          {
+            id: 'p1',
+            title: '2026 감성 에디토리얼 포트폴리오',
+            startDate: getTodayISO(),
+            deadline: addDaysISO(4),
+            tag: 'Editorial',
+            completed: false,
+            summary: '타이포그래피 위계 재정비 및 인터랙티브 아카이브 케이스 스터디 4편 집필 완료.'
+          },
+          {
+            id: 'p2',
+            title: '로컬 카페 브랜드 아이덴티티 패키지',
+            startDate: addDaysISO(2),
+            deadline: addDaysISO(6),
+            tag: 'Design',
+            completed: false,
+            summary: '크림 베이지 지류 샘플 테스트 완료. 컵 슬리브 및 스탬프 카드 일러스트 최종 검수 대기.'
+          },
+          {
+            id: 'p3',
+            title: '개인 작업실 아카이빙 시스템 구축',
+            startDate: addDaysISO(-5),
+            deadline: addDaysISO(-2),
+            tag: 'Dev',
+            completed: true,
+            summary: '단일 HTML 기반 오프라인-퍼스트 기록 도구 설계 및 암호화 메모 기능 구현 완료.'
+          }
+        ],
+        todos: [
+          { id: 't1', text: '오전 프로젝트 마감기한 우선순위 점검', done: true },
+          { id: 't2', text: '이번 주 캘린더 미팅 일정 정리하기', done: false },
+          { id: 't3', text: '포트폴리오 아카이브 소개 문구 다듬기', done: false }
+        ],
+        schedules: [
+          { id: 's1', date: getTodayISO(), title: '디자인 시안 내부 리뷰', color: 'peach' },
+          { id: 's2', date: addDaysISO(2), title: '인쇄소 지류 미팅', color: 'sage' },
+          { id: 's3', date: addDaysISO(6), title: '월간 회고 및 백업', color: 'butter' }
+        ],
+        timelineEntries: [
+          {
+            id: 'tl1',
+            date: '2026-09-06',
+            title: '나만의 에디토리얼 작업실 첫 구상',
+            brief: '흩어진 프로젝트와 일상을 한곳에 모으기로 결심한 날',
+            story: '노트와 여러 앱에 나뉘어 있던 프로젝트 기록들을 하나로 묶고 싶어 첫 스케치를 시작했습니다. 차가운 표 대신 따뜻한 종이 질감과 강아지 초코가 함께하는 공간을 떠올리며 기초 설계를 마쳤습니다.'
+          },
+          {
+            id: 'tl2',
+            date: '2026-10-24',
+            title: '브랜드 아이덴티티 아카이브 정리',
+            brief: '지류 샘플링부터 그래픽 모티프까지 3주간의 기록 완성',
+            story: '크림 베이지 톤의 종이 질감을 연구하며 다양한 두들 일러스트와 타이포그래피 조합을 실험했습니다. 작은 디테일이 모여 전체 분위기를 결정한다는 것을 깊이 배운 프로젝트였습니다.'
+          },
+          {
+            id: 'tl3',
+            date: '2026-11-28',
+            title: '포트폴리오 케이스 스터디 집필',
+            brief: '지난 작업들의 회고와 배운 점들을 에세이 형식으로 정리',
+            story: '단순히 결과물 이미지 나열이 아니라, 왜 이런 구조를 선택했는지 스스로에게 질문하며 글을 썼습니다. 기록을 남길수록 다음 작업의 방향이 더욱 선명해졌습니다.'
+          }
+        ],
+        encryptedSecrets: []
+      };
+
+      /* ---------------------------------------------------------
+         Recommend(작은 루틴 추천) & Flow(기분별 매일 바뀌는 위로) 데이터
+      --------------------------------------------------------- */
+      const SMALL_RECOMMENDATIONS = [
+        { title: '책상 위 물건 3개만 제자리에 두기', desc: '시야가 정돈되면 마음도 한결 가벼워져요 (3분)' },
+        { title: '따뜻한 차나 물 한 잔 천천히 마시기', desc: '잠시 화면에서 눈을 떼고 호흡을 고르는 시간 (5분)' },
+        { title: '오늘 기분을 한 줄 문장으로 남겨보기', desc: '거창하지 않아도 괜찮아요, 지금 떠오르는 단어 하나만 (5분)' },
+        { title: '좋아하는 노래 한 곡 끝까지 감상하기', desc: '다른 일을 멈추고 온전히 멜로디에만 귀 기울여 보세요 (4분)' },
+        { title: '창문 열고 바깥 공기 3번 깊게 들이마시기', desc: '환기와 함께 머릿속의 답답함을 비워내요 (2분)' },
+        { title: '지난 프로젝트 사진 한 장 다시 꺼내보기', desc: '내가 이미 해낸 일들을 보며 작은 뿌듯함을 느껴보세요 (5분)' },
+        { title: '가벼운 어깨·목 스트레칭 5회 하기', desc: '굳어 있던 몸을 풀어주면 생각도 부드럽게 흘러가요 (3분)' },
+        { title: '내일 가장 먼저 하고 싶은 일 1개만 적어두기', desc: '내일의 나에게 작은 이정표를 선물해 주세요 (4분)' },
+        { title: '스마트폰 갤러리에서 불필요한 캡처 5장 지우기', desc: '디지털 공간을 비우면 새로운 영감이 들어올 자리가 생겨요 (3분)' }
+      ];
+
+      const FLOW_COMFORT_LIBRARY = {
+        tired: [
+          {
+            title: '잠시 멈춰 서도 괜찮은 날이에요',
+            body: '오늘 에너지가 바닥난 건 그동안 민지님이 누구보다 성실하게 달려왔다는 증거예요. 오늘은 무언가를 더 해내려 애쓰기보다, 초코처럼 포근하게 쉬어가는 것을 오늘의 가장 중요한 일정으로 삼아보세요.'
+          },
+          {
+            title: '배터리가 10% 남았을 땐 충전이 먼저예요',
+            body: '기운이 없을 때는 스스로를 다그치지 말아주세요. 지금 당장 모든 걸 해결하지 않아도 내일의 민지님이 이어서 해낼 수 있어요. 오늘은 따뜻한 이불과 휴식에게 자리를 양보해 주세요.'
+          },
+          {
+            title: '느리게 걸어도 길은 사라지지 않아요',
+            body: '몸과 마음이 무거울 땐 보폭을 절반으로 줄여도 충분합니다. 오늘 하루 무사히 버텨낸 것만으로도 이미 큰 일을 해낸 거예요. 수고 많았어요, 정말로.'
+          }
+        ],
+        cheer: [
+          {
+            title: '민지님만의 속도는 틀림없이 빛나고 있어요',
+            body: '남들과 비교하지 않고 묵묵히 자신만의 아카이브를 쌓아가는 모습이 얼마나 멋진지 몰라요. 초코도 두 귀를 쫑긋 세우고 민지님의 모든 시도를 온 마음으로 응원하고 있답니다!'
+          },
+          {
+            title: '작은 점들이 모여 결국 멋진 별자리가 될 거예요',
+            body: '지금 하고 있는 고민과 정성들이 당장 눈에 보이지 않더라도, 머지않아 가장 단단한 실력이 되어 민지님을 지켜줄 거예요. 오늘도 당신 편에서 힘껏 박수 보내고 있어요.'
+          },
+          {
+            title: '이미 충분히 잘해왔고, 앞으로도 잘해낼 거예요',
+            body: '지난 타임라인 속 발자취들을 떠올려 보세요. 막막했던 순간들도 결국 민지님만의 방식으로 멋지게 통과해 왔잖아요. 오늘 마주한 일도 분명 기분 좋게 매듭지을 수 있어요!'
+          }
+        ],
+        anxious: [
+          {
+            title: '한 번에 한 칸씩만 채워도 충분해요',
+            body: '해야 할 일이 한꺼번에 밀려오는 것처럼 느껴질 땐, 잠시 숨을 깊게 내쉬고 지금 눈앞에 있는 딱 한 가지만 바라보세요. 모든 페이지를 오늘 다 쓸 필요는 없어요.'
+          },
+          {
+            title: '조급함은 잘해내고 싶다는 마음의 다른 이름이에요',
+            body: '마음이 앞서는 건 그만큼 진심이라는 뜻이겠죠. 하지만 속도를 조금 늦춰도 결과의 깊이는 오히려 더 단단해집니다. 차분히 물 한 모금 마시고 다시 시작해 볼까요?'
+          },
+          {
+            title: '시간은 민지님을 재촉하지 않아요',
+            body: '시계 바늘보다 중요한 건 민지님의 마음의 리듬입니다. 우선순위가 아닌 것들은 잠시 내려두고, 오늘 꼭 필요한 작은 한 걸음만 가볍게 내디뎌 보세요.'
+          }
+        ],
+        blank: [
+          {
+            title: '아무것도 하고 싶지 않은 날도 계절의 일부예요',
+            body: '나무도 매 순간 꽃을 피우지 않고 조용히 숨을 고르는 시기가 있듯, 의욕이 없는 날은 마음이 다음 영감을 모으기 위해 여백을 만드는 중일 뿐이에요. 자책하지 말고 멍하니 쉬어도 괜찮아요.'
+          },
+          {
+            title: '빈 페이지로 남겨두어도 아름다운 하루가 있어요',
+            body: '오늘 하루가 특별히 생산적이지 않아도 괜찮습니다. 가만히 창밖을 보거나 초코와 함께 느긋하게 시간을 보내는 것만으로도 충분히 의미 있는 하루예요.'
+          },
+          {
+            title: '억지로 시동을 걸지 않아도 괜찮아요',
+            body: '마음이 움직이지 않을 땐 그저 흐르는 대로 두세요. 쉬고 나면 어느 순간 다시 작고 반짝이는 호기심이 자연스럽게 찾아올 거예요.'
+          }
+        ]
+      };
+
+      /* ---------------------------------------------------------
+         5) 토스트 메시지 유틸리티
+      --------------------------------------------------------- */
+      function showToast(msg) {
+        const box = document.getElementById('toast-box');
+        if (!box) return;
+        const el = document.createElement('div');
+        el.className = 'px-4 py-2.5 rounded-full bg-cocoa-900/95 dark:bg-cream-50/95 text-cream-50 dark:text-cocoa-900 text-xs font-medium shadow-lg transform translate-y-2 opacity-0 spring-transition';
+        el.textContent = msg;
+        box.appendChild(el);
+        requestAnimationFrame(() => {
+          el.classList.remove('translate-y-2', 'opacity-0');
+        });
+        setTimeout(() => {
+          el.classList.add('translate-y-2', 'opacity-0');
+          setTimeout(() => el.remove(), 350);
+        }, 2800);
+      }
+
+      /* ---------------------------------------------------------
+         6) 로컬 스토리지 & Supabase 하이브리드 영속성 레이어
+      --------------------------------------------------------- */
+      function loadLocalData() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            appData = { ...appData, ...parsed };
+          }
+          if (!Array.isArray(appData.categories) || appData.categories.length === 0) {
+            appData.categories = ['Design', 'Dev', 'Editorial', 'Personal'];
+          }
+        } catch (e) {
+          console.error('로컬 데이터 로드 오류:', e);
+        }
+      }
+
+      async function saveAllData(triggerCloud = true) {
+        const badge = document.getElementById('sync-status-badge');
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+          badge.textContent = '● 로컬 저장됨';
+        } catch (e) {
+          console.error('로컬 저장 오류:', e);
+        }
+
+        if (!triggerCloud) return;
+
+        // Supabase REST API 설정이 되어 있다면 자동 비동기 동기화
+        try {
+          const sbRaw = localStorage.getItem(SB_CONFIG_KEY);
+          if (!sbRaw) return;
+          const { url, key } = JSON.parse(sbRaw);
+          if (!url || !key) return;
+
+          badge.textContent = '↻ 클라우드 동기화 중...';
+          const endpoint = `${url.replace(/\/$/, '')}/rest/v1/editorial_archives?on_conflict=id`;
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: {
+              'apikey': key,
+              'Authorization': `Bearer ${key}`,
+              'Content-Type': 'application/json',
+              'Prefer': 'resolution=merge-duplicates'
+            },
+            body: JSON.stringify({
+              id: 'primary_berry_workspace',
+              payload: appData,
+              updated_at: new Date().toISOString()
+            })
+          });
+
+          if (res.ok) {
+            badge.textContent = '☁️ 클라우드 동기화 완료';
+          } else {
+            badge.textContent = '● 로컬 저장 (클라우드 대기)';
+          }
+        } catch (err) {
+          badge.textContent = '● 로컬 저장됨';
+        }
+      }
+
+      /* ---------------------------------------------------------
+         7) 시간대 기반 자동 주/야간 모드 & 초코 일러스트 상태 머신
+            - 밤 22:00 ~ 오전 08:00 : 자동 야간 모드 + 3번째/4번째 일러스트
+            - 오전 08:00 ~ 밤 22:00 : 자동 주간 모드 + 1번째/2번째 일러스트
+            - 오늘 할 일 전부 완료 시 일러스트 업그레이드!
+      --------------------------------------------------------- */
+      function checkTimeIsNight() {
+        const hour = new Date().getHours();
+        return hour >= 22 || hour < 8;
+      }
+
+      function applyTheme(night) {
+        isNightMode = night;
+        const html = document.documentElement;
+        const icon = document.getElementById('theme-icon');
+        const label = document.getElementById('theme-label');
+
+        if (night) {
+          html.classList.add('dark');
+          icon.textContent = '🌙';
+          label.textContent = '야간 모드';
+        } else {
+          html.classList.remove('dark');
+          icon.textContent = '☀️';
+          label.textContent = '주간 모드';
+        }
+        updateBerryAndHero();
+      }
+
+      function updateBerryAndHero() {
+        // 1. 날짜 기반 매일 바뀌는 Today is 문구 세팅
+        const now = new Date();
+        const dayIndex = Math.floor(now.getTime() / (1000 * 60 * 60 * 24)) % DAILY_QUOTES.length;
+        const quote = DAILY_QUOTES[dayIndex];
+
+        const daysKo = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
+        document.getElementById('today-date-formatted').textContent =
+          `${now.getFullYear()}년 ${now.getMonth() + 1}월 ${now.getDate()}일 ${daysKo[now.getDay()]}`;
+        document.getElementById('daily-headline').textContent = quote.headline;
+        document.getElementById('daily-subtext').textContent = quote.subtext;
+
+        // 2. 완료된 할 일 카운트 계산 (등록된 할 일을 전부 수행했을 때 변신)
+        const totalCount = appData.todos.length;
+        const completedCount = appData.todos.filter(t => t.done).length;
+        const isAllCompleted = totalCount > 0 && completedCount === totalCount;
+        const percent = totalCount === 0 ? 0 : Math.round((completedCount / totalCount) * 100);
+
+        document.getElementById('daily-goal-counter').textContent = `${completedCount} / ${totalCount} 완료 (${percent}%)`;
+        document.getElementById('daily-goal-bar').style.width = `${percent}%`;
+
+        // 3. 4가지 조건에 따른 초코 일러스트 선택
+        const container = document.getElementById('berry-illustration-container');
+        const caption = document.getElementById('berry-state-caption');
+        const pill = document.getElementById('berry-status-pill');
+
+        if (!isNightMode && !isAllCompleted) {
+          // 낮 기본 (1번째 일러스트)
+          container.innerHTML = BERRY_SVGS.dayDefault;
+          caption.textContent = '낮 모드 · 기본 대기 중';
+          pill.textContent = '초코가 곁에서 기다리고 있어요';
+        } else if (!isNightMode && isAllCompleted) {
+          // 낮 + 할 일 전부 완료 (2번째 일러스트)
+          container.innerHTML = BERRY_SVGS.dayCompleted;
+          caption.textContent = '낮 모드 · 오늘 할 일 전부 달성! ✨';
+          pill.textContent = '목표 달성! 초코가 신나서 뛰어다녀요';
+        } else if (isNightMode && !isAllCompleted) {
+          // 밤(22시~08시) 기본 (3번째 일러스트)
+          container.innerHTML = BERRY_SVGS.nightDefault;
+          caption.textContent = '야간 모드 (22:00~08:00) · zzz';
+          pill.textContent = '고요한 밤, 초코가 꾸벅꾸벅 졸고 있어요';
+        } else {
+          // 밤(22시~08시) + 할 일 전부 완료 (4번째 일러스트)
+          container.innerHTML = BERRY_SVGS.nightCompleted;
+          caption.textContent = '야간 모드 · 할 일 전부 완료 후 꿀잠 🐾';
+          pill.textContent = '오늘 할 일을 다 끝낸 초코가 배를 보이고 꿀잠 자요!';
+        }
+      }
+
+      /* ---------------------------------------------------------
+         8) 오늘의 할 일 렌더링 & 액션 (테두리 제거 + 은은한 실선 구분)
+      --------------------------------------------------------- */
+      function renderTodos() {
+        const list = document.getElementById('todo-list');
+        list.innerHTML = '';
+
+        if (appData.todos.length === 0) {
+          list.innerHTML = `<li class="text-xs text-cocoa-400 text-center py-4">오늘 할 일을 추가해보세요!</li>`;
+          updateBerryAndHero();
+          return;
+        }
+
+        appData.todos.forEach(todo => {
+          const li = document.createElement('li');
+          li.className = `flex items-center justify-between gap-2 px-4 py-2.5 rounded-full spring-transition ${
+            todo.done
+              ? 'bg-doodle-sage/15 text-cocoa-400 dark:text-night-muted'
+              : 'bg-cream-100/80 dark:bg-night-elevated/80'
+          }`;
+
+          li.innerHTML = `
+            <button type="button" class="flex items-center gap-2.5 flex-1 text-left cursor-pointer toggle-todo-btn" data-id="${todo.id}">
+              <span class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] border border-cocoa-400/40 transition ${
+                todo.done
+                  ? 'bg-doodle-sage border-doodle-sage text-white'
+                  : 'bg-cream-50 dark:bg-night-card'
+              }">
+                ${todo.done ? '✓' : ''}
+              </span>
+              <span class="text-xs sm:text-sm ${todo.done ? 'line-through' : ''}">${escapeHTML(todo.text)}</span>
+            </button>
+            <button type="button" class="delete-todo-btn text-xs text-cocoa-400 hover:text-rose-500 px-2 cursor-pointer" data-id="${todo.id}" title="삭제">
+              ✕
+            </button>
+          `;
+          list.appendChild(li);
+        });
+
+        updateBerryAndHero();
+      }
+
+      /* ---------------------------------------------------------
+         9) 프로젝트 아카이브 & 마감기한(D-Day) 아코디언 렌더링
+      --------------------------------------------------------- */
+      function calcDDay(deadlineISO) {
+        const today = new Date(getTodayISO());
+        const target = new Date(deadlineISO);
+        const diff = Math.round((target - today) / (1000 * 60 * 60 * 24));
+        if (diff === 0) return { label: 'D-Day', urgent: true };
+        if (diff > 0) return { label: `D-${diff}`, urgent: diff <= 3 };
+        return { label: `D+${Math.abs(diff)}`, urgent: false };
+      }
+
+      function renderProjects() {
+        const container = document.getElementById('project-list');
+        container.innerHTML = '';
+
+        const filtered = appData.projects.filter(p => {
+          if (currentFilter === 'active') return !p.completed;
+          if (currentFilter === 'done') return p.completed;
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          container.innerHTML = `<p class="text-xs text-cocoa-400 text-center py-6">해당 조건의 프로젝트가 없습니다.</p>`;
+          return;
+        }
+
+        filtered.forEach((proj, idx) => {
+          const dday = calcDDay(proj.deadline);
+          const card = document.createElement('div');
+          card.className = `accordion-item rounded-[24px] p-4 spring-transition ${
+            proj.completed
+              ? 'bg-cream-100/50 dark:bg-night-elevated/40 opacity-80'
+              : 'bg-cream-100/90 dark:bg-night-elevated/85'
+          } ${idx === 0 ? 'open' : ''}`;
+
+          const badgeClass = proj.completed
+            ? 'bg-doodle-sage/25 text-cocoa-800 dark:text-doodle-sage'
+            : dday.urgent
+              ? 'bg-rose-400/20 text-rose-600 dark:text-rose-300 font-semibold'
+              : 'bg-doodle-butter/45 text-cocoa-800 dark:text-doodle-butter';
+
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-start gap-2.5 flex-1 cursor-pointer accordion-trigger">
+                <button type="button" class="toggle-proj-btn mt-0.5 w-5 h-5 rounded-full flex items-center justify-center text-[11px] border border-cocoa-400/40 shrink-0 cursor-pointer ${
+                  proj.completed
+                    ? 'bg-doodle-sage border-doodle-sage text-white'
+                    : 'bg-cream-50 dark:bg-night-card'
+                }" data-id="${proj.id}" title="완료 상태 전환">
+                  ${proj.completed ? '✓' : ''}
+                </button>
+                <div>
+                  <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-cream-50 dark:bg-night-card">
+                      ${escapeHTML(proj.tag)}
+                    </span>
+                    <span class="px-2.5 py-0.5 rounded-full text-[10px] ${badgeClass}">
+                      ${proj.completed ? '완료됨' : dday.label}
+                    </span>
+                  </div>
+                  <h4 class="text-sm font-semibold leading-snug ${proj.completed ? 'line-through text-cocoa-400' : ''}">
+                    ${escapeHTML(proj.title)}
+                  </h4>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-1">
+                <button type="button" class="accordion-trigger px-2 py-1 text-xs text-cocoa-400 hover:text-cocoa-800 cursor-pointer" title="상세 펼치기">
+                  <span class="accordion-chevron">▾</span>
+                </button>
+                <button type="button" class="delete-proj-btn px-2 py-1 text-xs text-cocoa-400 hover:text-rose-500 cursor-pointer" data-id="${proj.id}" title="프로젝트 삭제">
+                  ✕
+                </button>
+              </div>
+            </div>
+
+            <div class="accordion-content">
+              <div class="accordion-inner">
+                <div class="pt-3 mt-3 border-t border-cocoa-400/15 dark:border-night-border/60 text-xs text-cocoa-600 dark:text-night-muted space-y-1.5">
+                  <p class="leading-relaxed">${escapeHTML(proj.summary || '작성된 회고 메모가 없습니다.')}</p>
+                  <div class="flex items-center justify-between text-[11px] text-cocoa-400 pt-1">
+                    <span>기간: ${proj.startDate || proj.deadline} ~ ${proj.deadline}</span>
+                    <span>캘린더 연속 막대 연동됨</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      }
+
+      /* ---------------------------------------------------------
+         9-1) 카테고리 드롭다운 & 직접 수정/삭제 관리 렌더링
+      --------------------------------------------------------- */
+      function renderCategoryUI() {
+        const select = document.getElementById('proj-tag');
+        if (select) {
+          const prevVal = select.value;
+          select.innerHTML = '';
+          appData.categories.forEach(cat => {
+            const opt = document.createElement('option');
+            opt.value = cat;
+            opt.textContent = cat;
+            select.appendChild(opt);
+          });
+          if (appData.categories.includes(prevVal)) select.value = prevVal;
+        }
+
+        const list = document.getElementById('category-manage-list');
+        if (!list) return;
+        list.innerHTML = '';
+        appData.categories.forEach((cat, idx) => {
+          const li = document.createElement('li');
+          li.className = 'flex items-center justify-between gap-2 px-3.5 py-2 rounded-full bg-cream-100 dark:bg-night-elevated';
+          li.innerHTML = `
+            <input type="text" value="${escapeHTML(cat)}" data-idx="${idx}" class="cat-edit-input flex-1 bg-transparent text-xs font-medium focus:outline-none focus:border-b focus:border-doodle-caramel px-1" />
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" class="save-cat-btn px-2.5 py-1 rounded-full text-[11px] bg-doodle-sage/30 hover:bg-doodle-sage/50 text-cocoa-900 dark:text-doodle-sage cursor-pointer" data-idx="${idx}">수정</button>
+              <button type="button" class="del-cat-btn px-2 py-1 rounded-full text-[11px] text-cocoa-400 hover:text-rose-500 cursor-pointer" data-idx="${idx}">✕</button>
+            </div>
+          `;
+          list.appendChild(li);
+        });
+      }
+
+      /* ---------------------------------------------------------
+         10) 호버 확장 캘린더 렌더링 (프로젝트 시작일~마감일 연속 연결 막대 + 일정)
+      --------------------------------------------------------- */
+      const COLOR_STYLES = {
+        peach: 'bg-doodle-peach/40 text-cocoa-900 dark:bg-doodle-peach/25 dark:text-doodle-peach',
+        sage: 'bg-doodle-sage/35 text-cocoa-900 dark:bg-doodle-sage/25 dark:text-doodle-sage',
+        butter: 'bg-doodle-butter/50 text-cocoa-900 dark:bg-doodle-butter/25 dark:text-doodle-butter',
+        pink: 'bg-doodle-pink/40 text-cocoa-900 dark:bg-doodle-pink/25 dark:text-doodle-pink',
+        deadline: 'bg-rose-400/25 text-rose-800 dark:text-rose-300 border border-rose-400/40'
+      };
+
+      const PROJECT_SPAN_STYLES = [
+        'bg-doodle-peach/55 text-cocoa-900 dark:bg-doodle-peach/35 dark:text-cream-50',
+        'bg-doodle-sage/45 text-cocoa-900 dark:bg-doodle-sage/35 dark:text-cream-50',
+        'bg-doodle-butter/65 text-cocoa-900 dark:bg-doodle-butter/35 dark:text-cream-50',
+        'bg-doodle-pink/50 text-cocoa-900 dark:bg-doodle-pink/35 dark:text-cream-50'
+      ];
+
+      function renderCalendar() {
+        const year = viewDate.getFullYear();
+        const month = viewDate.getMonth();
+        document.getElementById('calendar-month-title').textContent = `${year}년 ${month + 1}월`;
+
+        const grid = document.getElementById('calendar-grid');
+        grid.innerHTML = '';
+
+        const firstDay = new Date(year, month, 1).getDay();
+        const lastDate = new Date(year, month + 1, 0).getDate();
+        const todayISO = getTodayISO();
+
+        // 앞쪽 빈 칸
+        for (let i = 0; i < firstDay; i++) {
+          const empty = document.createElement('div');
+          empty.className = 'min-h-[88px] sm:min-h-[104px] rounded-[20px] bg-cream-100/40 dark:bg-night-elevated/25';
+          grid.appendChild(empty);
+        }
+
+        // 날짜 칸 생성
+        for (let day = 1; day <= lastDate; day++) {
+          const dateISO = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+          const isToday = dateISO === todayISO;
+          const isSelected = dateISO === selectedDateISO;
+          const colIndex = (firstDay + day - 1) % 7;
+
+          // 해당 날짜의 일반 일정 + 시작일~마감일 범위 내 프로젝트 수집
+          const daySchedules = appData.schedules.filter(s => s.date === dateISO);
+          const daySpanProjects = appData.projects.map((p, idx) => ({ p, idx })).filter(({ p }) => {
+            const start = p.startDate || p.deadline;
+            const end = p.deadline;
+            return dateISO >= start && dateISO <= end;
+          });
+
+          const cell = document.createElement('div');
+          cell.className = `calendar-cell min-h-[88px] sm:min-h-[104px] max-h-[135px] rounded-[20px] p-2 flex flex-col cursor-pointer ${
+            isSelected
+              ? 'bg-cream-50 dark:bg-night-elevated ring-2 ring-doodle-caramel/40'
+              : 'bg-cream-100/75 dark:bg-night-elevated/65 hover:bg-cream-50 dark:hover:bg-night-elevated'
+          }`;
+          cell.dataset.date = dateISO;
+
+          let eventsHTML = '';
+          // 프로젝트 시작일~마감일 연속 연결 막대 렌더링
+          daySpanProjects.forEach(({ p, idx }) => {
+            const start = p.startDate || p.deadline;
+            const end = p.deadline;
+            const isStart = dateISO === start;
+            const isEnd = dateISO === end;
+            const isRowStart = colIndex === 0;
+            const isRowEnd = colIndex === 6;
+
+            // 인접 셀과 시각적으로 이어지도록 좌우 마진 및 곡률 조정
+            const leftEdgeClass = (isStart || isRowStart) ? 'rounded-l-lg pl-1.5' : '-ml-2.5 pl-2.5 rounded-l-none';
+            const rightEdgeClass = (isEnd || isRowEnd) ? 'rounded-r-lg pr-1.5' : '-mr-2.5 pr-2.5 rounded-r-none';
+            const spanColor = PROJECT_SPAN_STYLES[idx % PROJECT_SPAN_STYLES.length];
+            const labelPrefix = isStart ? '📌 ' : (isEnd ? '🚩 ' : '· ');
+
+            eventsHTML += `
+              <div class="py-0.5 text-[10px] font-medium ${spanColor} ${leftEdgeClass} ${rightEdgeClass} flex items-center justify-between gap-1" title="${escapeHTML(p.title)} (${start} ~ ${end})">
+                <span class="event-text">${(isStart || isEnd || isRowStart) ? labelPrefix + escapeHTML(p.title) : '&nbsp;'}</span>
+              </div>
+            `;
+          });
+
+          daySchedules.forEach(s => {
+            eventsHTML += `
+              <div class="group/item edit-sched-trigger px-1.5 py-0.5 rounded-lg text-[10px] ${COLOR_STYLES[s.color] || COLOR_STYLES.peach} flex items-center justify-between gap-1 cursor-pointer" data-id="${s.id}" title="클릭하여 일정 수정">
+                <span class="event-text">${escapeHTML(s.title)}</span>
+                <button type="button" class="remove-sched-btn opacity-0 group-hover/item:opacity-100 text-[9px] hover:text-rose-600 font-bold shrink-0 cursor-pointer" data-id="${s.id}" title="일정 제외">✕</button>
+              </div>
+            `;
+          });
+
+          cell.innerHTML = `
+            <div class="cell-inner-content flex flex-col h-full">
+              <div class="flex items-center justify-between mb-1 shrink-0">
+                <span class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-medium ${
+                  isToday ? 'bg-cocoa-800 text-cream-50 dark:bg-doodle-caramel dark:text-cocoa-900 font-bold' : ''
+                }">
+                  ${day}
+                </span>
+                <button type="button" class="cell-hover-actions quick-cell-add-btn w-5 h-5 rounded-full bg-cream-200 dark:bg-night-card text-[11px] flex items-center justify-center hover:bg-doodle-caramel hover:text-white cursor-pointer" data-date="${dateISO}" title="이 날짜에 일정 추가">
+                  +
+                </button>
+              </div>
+              <div class="cell-scroll flex-1 space-y-1 pr-0.5">
+                ${eventsHTML}
+              </div>
+            </div>
+          `;
+          grid.appendChild(cell);
+        }
+
+        renderSelectedDayPanel();
+      }
+
+      function renderSelectedDayPanel() {
+        document.getElementById('selected-day-title').textContent = `${selectedDateISO} 일정 및 진행 프로젝트`;
+        const box = document.getElementById('selected-day-items');
+        const daySchedules = appData.schedules.filter(s => s.date === selectedDateISO);
+        const dayProjects = appData.projects.filter(p => {
+          const start = p.startDate || p.deadline;
+          return selectedDateISO >= start && selectedDateISO <= p.deadline;
+        });
+
+        if (daySchedules.length === 0 && dayProjects.length === 0) {
+          box.innerHTML = `<p class="text-xs text-cocoa-400">등록된 일정이나 진행 중인 프로젝트가 없습니다.</p>`;
+          return;
+        }
+
+        box.innerHTML = '';
+        dayProjects.forEach(p => {
+          const start = p.startDate || p.deadline;
+          const isDeadline = p.deadline === selectedDateISO;
+          const div = document.createElement('div');
+          div.className = 'flex items-center justify-between px-4 py-2 rounded-full bg-doodle-peach/25 text-xs';
+          div.innerHTML = `
+            <span>${isDeadline ? '🚩 <strong>[마감일]</strong>' : '📌 <strong>[진행 기간]</strong>'} ${escapeHTML(p.title)} <span class="text-[11px] text-cocoa-500">(${start} ~ ${p.deadline})</span></span>
+            <span class="text-[11px] text-cocoa-500">${p.completed ? '완료됨' : '진행 중'}</span>
+          `;
+          box.appendChild(div);
+        });
+
+        daySchedules.forEach(s => {
+          const div = document.createElement('div');
+          div.className = `flex items-center justify-between px-4 py-2 rounded-full text-xs ${COLOR_STYLES[s.color] || COLOR_STYLES.peach}`;
+          div.innerHTML = `
+            <span class="edit-sched-trigger flex-1 cursor-pointer" data-id="${s.id}" title="클릭하여 수정">• ${escapeHTML(s.title)}</span>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" class="edit-sched-trigger px-2.5 py-0.5 rounded-full bg-cream-50/70 dark:bg-night-card/70 text-[11px] hover:text-doodle-caramel cursor-pointer" data-id="${s.id}">
+                수정
+              </button>
+              <button type="button" class="remove-sched-btn px-2.5 py-0.5 rounded-full bg-cream-50/70 dark:bg-night-card/70 text-[11px] hover:text-rose-600 cursor-pointer" data-id="${s.id}">
+                제외
+              </button>
+            </div>
+          `;
+          box.appendChild(div);
+        });
+      }
+
+      /* ---------------------------------------------------------
+         11) 비밀 슬라이드 서랍 (404 위장 + AES-256-GCM 암호화 금고)
+      --------------------------------------------------------- */
+      async function renderSecretVault() {
+        const list = document.getElementById('secret-notes-list');
+        list.innerHTML = '';
+
+        if (!sessionPassword) return;
+        if (appData.encryptedSecrets.length === 0) {
+          list.innerHTML = `<p class="text-xs text-cocoa-400 text-center py-6">보관된 암호화 비밀 메모가 없습니다.</p>`;
+          return;
+        }
+
+        for (const item of appData.encryptedSecrets) {
+          try {
+            const decryptedStr = await CryptoVault.decrypt(item.payload, sessionPassword);
+            const parsed = JSON.parse(decryptedStr);
+            const card = document.createElement('div');
+            card.className = 'p-4 rounded-[22px] bg-cream-100 dark:bg-night-elevated border border-cream-300 dark:border-night-border space-y-1.5';
+            card.innerHTML = `
+              <div class="flex items-center justify-between">
+                <h5 class="text-xs font-semibold text-cocoa-900 dark:text-night-text">${escapeHTML(parsed.title)}</h5>
+                <button type="button" class="delete-secret-btn text-[11px] text-cocoa-400 hover:text-rose-500 cursor-pointer" data-id="${item.id}">삭제</button>
+              </div>
+              <p class="text-xs text-cocoa-600 dark:text-night-muted whitespace-pre-line leading-relaxed">${escapeHTML(parsed.body)}</p>
+              <span class="block text-[10px] text-cocoa-400">${item.createdAt}</span>
+            `;
+            list.appendChild(card);
+          } catch (e) {
+            const errCard = document.createElement('div');
+            errCard.className = 'p-3 rounded-[20px] bg-rose-500/10 text-[11px] text-rose-500';
+            errCard.textContent = '다른 마스터 비밀번호로 암호화된 항목입니다.';
+            list.appendChild(errCard);
+          }
+        }
+      }
+
+      function openSecretDrawer(directUnlockVault = false) {
+        const drawer = document.getElementById('secret-drawer');
+        const backdrop = document.getElementById('secret-drawer-backdrop');
+        backdrop.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          backdrop.classList.remove('opacity-0');
+          drawer.classList.remove('-translate-x-full');
+        });
+
+        if (directUnlockVault) {
+          activateRealVault();
+        } else {
+          // 기본은 404 빈 화면 위장
+          document.getElementById('drawer-header-label').textContent = '404 Not Found';
+          document.getElementById('decoy-404-view').classList.remove('hidden');
+          document.getElementById('real-secret-vault').classList.add('hidden');
+          document.getElementById('real-secret-vault').classList.remove('flex');
+        }
+      }
+
+      function activateRealVault() {
+        document.getElementById('drawer-header-label').textContent = 'Secret Encrypted Vault';
+        document.getElementById('decoy-404-view').classList.add('hidden');
+        document.getElementById('real-secret-vault').classList.remove('hidden');
+        document.getElementById('real-secret-vault').classList.add('flex');
+        renderSecretVault();
+      }
+
+      function closeSecretDrawer() {
+        const drawer = document.getElementById('secret-drawer');
+        const backdrop = document.getElementById('secret-drawer-backdrop');
+        backdrop.classList.add('opacity-0');
+        drawer.classList.add('-translate-x-full');
+        setTimeout(() => backdrop.classList.add('hidden'), 350);
+      }
+
+      /* ---------------------------------------------------------
+         12) 모달 오픈 / 클로즈 헬퍼
+      --------------------------------------------------------- */
+      function openModal(modalId, cardId) {
+        const modal = document.getElementById(modalId);
+        const card = document.getElementById(cardId);
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        requestAnimationFrame(() => {
+          card.classList.remove('scale-95', 'opacity-0');
+        });
+      }
+
+      function closeAllModals() {
+        document.querySelectorAll('#project-modal, #schedule-modal, #sync-modal, #category-modal').forEach(m => {
+          m.classList.add('hidden');
+          m.classList.remove('flex');
+        });
+        document.querySelectorAll('#project-modal-card, #schedule-modal-card, #sync-modal-card, #category-modal-card').forEach(c => {
+          c.classList.add('scale-95', 'opacity-0');
+        });
+      }
+
+      function openScheduleModalForCreate(dateISO) {
+        document.getElementById('schedule-modal-title').textContent = '캘린더 일정 추가';
+        document.getElementById('schedule-submit-btn').textContent = '일정 등록';
+        document.getElementById('sched-edit-id').value = '';
+        document.getElementById('sched-title').value = '';
+        document.getElementById('sched-date').value = dateISO || selectedDateISO;
+        document.getElementById('sched-color').value = 'peach';
+        openModal('schedule-modal', 'schedule-modal-card');
+      }
+
+      function openScheduleModalForEdit(schedId) {
+        const target = appData.schedules.find(s => s.id === schedId);
+        if (!target) return;
+        document.getElementById('schedule-modal-title').textContent = '캘린더 일정 수정';
+        document.getElementById('schedule-submit-btn').textContent = '수정 완료';
+        document.getElementById('sched-edit-id').value = target.id;
+        document.getElementById('sched-title').value = target.title;
+        document.getElementById('sched-date').value = target.date;
+        document.getElementById('sched-color').value = target.color || 'peach';
+        openModal('schedule-modal', 'schedule-modal-card');
+      }
+
+      /* ---------------------------------------------------------
+         12-1) Recommend / Timeline / Flow 렌더링 및 인터랙션
+      --------------------------------------------------------- */
+      let recommendOffset = 0;
+      let activeTimelineNodeId = null;
+
+      function renderRecommendations() {
+        const grid = document.getElementById('recommend-items-grid');
+        if (!grid) return;
+        grid.innerHTML = '';
+
+        const total = SMALL_RECOMMENDATIONS.length;
+        for (let i = 0; i < 3; i++) {
+          const item = SMALL_RECOMMENDATIONS[(recommendOffset + i) % total];
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'text-left p-3.5 rounded-[20px] bg-cream-50/90 dark:bg-night-card/90 hover:bg-doodle-butter/35 dark:hover:bg-doodle-butter/15 spring-transition cursor-pointer flex flex-col justify-between gap-1.5';
+          card.innerHTML = `
+            <span class="text-xs font-semibold text-cocoa-900 dark:text-night-text">+ ${escapeHTML(item.title)}</span>
+            <span class="text-[11px] text-cocoa-600 dark:text-night-muted leading-snug">${escapeHTML(item.desc)}</span>
+          `;
+          card.addEventListener('click', async () => {
+            appData.todos.push({ id: 't_' + Date.now(), text: item.title, done: false });
+            renderTodos();
+            await saveAllData();
+            showToast(`'${item.title}' 할 일에 담았어요!`);
+          });
+          grid.appendChild(card);
+        }
+      }
+
+      function renderFlowComfort(moodKey) {
+        const list = FLOW_COMFORT_LIBRARY[moodKey];
+        if (!list) return;
+        const daySeed = Math.floor(new Date().getTime() / (1000 * 60 * 60 * 24));
+        const picked = list[daySeed % list.length];
+        document.getElementById('flow-comfort-title').textContent = picked.title;
+        document.getElementById('flow-comfort-text').textContent = picked.body;
+      }
+
+      function renderTimeline() {
+        const track = document.getElementById('timeline-horizontal-track');
+        if (!track) return;
+
+        // 기존 노드 제거 후 가로 실선 유지
+        track.querySelectorAll('.tl-node-item').forEach(el => el.remove());
+
+        const sorted = [...(appData.timelineEntries || [])].sort((a, b) => a.date.localeCompare(b.date));
+        if (sorted.length === 0) return;
+
+        if (!activeTimelineNodeId || !sorted.some(n => n.id === activeTimelineNodeId)) {
+          activeTimelineNodeId = sorted[sorted.length - 1].id;
+        }
+
+        sorted.forEach(node => {
+          const isSelected = node.id === activeTimelineNodeId;
+          const item = document.createElement('div');
+          item.className = 'tl-node-item relative z-10 w-52 shrink-0 flex flex-col items-center text-center cursor-pointer group';
+          item.innerHTML = `
+            <span class="text-[11px] font-medium text-cocoa-500 dark:text-night-muted mb-2">${escapeHTML(node.date)}</span>
+            <button type="button" class="w-6 h-6 rounded-full flex items-center justify-center spring-transition cursor-pointer ${
+              isSelected
+                ? 'bg-doodle-caramel ring-4 ring-doodle-caramel/30 scale-115'
+                : 'bg-cream-50 dark:bg-night-card border-2 border-doodle-caramel group-hover:scale-110'
+            }">
+              <span class="w-2 h-2 rounded-full ${isSelected ? 'bg-cream-50' : 'bg-doodle-caramel'}"></span>
+            </button>
+            <div class="mt-3 px-3 py-2.5 rounded-[18px] w-full spring-transition ${
+              isSelected
+                ? 'bg-cream-100 dark:bg-night-elevated'
+                : 'bg-transparent group-hover:bg-cream-100/70 dark:group-hover:bg-night-elevated/60'
+            }">
+              <h5 class="text-xs font-semibold text-cocoa-900 dark:text-night-text line-clamp-1 mb-1">${escapeHTML(node.title)}</h5>
+              <p class="text-[11px] text-cocoa-600 dark:text-night-muted line-clamp-2 leading-snug">${escapeHTML(node.brief)}</p>
+            </div>
+          `;
+          item.addEventListener('click', () => {
+            activeTimelineNodeId = node.id;
+            renderTimeline();
+          });
+          track.appendChild(item);
+        });
+
+        const current = sorted.find(n => n.id === activeTimelineNodeId);
+        if (current) {
+          document.getElementById('reader-date-pill').textContent = current.date;
+          document.getElementById('reader-title').textContent = current.title;
+          document.getElementById('reader-brief').textContent = current.brief;
+          document.getElementById('reader-story').textContent = current.story;
+          document.getElementById('delete-timeline-node-btn').classList.remove('hidden');
+        }
+      }
+
+      function escapeHTML(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      /* ---------------------------------------------------------
+         13) 이벤트 바인딩 & 초기화
+      --------------------------------------------------------- */
+      function initEvents() {
+        // 잠금 게이트 퀴즈 패턴 로직
+        let selectedSequence = [];
+        const CORRECT_PATTERN = ['coffee', 'letter', 'tulip'];
+        const symbolNames = { cake: '케이크', coffee: '커피', letter: '편지', tulip: '튤립' };
+
+        const updateSeqDisplay = () => {
+          const el = document.getElementById('quiz-sequence-display');
+          if (selectedSequence.length === 0) {
+            el.textContent = '선택된 순서: 없음';
+          } else {
+            el.textContent = '선택된 순서: ' + selectedSequence.map(s => symbolNames[s]).join(' → ');
+          }
+        };
+
+        document.querySelectorAll('.quiz-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (selectedSequence.length >= 3) {
+              selectedSequence = [];
+              document.querySelectorAll('.quiz-btn').forEach(b => b.classList.remove('ring-2', 'ring-doodle-caramel'));
+            }
+            selectedSequence.push(btn.dataset.symbol);
+            btn.classList.add('ring-2', 'ring-doodle-caramel');
+            updateSeqDisplay();
+          });
+        });
+
+        document.getElementById('reset-quiz-btn').addEventListener('click', () => {
+          selectedSequence = [];
+          document.querySelectorAll('.quiz-btn').forEach(b => b.classList.remove('ring-2', 'ring-doodle-caramel'));
+          updateSeqDisplay();
+        });
+
+        const unlockSuccess = (pwd) => {
+          sessionPassword = pwd;
+          const gate = document.getElementById('lock-gate');
+          gate.classList.add('opacity-0', 'pointer-events-none');
+          setTimeout(() => gate.classList.add('hidden'), 450);
+          showToast('✨ 성공! 민지님의 작업실에 오신 걸 환영해요.');
+        };
+
+        document.getElementById('lock-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const pwd = document.getElementById('gate-password').value.trim();
+          const errEl = document.getElementById('lock-error-msg');
+          const isPatternOk =
+            selectedSequence.length === 3 &&
+            selectedSequence.every((v, i) => v === CORRECT_PATTERN[i]);
+
+          if (pwd !== '0906') {
+            errEl.textContent = '비밀번호가 일치하지 않습니다.';
+            errEl.classList.remove('hidden');
+            return;
+          }
+          if (!isPatternOk) {
+            errEl.textContent = '패턴 순서가 일치하지 않습니다.';
+            errEl.classList.remove('hidden');
+            return;
+          }
+          errEl.classList.add('hidden');
+          unlockSuccess(pwd);
+        });
+
+        document.getElementById('relock-app-btn').addEventListener('click', () => {
+          sessionPassword = null;
+          selectedSequence = [];
+          document.querySelectorAll('.quiz-btn').forEach(b => b.classList.remove('ring-2', 'ring-doodle-caramel'));
+          updateSeqDisplay();
+          document.getElementById('gate-password').value = '';
+          const gate = document.getElementById('lock-gate');
+          gate.classList.remove('hidden');
+          requestAnimationFrame(() => {
+            gate.classList.remove('opacity-0', 'pointer-events-none');
+          });
+        });
+
+        document.getElementById('theme-toggle-btn').addEventListener('click', () => {
+          applyTheme(!isNightMode);
+        });
+
+        // Workspace 오른쪽 드래그 시 왼쪽 비밀 슬라이드 서랍 오픈
+        const dragHandle = document.getElementById('workspace-drag-handle');
+        let dragStartX = null;
+        dragHandle.addEventListener('mousedown', (e) => { dragStartX = e.clientX; });
+        dragHandle.addEventListener('touchstart', (e) => { dragStartX = e.touches[0].clientX; }, { passive: true });
+        window.addEventListener('mouseup', (e) => {
+          if (dragStartX !== null && (e.clientX - dragStartX) > 45) {
+            openSecretDrawer(false);
+          }
+          dragStartX = null;
+        });
+        window.addEventListener('touchend', (e) => {
+          if (dragStartX !== null && e.changedTouches[0] && (e.changedTouches[0].clientX - dragStartX) > 45) {
+            openSecretDrawer(false);
+          }
+          dragStartX = null;
+        });
+
+        // 비밀칸 암호('전찌찌') 검증 후 암호화 금고 오픈 (한글 IME 조합 완료 처리 포함)
+        const vaultForm = document.getElementById('vault-passcode-form');
+        const vaultInput = document.getElementById('vault-passcode-input');
+        let isVaultComposing = false;
+
+        vaultInput.addEventListener('compositionstart', () => { isVaultComposing = true; });
+        vaultInput.addEventListener('compositionend', () => { isVaultComposing = false; });
+        vaultInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && isVaultComposing) {
+            e.preventDefault();
+          }
+        });
+
+        vaultForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const code = vaultInput.value.normalize('NFC').replace(/\s+/g, '');
+          const errEl = document.getElementById('vault-passcode-error');
+          if (code === '전찌찌') {
+            errEl.classList.add('hidden');
+            vaultInput.value = '';
+            activateRealVault();
+            showToast('비밀 금고가 열렸습니다.');
+          } else {
+            errEl.classList.remove('hidden');
+          }
+        });
+        document.getElementById('close-secret-drawer').addEventListener('click', closeSecretDrawer);
+        document.getElementById('secret-drawer-backdrop').addEventListener('click', closeSecretDrawer);
+
+        // 비밀 메모 암호화 저장
+        document.getElementById('secret-note-form').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          if (!sessionPassword) return;
+          const title = document.getElementById('secret-note-title').value.trim();
+          const body = document.getElementById('secret-note-body').value.trim();
+          if (!title || !body) return;
+
+          const payload = await CryptoVault.encrypt(JSON.stringify({ title, body }), sessionPassword);
+          appData.encryptedSecrets.unshift({
+            id: 'sec_' + Date.now(),
+            createdAt: new Date().toLocaleString('ko-KR'),
+            payload
+          });
+          document.getElementById('secret-note-form').reset();
+          await saveAllData();
+          await renderSecretVault();
+          showToast('AES-256-GCM으로 암호화되어 안전하게 저장되었습니다.');
+        });
+
+        document.getElementById('secret-notes-list').addEventListener('click', async (e) => {
+          const btn = e.target.closest('.delete-secret-btn');
+          if (!btn) return;
+          appData.encryptedSecrets = appData.encryptedSecrets.filter(s => s.id !== btn.dataset.id);
+          await saveAllData();
+          await renderSecretVault();
+        });
+
+        // 오늘 할 일 추가 / 토글 / 삭제
+        document.getElementById('todo-form').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const input = document.getElementById('todo-input');
+          const text = input.value.trim();
+          if (!text) return;
+          appData.todos.push({ id: 't_' + Date.now(), text, done: false });
+          input.value = '';
+          renderTodos();
+          await saveAllData();
+        });
+
+        document.getElementById('todo-list').addEventListener('click', async (e) => {
+          const toggleBtn = e.target.closest('.toggle-todo-btn');
+          const delBtn = e.target.closest('.delete-todo-btn');
+          if (toggleBtn) {
+            const item = appData.todos.find(t => t.id === toggleBtn.dataset.id);
+            if (item) {
+              item.done = !item.done;
+              const totalCnt = appData.todos.length;
+              const doneCnt = appData.todos.filter(t => t.done).length;
+              if (item.done && totalCnt > 0 && doneCnt === totalCnt) {
+                showToast('🎉 오늘 할 일을 전부 완료했어요! 초코의 모습이 바뀌었어요!');
+              }
+              renderTodos();
+              await saveAllData();
+            }
+          } else if (delBtn) {
+            appData.todos = appData.todos.filter(t => t.id !== delBtn.dataset.id);
+            renderTodos();
+            await saveAllData();
+          }
+        });
+
+        // 프로젝트 필터 / 추가 / 아코디언 / 완료 / 삭제
+        document.querySelectorAll('.proj-filter-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('.proj-filter-btn').forEach(b => {
+              b.classList.remove('bg-cocoa-800', 'text-cream-50', 'dark:bg-doodle-caramel', 'dark:text-cocoa-900');
+              b.classList.add('bg-cream-200/70', 'dark:bg-night-elevated', 'text-cocoa-600', 'dark:text-night-muted');
+            });
+            btn.classList.add('bg-cocoa-800', 'text-cream-50', 'dark:bg-doodle-caramel', 'dark:text-cocoa-900');
+            btn.classList.remove('bg-cream-200/70', 'dark:bg-night-elevated', 'text-cocoa-600', 'dark:text-night-muted');
+            currentFilter = btn.dataset.filter;
+            renderProjects();
+          });
+        });
+
+        document.getElementById('open-project-modal-btn').addEventListener('click', () => {
+          renderCategoryUI();
+          document.getElementById('proj-start-date').value = getTodayISO();
+          document.getElementById('proj-deadline').value = getTodayISO();
+          openModal('project-modal', 'project-modal-card');
+        });
+
+        // 카테고리 관리 모달 이벤트
+        document.getElementById('open-category-modal-btn').addEventListener('click', () => {
+          renderCategoryUI();
+          openModal('category-modal', 'category-modal-card');
+        });
+
+        document.getElementById('inline-manage-cat-btn').addEventListener('click', () => {
+          renderCategoryUI();
+          openModal('category-modal', 'category-modal-card');
+        });
+
+        document.getElementById('add-category-form').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const input = document.getElementById('new-category-input');
+          const name = input.value.trim();
+          if (!name) return;
+          if (appData.categories.includes(name)) {
+            showToast('이미 존재하는 카테고리입니다.');
+            return;
+          }
+          appData.categories.push(name);
+          input.value = '';
+          renderCategoryUI();
+          await saveAllData();
+          showToast(`'${name}' 카테고리가 추가되었습니다.`);
+        });
+
+        document.getElementById('category-manage-list').addEventListener('click', async (e) => {
+          const saveBtn = e.target.closest('.save-cat-btn');
+          const delBtn = e.target.closest('.del-cat-btn');
+
+          if (saveBtn) {
+            const idx = Number(saveBtn.dataset.idx);
+            const oldName = appData.categories[idx];
+            const input = document.querySelector(`.cat-edit-input[data-idx="${idx}"]`);
+            const newName = input ? input.value.trim() : '';
+            if (!newName) return;
+            appData.categories[idx] = newName;
+            appData.projects.forEach(p => { if (p.tag === oldName) p.tag = newName; });
+            renderCategoryUI();
+            renderProjects();
+            await saveAllData();
+            showToast('카테고리 이름이 수정되었습니다.');
+          } else if (delBtn) {
+            if (appData.categories.length <= 1) {
+              showToast('최소 1개의 카테고리는 유지되어야 합니다.');
+              return;
+            }
+            const idx = Number(delBtn.dataset.idx);
+            const removed = appData.categories.splice(idx, 1)[0];
+            const fallback = appData.categories[0];
+            appData.projects.forEach(p => { if (p.tag === removed) p.tag = fallback; });
+            renderCategoryUI();
+            renderProjects();
+            await saveAllData();
+            showToast(`'${removed}' 카테고리가 삭제되었습니다.`);
+          }
+        });
+
+        document.getElementById('project-form').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const title = document.getElementById('proj-title').value.trim();
+          let startDate = document.getElementById('proj-start-date').value;
+          const deadline = document.getElementById('proj-deadline').value;
+          const tag = document.getElementById('proj-tag').value;
+          const summary = document.getElementById('proj-summary').value.trim();
+          if (!title || !deadline) return;
+          if (!startDate || startDate > deadline) startDate = deadline;
+
+          appData.projects.unshift({
+            id: 'p_' + Date.now(),
+            title,
+            startDate,
+            deadline,
+            tag,
+            completed: false,
+            summary
+          });
+          document.getElementById('project-form').reset();
+          closeAllModals();
+          renderProjects();
+          renderCalendar();
+          await saveAllData();
+          showToast('새 프로젝트 기간이 캘린더에 연결되었습니다.');
+        });
+
+        document.getElementById('project-list').addEventListener('click', async (e) => {
+          const toggleBtn = e.target.closest('.toggle-proj-btn');
+          const delBtn = e.target.closest('.delete-proj-btn');
+          const trigger = e.target.closest('.accordion-trigger');
+
+          if (toggleBtn) {
+            e.stopPropagation();
+            const proj = appData.projects.find(p => p.id === toggleBtn.dataset.id);
+            if (proj) {
+              proj.completed = !proj.completed;
+              renderProjects();
+              renderCalendar();
+              await saveAllData();
+            }
+          } else if (delBtn) {
+            e.stopPropagation();
+            appData.projects = appData.projects.filter(p => p.id !== delBtn.dataset.id);
+            renderProjects();
+            renderCalendar();
+            await saveAllData();
+            showToast('프로젝트가 삭제되었습니다.');
+          } else if (trigger) {
+            const item = trigger.closest('.accordion-item');
+            if (item) item.classList.toggle('open');
+          }
+        });
+
+        // 캘린더 월 이동 & 날짜 선택 & 일정 추가/제외
+        document.getElementById('prev-month-btn').addEventListener('click', () => {
+          viewDate.setMonth(viewDate.getMonth() - 1);
+          renderCalendar();
+        });
+        document.getElementById('next-month-btn').addEventListener('click', () => {
+          viewDate.setMonth(viewDate.getMonth() + 1);
+          renderCalendar();
+        });
+        document.getElementById('today-month-btn').addEventListener('click', () => {
+          viewDate = new Date();
+          selectedDateISO = getTodayISO();
+          renderCalendar();
+        });
+
+        document.getElementById('open-schedule-modal-btn').addEventListener('click', () => {
+          openScheduleModalForCreate(selectedDateISO);
+        });
+        document.getElementById('quick-add-selected-day').addEventListener('click', () => {
+          openScheduleModalForCreate(selectedDateISO);
+        });
+
+        document.getElementById('schedule-form').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const editId = document.getElementById('sched-edit-id').value;
+          const title = document.getElementById('sched-title').value.trim();
+          const date = document.getElementById('sched-date').value;
+          const color = document.getElementById('sched-color').value;
+          if (!title || !date) return;
+
+          if (editId) {
+            const target = appData.schedules.find(s => s.id === editId);
+            if (target) {
+              target.title = title;
+              target.date = date;
+              target.color = color;
+            }
+            showToast('일정이 수정되었습니다.');
+          } else {
+            appData.schedules.push({ id: 's_' + Date.now(), title, date, color });
+            showToast('캘린더에 일정이 추가되었습니다.');
+          }
+
+          selectedDateISO = date;
+          document.getElementById('schedule-form').reset();
+          closeAllModals();
+          renderCalendar();
+          await saveAllData();
+        });
+
+        // 캘린더 셀 클릭, 빠른 '+' 버튼, 일정 수정/제외 이벤트 위임
+        document.getElementById('calendar-grid').addEventListener('click', async (e) => {
+          const removeBtn = e.target.closest('.remove-sched-btn');
+          const editTrigger = e.target.closest('.edit-sched-trigger');
+          const quickAddBtn = e.target.closest('.quick-cell-add-btn');
+          const cell = e.target.closest('.calendar-cell');
+
+          if (removeBtn) {
+            e.stopPropagation();
+            appData.schedules = appData.schedules.filter(s => s.id !== removeBtn.dataset.id);
+            renderCalendar();
+            await saveAllData();
+            showToast('일정이 제외되었습니다.');
+            return;
+          }
+
+          if (editTrigger) {
+            e.stopPropagation();
+            openScheduleModalForEdit(editTrigger.dataset.id);
+            return;
+          }
+
+          if (quickAddBtn) {
+            e.stopPropagation();
+            selectedDateISO = quickAddBtn.dataset.date;
+            openScheduleModalForCreate(selectedDateISO);
+            return;
+          }
+
+          if (cell && cell.dataset.date) {
+            selectedDateISO = cell.dataset.date;
+            renderCalendar();
+          }
+        });
+
+        document.getElementById('selected-day-items').addEventListener('click', async (e) => {
+          const removeBtn = e.target.closest('.remove-sched-btn');
+          const editTrigger = e.target.closest('.edit-sched-trigger');
+          if (removeBtn) {
+            appData.schedules = appData.schedules.filter(s => s.id !== removeBtn.dataset.id);
+            renderCalendar();
+            await saveAllData();
+            showToast('일정이 제외되었습니다.');
+            return;
+          }
+          if (editTrigger) {
+            openScheduleModalForEdit(editTrigger.dataset.id);
+          }
+        });
+
+        // 백업(.json) & Supabase REST 동기화 모달
+        document.getElementById('open-sync-modal-btn').addEventListener('click', () => {
+          try {
+            const savedCfg = JSON.parse(localStorage.getItem(SB_CONFIG_KEY) || '{}');
+            if (savedCfg.url) document.getElementById('sb-url').value = savedCfg.url;
+            if (savedCfg.key) document.getElementById('sb-key').value = savedCfg.key;
+          } catch (_) {}
+          openModal('sync-modal', 'sync-modal-card');
+        });
+
+        document.getElementById('export-json-btn').addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `berry_archive_backup_${getTodayISO()}.json`;
+          a.click();
+          URL.revokeObjectURL(url);
+          showToast('.json 백업 파일이 다운로드되었습니다.');
+        });
+
+        document.getElementById('import-json-input').addEventListener('change', (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = async (ev) => {
+            try {
+              const imported = JSON.parse(ev.target.result);
+              if (imported.projects && imported.todos && imported.schedules) {
+                appData = { ...appData, ...imported };
+                await saveAllData();
+                renderTodos();
+                renderProjects();
+                renderCalendar();
+                closeAllModals();
+                showToast('백업 파일에서 성공적으로 복원되었습니다.');
+              }
+            } catch (err) {
+              showToast('올바른 JSON 백업 파일이 아닙니다.');
+            }
+          };
+          reader.readAsText(file);
+        });
+
+        document.getElementById('supabase-config-form').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const url = document.getElementById('sb-url').value.trim();
+          const key = document.getElementById('sb-key').value.trim();
+          localStorage.setItem(SB_CONFIG_KEY, JSON.stringify({ url, key }));
+          await saveAllData(true);
+          closeAllModals();
+          showToast('Supabase 동기화 설정이 저장되었습니다.');
+        });
+
+        document.getElementById('manual-cloud-pull-btn').addEventListener('click', async () => {
+          const url = document.getElementById('sb-url').value.trim();
+          const key = document.getElementById('sb-key').value.trim();
+          if (!url || !key) {
+            showToast('Supabase URL과 Key를 먼저 입력해주세요.');
+            return;
+          }
+          try {
+            const endpoint = `${url.replace(/\/$/, '')}/rest/v1/editorial_archives?id=eq.primary_berry_workspace&select=payload`;
+            const res = await fetch(endpoint, {
+              headers: { 'apikey': key, 'Authorization': `Bearer ${key}` }
+            });
+            const rows = await res.json();
+            if (rows && rows[0] && rows[0].payload) {
+              appData = { ...appData, ...rows[0].payload };
+              await saveAllData(false);
+              renderTodos();
+              renderProjects();
+              renderCalendar();
+              closeAllModals();
+              showToast('클라우드 데이터를 성공적으로 불러왔습니다.');
+            } else {
+              showToast('클라우드에 저장된 데이터가 없습니다.');
+            }
+          } catch (err) {
+            showToast('클라우드 연결을 확인해주세요.');
+          }
+        });
+
+        // 모달 닫기 버튼들
+        document.querySelectorAll('.close-modal-btn').forEach(btn => {
+          btn.addEventListener('click', closeAllModals);
+        });
+
+        /* -------------------------------------------------------
+           Recommend / Timeline / Flow 슬라이드 창 & 투명도 조절 이벤트
+        ------------------------------------------------------- */
+        const toggleDrawerPanel = (targetId) => {
+          const panels = ['recommend-drawer', 'flow-drawer'];
+          panels.forEach(id => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            if (id === targetId) {
+              el.classList.toggle('is-open');
+            } else {
+              el.classList.remove('is-open');
+            }
+          });
+        };
+
+        document.getElementById('btn-open-recommend').addEventListener('click', () => {
+          renderRecommendations();
+          toggleDrawerPanel('recommend-drawer');
+        });
+
+        document.getElementById('refresh-recommend-btn').addEventListener('click', () => {
+          recommendOffset = (recommendOffset + 3) % SMALL_RECOMMENDATIONS.length;
+          renderRecommendations();
+        });
+
+        document.getElementById('recommend-opacity-slider').addEventListener('input', (e) => {
+          document.getElementById('recommend-surface').style.opacity = e.target.value / 100;
+        });
+
+        document.getElementById('btn-open-flow').addEventListener('click', () => {
+          toggleDrawerPanel('flow-drawer');
+        });
+
+        document.getElementById('flow-opacity-slider').addEventListener('input', (e) => {
+          document.getElementById('flow-surface').style.opacity = e.target.value / 100;
+        });
+
+        document.querySelectorAll('.flow-mood-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('.flow-mood-btn').forEach(b => b.classList.remove('ring-2', 'ring-doodle-pink'));
+            btn.classList.add('ring-2', 'ring-doodle-pink');
+            renderFlowComfort(btn.dataset.mood);
+          });
+        });
+
+        document.querySelectorAll('.close-drawer-panel').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const target = document.getElementById(btn.dataset.target);
+            if (target) target.classList.remove('is-open');
+          });
+        });
+
+        // Timeline 대형 창 열기 / 닫기 / 투명도 / 기록 추가 & 삭제
+        const timelineModal = document.getElementById('timeline-modal');
+        const timelineBox = document.getElementById('timeline-modal-box');
+
+        document.getElementById('btn-open-timeline').addEventListener('click', () => {
+          renderTimeline();
+          timelineModal.classList.add('is-open');
+        });
+
+        document.getElementById('close-timeline-modal').addEventListener('click', () => {
+          timelineModal.classList.remove('is-open');
+        });
+
+        timelineModal.addEventListener('click', (e) => {
+          if (e.target === timelineModal) timelineModal.classList.remove('is-open');
+        });
+
+        document.getElementById('timeline-opacity-slider').addEventListener('input', (e) => {
+          timelineBox.style.opacity = e.target.value / 100;
+        });
+
+        document.getElementById('toggle-add-timeline-form').addEventListener('click', () => {
+          const form = document.getElementById('timeline-add-form');
+          document.getElementById('tl-date').value = getTodayISO();
+          form.classList.toggle('hidden');
+        });
+
+        document.getElementById('timeline-add-form').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const date = document.getElementById('tl-date').value;
+          const title = document.getElementById('tl-title').value.trim();
+          const brief = document.getElementById('tl-brief').value.trim();
+          const story = document.getElementById('tl-story').value.trim();
+          if (!date || !title) return;
+
+          const newId = 'tl_' + Date.now();
+          if (!appData.timelineEntries) appData.timelineEntries = [];
+          appData.timelineEntries.push({ id: newId, date, title, brief, story });
+          activeTimelineNodeId = newId;
+          e.target.reset();
+          e.target.classList.add('hidden');
+          renderTimeline();
+          await saveAllData();
+          showToast('타임라인에 새로운 기록이 추가되었습니다.');
+        });
+
+        document.getElementById('delete-timeline-node-btn').addEventListener('click', async () => {
+          if (!activeTimelineNodeId) return;
+          appData.timelineEntries = (appData.timelineEntries || []).filter(n => n.id !== activeTimelineNodeId);
+          activeTimelineNodeId = null;
+          renderTimeline();
+          await saveAllData();
+          showToast('타임라인 기록이 삭제되었습니다.');
+        });
+      }
+
+      /* ---------------------------------------------------------
+         14) 앱 부트스트랩
+      --------------------------------------------------------- */
+      loadLocalData();
+      initEvents();
+      // 현재 시간대(22:00 ~ 08:00 야간) 확인 후 테마 및 일러스트 자동 적용
+      applyTheme(checkTimeIsNight());
+      renderCategoryUI();
+      renderTodos();
+      renderProjects();
+      renderCalendar();
+      renderRecommendations();
+    })();
+  </script>
+</body>
+</html>
